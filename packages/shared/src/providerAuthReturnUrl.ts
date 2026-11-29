@@ -6,8 +6,8 @@ export function providerAuthReturnUrl(value: string | undefined): string | undef
     const url = new URL(value);
     const desktop = ["heiwa:", "heiwa-dev:"].includes(url.protocol) && url.host === "app";
     const web =
-      ["http:", "https:"].includes(url.protocol) &&
-      (isLoopbackHost(url.hostname) || url.origin === "https://app.t3.codes");
+      // Loopback only: Heiwa has no hosted app, and an upstream one must never receive the return.
+      ["http:", "https:"].includes(url.protocol) && isLoopbackHost(url.hostname);
     if (
       url.username ||
       url.password ||

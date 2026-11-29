@@ -3,6 +3,7 @@ import {
   ArrowLeftIcon,
   ArrowRightIcon,
   ChartNoAxesColumnIcon,
+  HouseIcon,
   InboxIcon,
   SettingsIcon,
 } from "lucide-react";
@@ -275,6 +276,11 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
     void navigate({ to: "/usage" });
   };
 
+  const handleHomeClick = () => {
+    closeMobileSidebar();
+    void navigate({ to: "/home" });
+  };
+
   const handleActivityClick = () => {
     closeMobileSidebar();
     void navigate({ to: "/activity" });
@@ -296,6 +302,7 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
         </SidebarMenuItem>
       ) : (
         <>
+          <SidebarUtilityItem icon={<HouseIcon />} label="Home" onClick={handleHomeClick} />
           <SidebarUtilityItem
             icon={<SettingsIcon />}
             label="Settings"

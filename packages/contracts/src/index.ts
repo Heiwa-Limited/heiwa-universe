@@ -73,6 +73,7 @@ export * from "./clientRpcPermissions.ts";
 export * from "./native.ts";
 export * from "./decisions.ts";
 export * from "./lifeSignals.ts";
+export * from "./home.ts";
 export * from "./localInference.ts";
 
 export * from "./desktopSourceUpdates.ts";

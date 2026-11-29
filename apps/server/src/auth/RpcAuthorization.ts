@@ -42,6 +42,8 @@ export const RPC_REQUIRED_SCOPES = {
   [WS_METHODS.localModels]: AuthProvidersManageScope,
   [WS_METHODS.nativeStatus]: AuthSettingsWriteScope,
   [WS_METHODS.decisionsStatus]: AuthSettingsWriteScope,
+  // Home carries the owner's day; the handler narrows it further for paired devices.
+  [WS_METHODS.homeSubscribe]: AuthSettingsWriteScope,
   [WS_METHODS.decisionsAnswer]: AuthSettingsWriteScope,
   [WS_METHODS.nativeSubscribe]: AuthSettingsWriteScope,
   [WS_METHODS.nativeRead]: AuthOrchestrationReadScope,
