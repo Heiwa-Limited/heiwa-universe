@@ -13,7 +13,7 @@ import {
   ProviderInstanceId,
   ThreadId,
   type OrchestrationV2DomainEvent,
-} from "@t3tools/contracts";
+} from "@heiwa/contracts";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -370,21 +370,21 @@ describe("V2 thread find", () => {
   it.effect("searches displayed skill labels and invalidates parsed text when labels change", () =>
     Effect.gen(function* () {
       const projection = yield* setup;
-      yield* putItems([item("skill", 1, "Use $test-t3-app now")]);
+      yield* putItems([item("skill", 1, "Use $test-heiwa-app now")]);
       const input = {
         threadId,
-        query: "T3 App Testing",
-        skills: [{ name: "test-t3-app", displayName: "T3 App Testing" }],
+        query: "Heiwa App Testing",
+        skills: [{ name: "test-heiwa-app", displayName: "Heiwa App Testing" }],
       };
       assert.equal((yield* projection.searchThread(input)).totalMatches, 1);
       assert.equal((yield* projection.searchThread({ ...input, skills: [] })).totalMatches, 0);
       yield* putItems(
-        [item("skill-plan", 2, "# Verify\nUse $test-t3-app now", "proposed_plan")],
+        [item("skill-plan", 2, "# Verify\nUse $test-heiwa-app now", "proposed_plan")],
         "plan",
       );
       assert.equal((yield* projection.searchThread(input)).totalMatches, 1);
       assert.equal(
-        (yield* projection.searchThread({ ...input, query: "$test-t3-app" })).totalMatches,
+        (yield* projection.searchThread({ ...input, query: "$test-heiwa-app" })).totalMatches,
         1,
       );
       assert.equal((yield* projection.searchThread({ ...input, query: "App" })).totalMatches, 2);

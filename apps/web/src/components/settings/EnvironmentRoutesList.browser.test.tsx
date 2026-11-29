@@ -3,8 +3,8 @@ import {
   BearerConnectionTarget,
   type ConnectionCatalogEntry,
   type ConnectionRoute,
-} from "@t3tools/client-runtime/connection";
-import { EnvironmentId } from "@t3tools/contracts";
+} from "@heiwa/client-runtime/connection";
+import { EnvironmentId } from "@heiwa/contracts";
 import * as Option from "effect/Option";
 import { expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";

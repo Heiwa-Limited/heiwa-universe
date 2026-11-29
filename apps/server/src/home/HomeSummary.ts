@@ -16,7 +16,7 @@ import {
   type NativeReadInput,
   type NativeRecord,
   NativeWorkflowError,
-} from "@t3tools/contracts";
+} from "@heiwa/contracts";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -423,6 +423,6 @@ const make = Effect.fn("Home.make")(function* (
 export class HomeSummary extends Context.Service<
   HomeSummary,
   Effect.Success<ReturnType<typeof makeWith>>
->()("t3/home/HomeSummary") {}
+>()("heiwa/home/HomeSummary") {}
 
 export const layer = Layer.effect(HomeSummary, make()).pipe(Layer.provide(FetchHttpClient.layer));

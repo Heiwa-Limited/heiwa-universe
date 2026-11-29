@@ -1,5 +1,5 @@
-import { type ConnectionCatalogEntry, hasRelayRoute } from "@t3tools/client-runtime/connection";
-import type { EnvironmentId } from "@t3tools/contracts";
+import { type ConnectionCatalogEntry, hasRelayRoute } from "@heiwa/client-runtime/connection";
+import type { EnvironmentId } from "@heiwa/contracts";
 
 interface OnboardingEnvironment {
   readonly environmentId: EnvironmentId;

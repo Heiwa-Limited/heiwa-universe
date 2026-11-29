@@ -1,0 +1,10 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["HeiwaHighlightsModule"],
+    "podspecPath": "HeiwaHighlightsNative.podspec"
+  },
+  "android": {
+    "modules": ["expo.modules.t3highlights.HeiwaHighlightsModule"]
+  }
+}

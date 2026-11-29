@@ -2,7 +2,7 @@
 
 Each connection joins a client to one environment over HTTP and WebSocket. The
 environment owns providers, execution, files, and durable state. Direct access,
-Tailscale, SSH, and T3 Connect change how the client reaches that server; they do
+Tailscale, SSH, and Heiwa Connect change how the client reaches that server; they do
 not introduce another execution model. See
 [remote access](../user/remote-access.md) for setup.
 
@@ -35,7 +35,7 @@ the first that works. Each direct route is first checked with the public
 descriptor, so a saved LAN address that a different machine answers on another
 network receives no credential. That check is not proof of a working route:
 when every route stays silent, each is still tried. A route that fails to
-connect, including a blocked one such as a signed-out T3 Connect, moves on to
+connect, including a blocked one such as a signed-out Heiwa Connect, moves on to
 the next; only an incompatible server stops the walk, because it is the same
 server on every route. While connected over a later route the
 [supervisor](../../packages/client-runtime/src/connection/supervisor.ts)
@@ -46,7 +46,7 @@ held back for a cooldown so a flaky network cannot bounce the connection.
 
 A connected server reports the LAN and tailnet addresses it is bound to, and the
 client saves them as learned routes. A learned route reuses the credential of
-the route it was learned over: the T3 Connect access token, which is not bound
+the route it was learned over: the Heiwa Connect access token, which is not bound
 to an origin because each DPoP proof names the URL it signs, or the paired
 bearer token. A paired token only learns a plain HTTP address off the tailnet
 when it was itself paired over plain HTTP, so a token paired over HTTPS never
@@ -60,7 +60,7 @@ headless machines. It listens on every IPv4 interface and closes each
 connection unless both addresses of the direct peer are loopback, private, or
 tailnet IPv4. That keeps a VPS's public address closed, including a cloud VM
 whose public address is NATed to a private interface. It is not a firewall:
-T3 Connect and Tailscale Serve reach the server over loopback by design, and a
+Heiwa Connect and Tailscale Serve reach the server over loopback by design, and a
 proxy that rewrites the source address looks private. One listener per address would
 miss a DHCP change, and the wildcard keeps the reported addresses current.
 
@@ -91,7 +91,7 @@ Unlinking on the linking side only forgets the token.
   thread or project the call names is checked where it lives. A tool that acts
   as the calling thread itself cannot take a linked environment.
 - **Every forwarded call carries the calling agent's modes** in
-  `T3-Mode-Limit`, which the receiving `/mcp` only ever narrows the client's
+  `Heiwa-Mode-Limit`, which the receiving `/mcp` only ever narrows the client's
   approved access with. A plan-mode agent therefore cannot start full-access
   work through a full-access link.
 - **The token goes only to an address that proves it is the linked
@@ -101,12 +101,12 @@ Unlinking on the linking side only forgets the token.
   so idempotency keys are hashed with the caller's namespace before they
   leave. Without that, two agents reusing a key would collide on the far side.
 - **A forwarded wait is split into calls of at most 50 s**, because the
-  receiving `/mcp` sends nothing while a wait is open and T3 Connect's edge
+  receiving `/mcp` sends nothing while a wait is open and Heiwa Connect's edge
   drops idle requests after about 100 s.
 
 **Work a link paired below full access starts stays within that link.** The
 receiving environment knows a session is a peer link because the linking side
-registers its OAuth client with the `t3code-peer-link` software id, and the
+registers its OAuth client with the `heiwa-peer-link` software id, and the
 marker is signed into the session. Threads that session launches carry it, with
 the access it was paired with, as an immutable `linkOrigin`, and so do the
 subagents, forks and `create_threads` they derive. The rules live in
@@ -136,7 +136,7 @@ also what keeps restart recovery from treating them as abandoned provider work.
 The link is routing, not isolation: an agent the link starts runs as the
 receiving environment's user. **A full-access link is therefore not fenced**:
 its agents can already do anything that user can, so the fence would only stop
-T3's own tools. Its work still carries `linkOrigin`, so clients show where it
+Heiwa's own tools. Its work still carries `linkOrigin`, so clients show where it
 came from. A stamp without the access, from before it was recorded, is fenced.
 
 ## Hosted web is a client
@@ -157,7 +157,7 @@ parameter would disclose it to the wrong origin.
 Tailscale supplies an endpoint for ordinary pairing, so it needs no separate
 environment type. Authentication remains the environment's responsibility for
 every route. See [environment authentication](./environment-auth.md) and the
-[T3 Connect trust boundary](./t3-connect.md).
+[Heiwa Connect trust boundary](./heiwa-connect.md).
 
 SSH can launch a server as well as forward a port. Desktop main owns that
 lifecycle because it can spawn SSH and handle authentication prompts. The
@@ -181,6 +181,6 @@ no local state is deleted. On the next start the main process skips port selecti
 and the primary and WSL backends, and opens the window right away. The renderer sees this through
 `desktopBridge.getLocalEnvironmentEnabled()`: `readPrimaryEnvironmentTarget` returns null, so primary
 auth and platform-managed discovery are skipped and only saved environments (pairing, relay, SSH)
-connect. This is possible because the desktop renderer is not served by the backend: the `t3code://`
+connect. This is possible because the desktop renderer is not served by the backend: the `heiwa://`
 scheme serves the bundled client from disk (Vite in development) and API traffic always goes to the
 environment's own URL.

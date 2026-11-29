@@ -4,11 +4,11 @@ import type {
   VcsRef,
   ProjectId,
   WorktreeSubmodules,
-} from "@t3tools/contracts";
+} from "@heiwa/contracts";
 import * as Schema from "effect/Schema";
-import { sanitizeNewRefName } from "@t3tools/shared/git";
-import { toSortableTimestamp } from "@t3tools/client-runtime/state/thread-sort";
-export { deriveLocalBranchNameFromRemoteRef, sanitizeNewRefName } from "@t3tools/shared/git";
+import { sanitizeNewRefName } from "@heiwa/shared/git";
+import { toSortableTimestamp } from "@heiwa/client-runtime/state/thread-sort";
+export { deriveLocalBranchNameFromRemoteRef, sanitizeNewRefName } from "@heiwa/shared/git";
 
 export interface EnvironmentOption {
   environmentId: EnvironmentId;

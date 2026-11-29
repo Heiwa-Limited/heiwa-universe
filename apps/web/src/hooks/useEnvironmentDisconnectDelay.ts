@@ -1,5 +1,5 @@
-import { deadlineAfter } from "@t3tools/client-runtime/clock";
-import type { EnvironmentId } from "@t3tools/contracts";
+import { deadlineAfter } from "@heiwa/client-runtime/clock";
+import type { EnvironmentId } from "@heiwa/contracts";
 import { useState } from "react";
 
 import { useDeadlinePassed } from "./useDeadline";

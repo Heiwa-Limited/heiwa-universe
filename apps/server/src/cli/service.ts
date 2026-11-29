@@ -1,4 +1,4 @@
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@heiwa/shared/HostProcess";
 import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -65,9 +65,9 @@ function formatServiceChange(
   result: Extract<ServiceReconcileResult, { readonly changed: true }>,
 ): string {
   if (result.plan.handedOff === true) {
-    return `Handed the Heiwa service switch to t3@${packageJson.version} to a separate systemd unit, since this session runs inside the service and disconnects when it restarts.\nResult: ${result.plan.logPath}`;
+    return `Handed the Heiwa service switch to heiwa@${packageJson.version} to a separate systemd unit, since this session runs inside the service and disconnects when it restarts.\nResult: ${result.plan.logPath}`;
   }
-  return `${result.previouslyInstalled ? "Updated" : "Installed"} Heiwa service with t3@${packageJson.version}.\nLogs: ${result.plan.logPath}`;
+  return `${result.previouslyInstalled ? "Updated" : "Installed"} Heiwa service with heiwa@${packageJson.version}.\nLogs: ${result.plan.logPath}`;
 }
 
 function formatProtection(
@@ -76,7 +76,7 @@ function formatProtection(
   if (protection === undefined) return [];
   return [
     protection.unprotected === undefined
-      ? `  Memory protection: on${protection.setByProtect ? " (t3 service protect)" : ""}`
+      ? `  Memory protection: on${protection.setByProtect ? " (heiwa service protect)" : ""}`
       : `  Memory protection: off, ${protection.unprotected} grants none. Run \`heiwa service protect\`.`,
     ...(protection.oomScoreAdj === undefined ? [] : [`  OOM score: ${protection.oomScoreAdj}`]),
   ];
@@ -104,7 +104,7 @@ function formatServiceStatus(
   ) {
     return [
       "Heiwa service",
-      `  Status: installed · t3@${installedVersion} (newer than this t3@${cliVersion} CLI)`,
+      `  Status: installed · heiwa@${installedVersion} (newer than this heiwa@${cliVersion} CLI)`,
       `  Unit: ${status.unitPath}`,
       `  Logs: ${status.logPath}`,
       ...formatProtection(protection),
@@ -114,7 +114,7 @@ function formatServiceStatus(
   }
   return [
     "Heiwa service",
-    `  Status: ${status.current ? `installed · t3@${installedVersion}` : "needs an update or repair"}`,
+    `  Status: ${status.current ? `installed · heiwa@${installedVersion}` : "needs an update or repair"}`,
     `  Unit: ${status.unitPath}`,
     `  Logs: ${status.logPath}`,
     ...formatProtection(protection),
@@ -149,7 +149,7 @@ const serviceInstallCommand = Command.make("install", serviceReconcileFlags).pip
         const result = yield* reconcileService({ allowDowngrade: flags.allowDowngrade });
         if (!result.changed) {
           yield* Console.log(
-            `Heiwa service is already installed with t3@${packageJson.version} (${yield* resolveEntryPath}).`,
+            `Heiwa service is already installed with heiwa@${packageJson.version} (${yield* resolveEntryPath}).`,
           );
           return;
         }
@@ -172,7 +172,7 @@ const serviceUpdateCommand = Command.make("update", serviceReconcileFlags).pipe(
         const result = yield* reconcileService({ allowDowngrade: flags.allowDowngrade });
         if (!result.changed) {
           yield* Console.log(
-            `Heiwa service is already using t3@${packageJson.version} (${yield* resolveEntryPath}).`,
+            `Heiwa service is already using heiwa@${packageJson.version} (${yield* resolveEntryPath}).`,
           );
           return;
         }
@@ -194,7 +194,7 @@ const serviceRestartCommand = Command.make("restart", projectLocationFlags).pipe
         const status = yield* service.status;
         const outcome = yield* service.restart;
         const onVersion =
-          status.installedVersion === undefined ? "" : ` on t3@${status.installedVersion}`;
+          status.installedVersion === undefined ? "" : ` on heiwa@${status.installedVersion}`;
         yield* Console.log(
           outcome === "restarted"
             ? `Restarted the Heiwa service${onVersion}.`
@@ -270,7 +270,7 @@ const serviceProtectCommand = Command.make("protect", {
     Effect.gen(function* () {
       const unsupported = "Service protection needs Linux with systemd.";
       if ((yield* HostProcess.Platform) !== "linux") return yield* Console.log(unsupported);
-      // Before resolving config, which creates T3 directories that root would then own.
+      // Before resolving config, which creates Heiwa directories that root would then own.
       if ((yield* HostProcess.UserId) === 0) {
         return yield* Console.log(
           "Run `heiwa service protect` as the user that runs Heiwa, without sudo. It asks for sudo when it needs root.",
@@ -375,7 +375,7 @@ export const offerServiceDuringOnboarding = Effect.gen(function* () {
     compareExactServiceVersions(status.installedVersion, packageJson.version) > 0
   ) {
     yield* Console.log(
-      `A newer t3@${status.installedVersion} background service is installed. Leaving it unchanged.`,
+      `A newer heiwa@${status.installedVersion} background service is installed. Leaving it unchanged.`,
     );
     return "skipped" as const;
   }
@@ -394,9 +394,9 @@ export const offerServiceDuringOnboarding = Effect.gen(function* () {
         ? "The installed Heiwa service needs an update or repair. Update it now?"
         : platform === "darwin"
           ? "Run Heiwa in the background whenever you log in to this Mac? " +
-            "It stays reachable through T3 Connect while you are logged in."
+            "It stays reachable through Heiwa Connect while you are logged in."
           : "Run Heiwa in the background whenever this machine boots? " +
-            "It stays reachable through T3 Connect even after you log out.",
+            "It stays reachable through Heiwa Connect even after you log out.",
       initial: true,
     }),
   );

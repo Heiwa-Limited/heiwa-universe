@@ -1,5 +1,5 @@
-import { type DesktopAppBranding, isSourcePreviewVersion } from "@t3tools/contracts";
-import { PRODUCT_NAME, PRODUCT_RELEASES_URL } from "@t3tools/shared/product";
+import { type DesktopAppBranding, isSourcePreviewVersion } from "@heiwa/contracts";
+import { PRODUCT_NAME, PRODUCT_RELEASES_URL } from "@heiwa/shared/product";
 import { formatAppDisplayName } from "./branding.logic";
 
 function readInjectedDesktopAppBranding(): DesktopAppBranding | null {

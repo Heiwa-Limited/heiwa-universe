@@ -1,8 +1,8 @@
 import * as Dialog from "../components/ui/Dialog";
 import { useRef } from "react";
-import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS, type ServerConfig } from "@t3tools/contracts";
-import { clampFileAttachmentUploadBytes } from "@t3tools/client-runtime/state/attachments";
-import { nextPastedTextFileName } from "@t3tools/client-runtime/text-paste";
+import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS, type ServerConfig } from "@heiwa/contracts";
+import { clampFileAttachmentUploadBytes } from "@heiwa/client-runtime/state/attachments";
+import { nextPastedTextFileName } from "@heiwa/client-runtime/text-paste";
 import type { ComposerTextPaste } from "../components/ComposerEditor";
 import {
   convertPastedImagesToAttachments,

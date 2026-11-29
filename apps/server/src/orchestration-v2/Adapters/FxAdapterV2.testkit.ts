@@ -1,22 +1,22 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { FxSettings } from "@t3tools/provider-fx/settings";
+import { FxSettings } from "@heiwa/provider-fx/settings";
 import {
   FX_ACP_CANCEL_BEHAVIOR,
   FX_DRIVER_KIND,
   makeFxAdapterV2,
-} from "@t3tools/provider-fx/testing";
-import { ProviderInstanceId } from "@t3tools/contracts";
+} from "@heiwa/provider-fx/testing";
+import { ProviderInstanceId } from "@heiwa/contracts";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
-import { resolveSelfInvocation } from "@t3tools/shared/nodeRuntime";
+import { resolveSelfInvocation } from "@heiwa/shared/nodeRuntime";
 
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
-import * as TestProviderHost from "@t3tools/provider-testing/TestProviderHost";
-import type { ProviderReplayGate } from "@t3tools/provider-testing/replayGate";
+import * as IdAllocator from "@heiwa/provider-core/server/IdAllocator";
+import * as TestProviderHost from "@heiwa/provider-testing/TestProviderHost";
+import type { ProviderReplayGate } from "@heiwa/provider-testing/replayGate";
 import * as ProviderAdapterRegistry from "../ProviderAdapterRegistry.ts";
 import type { OrchestratorV2ProviderReplayHarness } from "../testkit/ProviderReplayHarness.ts";
 import {
@@ -44,7 +44,7 @@ function layerFxProviderAdapterRegistryReplay(
       const replayGate = options.replayGate;
       const replayDir = yield* fileSystem
         .makeTempDirectory({
-          prefix: `t3-orchestration-v2-fx-replay-${transcript.scenario}-`,
+          prefix: `heiwa-orchestration-v2-fx-replay-${transcript.scenario}-`,
         })
         .pipe(Effect.orDie);
       const statusPath = path.join(replayDir, "status.json");

@@ -3,9 +3,9 @@ import {
   LocalInferenceError,
   LocalInferenceInput,
   ProviderDriverKind,
-} from "@t3tools/contracts";
-import { resolveSelfInvocation, selfInvocationArgs } from "@t3tools/shared/nodeRuntime";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+} from "@heiwa/contracts";
+import { resolveSelfInvocation, selfInvocationArgs } from "@heiwa/shared/nodeRuntime";
+import * as HostProcess from "@heiwa/shared/HostProcess";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -116,6 +116,6 @@ const make = Effect.gen(function* () {
   };
 });
 export class LocalProvision extends Context.Service<LocalProvision, Effect.Success<typeof make>>()(
-  "t3/provider/local/LocalProvision",
+  "heiwa/provider/local/LocalProvision",
 ) {}
 export const layer = Layer.effect(LocalProvision, make);

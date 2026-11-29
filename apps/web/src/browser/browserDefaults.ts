@@ -5,7 +5,7 @@ import {
   type DesktopPreviewTabDefaults,
   type PreviewAppearancePreference,
   type PreviewViewportSetting,
-} from "@t3tools/contracts";
+} from "@heiwa/contracts";
 
 import {
   ensureClientSettingsHydrated,

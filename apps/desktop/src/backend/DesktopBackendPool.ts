@@ -67,7 +67,7 @@ export class DesktopBackendPool extends Context.Service<
       id: BackendInstanceId,
     ) => Effect.Effect<void, DesktopBackendPoolCannotUnregisterPrimaryError>;
   }
->()("@t3tools/desktop/backend/DesktopBackendPool") {}
+>()("@heiwa/desktop/backend/DesktopBackendPool") {}
 
 export type BackendInstanceFactoryRequirements =
   | FileSystem.FileSystem
@@ -176,8 +176,8 @@ export const layer = Layer.effect(
       onStateDirOwned: () =>
         electronDialog
           .showErrorBox(
-            "This T3 home is unavailable",
-            "Another Heiwa server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `heiwa update`. If the older launcher cannot update, run `heiwa service uninstall` and optionally reinstall with `heiwa service install` from a current CLI. Use `heiwa` if `t3` is missing or outdated, and pass `--base-dir` with the service's T3 home to each command. Then reopen Heiwa. You can also set a separate HEIWA_HOME and pair with the running server.",
+            "This Heiwa home is unavailable",
+            "Another Heiwa server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `heiwa update`. If the older launcher cannot update, run `heiwa service uninstall` and optionally reinstall with `heiwa service install` from a current CLI. Use `heiwa` if `heiwa` is missing or outdated, and pass `--base-dir` with the service's Heiwa home to each command. Then reopen Heiwa. You can also set a separate HEIWA_HOME and pair with the running server.",
           )
           .pipe(Effect.andThen(electronApp.quit)),
     });

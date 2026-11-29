@@ -36,7 +36,7 @@ const layerEnvironment = (input: {
         NodeServices.layer,
         DesktopConfig.layerTest({
           HEIWA_HOME: input.baseDir,
-          T3CODE_MODE: "desktop",
+          HEIWA_MODE: "desktop",
         }),
       ),
     ),
@@ -52,7 +52,7 @@ const withTempDir = <A, E, R>(
   Effect.gen(function* () {
     const fileSystem = yield* FileSystem.FileSystem;
     const tempDir = yield* fileSystem.makeTempDirectoryScoped({
-      prefix: "t3-wsl-server-tree-test-",
+      prefix: "heiwa-wsl-server-tree-test-",
     });
     return yield* run(tempDir);
   }).pipe(Effect.scoped);
@@ -137,7 +137,7 @@ describe("DesktopWslServerTree", () => {
         const dep = yield* fileSystem.exists(path.join(root, "node_modules/effect/package.json"));
         assert.isTrue(dep);
         const marker = yield* fileSystem.readFileString(
-          path.join(root, "t3code-wsl-server-tree.json"),
+          path.join(root, "heiwa-wsl-server-tree.json"),
         );
         assert.include(marker, '"version":"1.2.3"');
       }),

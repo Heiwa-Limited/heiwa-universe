@@ -6,13 +6,13 @@ import * as Path from "effect/Path";
 import { resolveUserDataPath } from "./DesktopUserData.ts";
 
 it.effect.each(["darwin", "win32", "linux"] as const)(
-  "isolates Heiwa browser credentials from T3 profiles on %s",
+  "isolates Heiwa browser credentials from Heiwa profiles on %s",
   (platform) =>
     Effect.gen(function* () {
       const fs = yield* FileSystem.FileSystem;
       const path = yield* Path.Path;
       const directory = yield* fs.makeTempDirectoryScoped({ prefix: "heiwa-profile-" });
-      for (const source of ["t3code", "t3code-v2", "T3 Code (Alpha)", "T3 Code (Dev)"]) {
+      for (const source of ["other-app", "other-app-v2", "Other App (Alpha)", "Other App (Dev)"]) {
         yield* fs.makeDirectory(path.join(directory, source));
         yield* fs.writeFileString(
           path.join(directory, source, "Local State"),

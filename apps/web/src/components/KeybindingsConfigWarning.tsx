@@ -1,9 +1,5 @@
-import {
-  AuthOrchestrationOperateScope,
-  type EditorId,
-  type EnvironmentId,
-} from "@t3tools/contracts";
-import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
+import { AuthOrchestrationOperateScope, type EditorId, type EnvironmentId } from "@heiwa/contracts";
+import { squashAtomCommandFailure } from "@heiwa/client-runtime/state/runtime";
 
 import { useOpenInPreferredEditor } from "../editorPreferences";
 import { useEnvironmentScope } from "../state/session";

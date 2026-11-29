@@ -54,7 +54,7 @@ const ALLOWED_MCP = new Set([
   "heiwa_native_read",
   "heiwa_native_propose",
   "heiwa_native_execute",
-  "t3_thread_read",
+  "heiwa_thread_read",
 ]);
 interface Session {
   cwd: string;
@@ -115,8 +115,8 @@ export async function runOllamaAcp() {
     });
   let mcp: McpToolSession | undefined;
   let mcpTools: LocalTool[] = [];
-  const endpointMcp = process.env.T3_ACP_MCP_ENDPOINT;
-  const authorization = process.env.T3_ACP_MCP_AUTHORIZATION;
+  const endpointMcp = process.env.HEIWA_ACP_MCP_ENDPOINT;
+  const authorization = process.env.HEIWA_ACP_MCP_AUTHORIZATION;
   if (endpointMcp && authorization) {
     mcp = await Effect.runPromise(
       mcpToolSession({

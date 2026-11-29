@@ -1,6 +1,6 @@
 import "~/index.css";
-import { EnvironmentId, ProjectId } from "@t3tools/contracts";
-import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
+import { EnvironmentId, ProjectId } from "@heiwa/contracts";
+import { sourceControlClients } from "@heiwa/client-runtime/source-control-clients";
 import { Cause } from "effect";
 import { expect, it, vi } from "vite-plus/test";
 import { page } from "vite-plus/test/browser";

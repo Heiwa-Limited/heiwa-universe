@@ -4,8 +4,8 @@ import {
   type AgentRunEntry,
   type AgentRunState,
   type RunningTerminalEntry,
-} from "@t3tools/client-runtime/state/activity";
-import { scopedThreadKey } from "@t3tools/client-runtime/environment";
+} from "@heiwa/client-runtime/state/activity";
+import { scopedThreadKey } from "@heiwa/client-runtime/environment";
 import { useNavigate } from "@tanstack/react-router";
 import { ChevronRightIcon, TerminalIcon } from "lucide-react";
 import type { ReactNode } from "react";

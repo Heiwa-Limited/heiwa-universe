@@ -1,4 +1,4 @@
-import type { PullRequestFilesViewedResult } from "@t3tools/contracts";
+import type { PullRequestFilesViewedResult } from "@heiwa/contracts";
 
 export type FilesViewedRead = PullRequestFilesViewedResult | null;
 

@@ -4,8 +4,8 @@ import * as NodeFS from "node:fs";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
-import { ProviderDriverKind, ProviderInstanceId, type ServerProvider } from "@t3tools/contracts";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import { ProviderDriverKind, ProviderInstanceId, type ServerProvider } from "@heiwa/contracts";
+import * as HostProcess from "@heiwa/shared/HostProcess";
 import * as Crypto from "effect/Crypto";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -35,7 +35,7 @@ import {
   type PackageManagedProviderMaintenanceDefinition,
   type ProviderMaintenanceCapabilities,
 } from "./maintenanceResolver.ts";
-import { symlinksSupported } from "@t3tools/shared/testing/symlinks";
+import { symlinksSupported } from "@heiwa/shared/testing/symlinks";
 
 const driver = (value: string) => ProviderDriverKind.make(value);
 // Shell stubs use POSIX paths; Windows temp paths cannot split on colon.
@@ -263,7 +263,7 @@ it.layer(NodeServices.layer)("providerMaintenance", (it) => {
       updateCommand: null,
       canUpdate: false,
       message:
-        "Version 2.1.117 is out. T3 Code runs /Applications/Tool.app/Contents/Resources/bin/package-tool; update it with the app or tool that installed it.",
+        "Version 2.1.117 is out. Heiwa runs /Applications/Tool.app/Contents/Resources/bin/package-tool; update it with the app or tool that installed it.",
     });
   });
 
@@ -304,7 +304,7 @@ it.layer(NodeServices.layer)("providerMaintenance", (it) => {
     "pins npm updates to the global prefix that owns the package",
     () =>
       Effect.gen(function* () {
-        const tempDir = yield* makeTempDir("t3-npm-capabilities");
+        const tempDir = yield* makeTempDir("heiwa-npm-capabilities");
         const link = linkIntoPackage(tempDir, "package-tool", [
           "lib",
           "node_modules",
@@ -587,7 +587,7 @@ it.layer(NodeServices.layer)("providerMaintenance", (it) => {
 
   it.effect("proves Windows npm ownership from the package manifest beside the shim", () =>
     Effect.gen(function* () {
-      const tempDir = yield* makeTempDir("t3-npm-windows-capabilities");
+      const tempDir = yield* makeTempDir("heiwa-npm-windows-capabilities");
       const shim = NodePath.join(tempDir, "package-tool.cmd");
       NodeFS.mkdirSync(tempDir, { recursive: true });
       NodeFS.writeFileSync(shim, "@echo off\r\n");
@@ -629,7 +629,7 @@ it.layer(NodeServices.layer)("providerMaintenance", (it) => {
     "switches to pnpm updates when the real path lives in pnpm's global store",
     () =>
       Effect.gen(function* () {
-        const tempDir = yield* makeTempDir("t3-pnpm-capabilities");
+        const tempDir = yield* makeTempDir("heiwa-pnpm-capabilities");
         const link = linkIntoPackage(tempDir, "package-tool", [
           ".local",
           "share",
@@ -687,7 +687,7 @@ it.layer(NodeServices.layer)("providerMaintenance", (it) => {
     "advertises $case for pnpm-global installs",
     (fixture) =>
       Effect.gen(function* () {
-        const tempDir = yield* makeTempDir("t3-pnpm-latest");
+        const tempDir = yield* makeTempDir("heiwa-pnpm-latest");
         const pnpmBinDir = NodePath.join(tempDir, "pnpm-bin");
         writeExecutable(NodePath.join(pnpmBinDir, "pnpm"));
         const link = linkIntoPackage(tempDir, "package-tool", [
@@ -746,7 +746,7 @@ it.layer(NodeServices.layer)("providerMaintenance", (it) => {
     "switches to bun updates when the resolved binary lives in bun's global bin",
     () =>
       Effect.gen(function* () {
-        const tempDir = yield* makeTempDir("t3-bun-capabilities");
+        const tempDir = yield* makeTempDir("heiwa-bun-capabilities");
         const bunBinDir = NodePath.join(tempDir, ".bun", "bin");
         writeExecutable(NodePath.join(bunBinDir, "package-tool"));
 
@@ -770,7 +770,7 @@ it.layer(NodeServices.layer)("providerMaintenance", (it) => {
 
   it.effect.skipIf(windowsHost)("switches to native updates and runs the resolved executable", () =>
     Effect.gen(function* () {
-      const tempDir = yield* makeTempDir("t3-native-capabilities");
+      const tempDir = yield* makeTempDir("heiwa-native-capabilities");
       const nativeBinDir = NodePath.join(tempDir, ".local", "bin");
       const nativePath = NodePath.join(nativeBinDir, "native-package-tool");
       writeExecutable(nativePath);
@@ -804,7 +804,7 @@ it.layer(NodeServices.layer)("providerMaintenance", (it) => {
     (launcher, { skip }) => {
       if (windowsHost || (launcher === "symlink" && !symlinksSupported)) skip();
       return Effect.gen(function* () {
-        const tempDir = yield* makeTempDir("t3-native-mise");
+        const tempDir = yield* makeTempDir("heiwa-native-mise");
         const nativePath = NodePath.join(tempDir, ".local", "bin", "native-package-tool");
         if (launcher === "wrapper") {
           writeExecutable(nativePath);
@@ -840,7 +840,7 @@ it.layer(NodeServices.layer)("providerMaintenance", (it) => {
     "prefers npm ownership over the Node keg the package lives under",
     () =>
       Effect.gen(function* () {
-        const tempDir = yield* makeTempDir("t3-homebrew-node-capabilities");
+        const tempDir = yield* makeTempDir("heiwa-homebrew-node-capabilities");
         const keg = NodePath.join(tempDir, "Cellar", "node", "22.1.0");
         const target = NodePath.join(
           keg,
@@ -903,7 +903,7 @@ it.layer(NodeServices.layer)("providerMaintenance", (it) => {
 
   it.effect.skipIf(windowsHost)("carries the native updater's environment into the action", () =>
     Effect.gen(function* () {
-      const tempDir = yield* makeTempDir("t3-native-env");
+      const tempDir = yield* makeTempDir("heiwa-native-env");
       const nativePath = NodePath.join(tempDir, ".local", "bin", "native-package-tool");
       writeExecutable(nativePath);
       const resolver = makePackageManagedProviderMaintenanceResolver({
@@ -1032,7 +1032,7 @@ it.layer(NodeServices.layer)("providerMaintenance", (it) => {
     "stays manual-only when the keg is not under the resolved brew's prefix",
     () =>
       Effect.gen(function* () {
-        const tempDir = yield* makeTempDir("t3-homebrew-foreign-prefix");
+        const tempDir = yield* makeTempDir("heiwa-homebrew-foreign-prefix");
         const brewBinDir = NodePath.join(tempDir, "brew-bin");
         writeExecutable(NodePath.join(brewBinDir, "brew"));
         const kegBinary = NodePath.join(
@@ -1084,7 +1084,7 @@ it.layer(NodeServices.layer)("providerMaintenance", (it) => {
     "disables one-click updates for explicit custom binary paths it cannot safely map",
     () =>
       Effect.gen(function* () {
-        const tempDir = yield* makeTempDir("t3-custom-capabilities");
+        const tempDir = yield* makeTempDir("heiwa-custom-capabilities");
         const customPath = NodePath.join(tempDir, "tools", "package-tool");
         writeExecutable(customPath);
 
@@ -1107,7 +1107,7 @@ it.layer(NodeServices.layer)("providerMaintenance", (it) => {
     "falls back to the provider's own updater when no installer is proven",
     () =>
       Effect.gen(function* () {
-        const tempDir = yield* makeTempDir("t3-self-update-fallback");
+        const tempDir = yield* makeTempDir("heiwa-self-update-fallback");
         const customPath = NodePath.join(tempDir, "tools", "package-tool");
         writeExecutable(customPath);
         const selfUpdating = makePackageManagedProviderMaintenanceResolver({
@@ -1138,7 +1138,7 @@ it.layer(NodeServices.layer)("providerMaintenance", (it) => {
 
   it.effect.skipIf(!symlinksSupported)("updates Yarn global installs with yarn", () =>
     Effect.gen(function* () {
-      const tempDir = yield* makeTempDir("t3-yarn-capabilities");
+      const tempDir = yield* makeTempDir("heiwa-yarn-capabilities");
       const link = linkIntoPackage(tempDir, "package-tool", [
         ".config",
         "yarn",
@@ -1169,7 +1169,7 @@ it.layer(NodeServices.layer)("providerMaintenance", (it) => {
     "updates Volta installs only when Volta has the package",
     () =>
       Effect.gen(function* () {
-        const voltaHome = NodePath.join(yield* makeTempDir("t3-volta-capabilities"), ".volta");
+        const voltaHome = NodePath.join(yield* makeTempDir("heiwa-volta-capabilities"), ".volta");
         const shim = NodePath.join(voltaHome, "bin", "volta-shim");
         writeExecutable(shim);
         const link = NodePath.join(voltaHome, "bin", "package-tool");
@@ -1193,7 +1193,7 @@ it.layer(NodeServices.layer)("providerMaintenance", (it) => {
 
   it.effect.skipIf(windowsHost)("upgrades with the keg's own brew when brew is not on PATH", () =>
     Effect.gen(function* () {
-      const tempDir = yield* makeTempDir("t3-homebrew-keg-brew");
+      const tempDir = yield* makeTempDir("heiwa-homebrew-keg-brew");
       const brewPath = NodePath.join(tempDir, "bin", "brew");
       writeExecutable(brewPath);
       const kegBinary = NodePath.join(tempDir, "Cellar", "package-tool", "1.0.0", "bin", "tool");

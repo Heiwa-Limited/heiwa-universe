@@ -1,6 +1,6 @@
-import { ServerProviderModel } from "@t3tools/contracts";
+import { ServerProviderModel } from "@heiwa/contracts";
 import { MuseSettings } from "../settings.ts";
-import { resolveSpawnCommand } from "@t3tools/shared/shell";
+import { resolveSpawnCommand } from "@heiwa/shared/shell";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
@@ -18,7 +18,7 @@ import {
   providerModelsFromSettings,
   spawnAndCollect,
   type ProviderProbeResult,
-} from "@t3tools/provider-core/server/snapshotProbe";
+} from "@heiwa/provider-core/server/snapshotProbe";
 
 const MUSE_PRESENTATION = {
   displayName: "Muse Code",
@@ -46,7 +46,7 @@ export const makePendingMuseProvider = Effect.fn("makePendingMuseProvider")(func
       auth: { status: "unknown" },
       message: settings.enabled
         ? "Checking Muse Code CLI availability..."
-        : "Muse Code is disabled in T3 Code settings.",
+        : "Muse Code is disabled in Heiwa settings.",
     },
   });
 });
@@ -91,8 +91,8 @@ export const checkMuseProviderStatus = Effect.fn("checkMuseProviderStatus")(func
       status: "error",
       auth: { status: "unknown" },
       message: missing
-        ? "Muse Code CLI (`muse`) was not found. Install Muse Code and run `muse login` on this T3 server host."
-        : "Failed to execute Muse Code CLI. Check its binary path on this T3 server host.",
+        ? "Muse Code CLI (`muse`) was not found. Install Muse Code and run `muse login` on this Heiwa server host."
+        : "Failed to execute Muse Code CLI. Check its binary path on this Heiwa server host.",
     });
   }
   if (Option.isNone(versionResult.success)) {
@@ -128,7 +128,7 @@ export const checkMuseProviderStatus = Effect.fn("checkMuseProviderStatus")(func
       status: "error",
       auth: { status: "unknown" },
       message:
-        "Muse Code SDK could not read the model catalog. Check your Muse installation and run `muse login` on this T3 server host.",
+        "Muse Code SDK could not read the model catalog. Check your Muse installation and run `muse login` on this Heiwa server host.",
     });
   }
   const models = catalog.success.value;
@@ -143,7 +143,7 @@ export const checkMuseProviderStatus = Effect.fn("checkMuseProviderStatus")(func
         : {
             status: "warning",
             message:
-              "Muse Code returned no models. Run `muse login` on this T3 server host and refresh its status.",
+              "Muse Code returned no models. Run `muse login` on this Heiwa server host and refresh its status.",
           }),
     },
     models,

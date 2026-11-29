@@ -1,8 +1,8 @@
 // @effect-diagnostics nodeBuiltinImport:off -- Mail intake runs against a synthetic Envelope Index.
 import * as NodeSqlite from "node:sqlite";
 import { assert, describe, it } from "@effect/vitest";
-import * as NodeSqliteClient from "@t3tools/shared/nodeSqliteClient";
-import { NativeWorkflowError } from "@t3tools/contracts";
+import * as NodeSqliteClient from "@heiwa/shared/nodeSqliteClient";
+import { NativeWorkflowError } from "@heiwa/contracts";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

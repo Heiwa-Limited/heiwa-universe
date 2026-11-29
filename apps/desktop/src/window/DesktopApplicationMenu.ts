@@ -3,7 +3,7 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import { isSourcePreviewVersion, SOURCE_UPDATES_MENU_ACTION } from "@t3tools/contracts";
+import { isSourcePreviewVersion, SOURCE_UPDATES_MENU_ACTION } from "@heiwa/contracts";
 
 import type * as Electron from "electron";
 
@@ -31,7 +31,7 @@ export class DesktopApplicationMenu extends Context.Service<
   {
     readonly configure: Effect.Effect<void>;
   }
->()("@t3tools/desktop/window/DesktopApplicationMenu") {}
+>()("@heiwa/desktop/window/DesktopApplicationMenu") {}
 
 type DesktopApplicationMenuRuntimeServices =
   | DesktopEnvironment.DesktopEnvironment

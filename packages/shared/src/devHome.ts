@@ -54,7 +54,7 @@ export const resolveGitWorktreePath = Effect.fn("devHome.resolveGitWorktreePath"
  * Deliberately does not require the directory to exist yet: falling back
  * because it is missing would send callers at the shared home.
  */
-export const resolveWorktreeT3Home = Effect.fn("devHome.resolveWorktreeT3Home")(function* (
+export const resolveWorktreeHeiwaHome = Effect.fn("devHome.resolveWorktreeHeiwaHome")(function* (
   cwd: string,
 ): Effect.fn.Return<string | undefined, never, FileSystem.FileSystem | Path.Path> {
   const worktreePath = yield* resolveGitWorktreePath(cwd);

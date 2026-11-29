@@ -1,5 +1,5 @@
-import { WS_METHODS } from "@t3tools/contracts";
-import { createEnvironmentRpcSubscriptionAtomFamily } from "@t3tools/client-runtime/state/runtime";
+import { WS_METHODS } from "@heiwa/contracts";
+import { createEnvironmentRpcSubscriptionAtomFamily } from "@heiwa/client-runtime/state/runtime";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 

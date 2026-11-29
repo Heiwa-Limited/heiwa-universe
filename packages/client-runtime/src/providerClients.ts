@@ -4,16 +4,16 @@ import {
   CodexSettings,
   isProviderDriverKind,
   ProviderDriverKind,
-} from "@t3tools/contracts";
-import { acpRegistryClient } from "@t3tools/provider-acp-registry/client";
-import { makeProviderClientRegistry } from "@t3tools/provider-core/client";
-import { modelShortName } from "@t3tools/provider-core/modelShortName";
-import { cursorClient } from "@t3tools/provider-cursor/client";
-import { fxClient } from "@t3tools/provider-fx/client";
-import { grokClient } from "@t3tools/provider-grok/client";
-import { museClient } from "@t3tools/provider-muse/client";
-import { openCodeClient } from "@t3tools/provider-opencode/client";
-import { piClient } from "@t3tools/provider-pi/client";
+} from "@heiwa/contracts";
+import { acpRegistryClient } from "@heiwa/provider-acp-registry/client";
+import { makeProviderClientRegistry } from "@heiwa/provider-core/client";
+import { modelShortName } from "@heiwa/provider-core/modelShortName";
+import { cursorClient } from "@heiwa/provider-cursor/client";
+import { fxClient } from "@heiwa/provider-fx/client";
+import { grokClient } from "@heiwa/provider-grok/client";
+import { museClient } from "@heiwa/provider-muse/client";
+import { openCodeClient } from "@heiwa/provider-opencode/client";
+import { piClient } from "@heiwa/provider-pi/client";
 
 export const providerClients = makeProviderClientRegistry([
   {

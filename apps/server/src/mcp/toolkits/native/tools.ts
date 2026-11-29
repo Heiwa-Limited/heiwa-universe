@@ -14,7 +14,7 @@ import {
   NativeWorkflowInput,
   NativeWorkflowResult,
   OrchestratorMcpFailure,
-} from "@t3tools/contracts";
+} from "@heiwa/contracts";
 import * as Schema from "effect/Schema";
 import { Tool, Toolkit, McpSchema } from "effect/ai";
 import * as ThreadManagementService from "../../../orchestration-v2/ThreadManagementService.ts";

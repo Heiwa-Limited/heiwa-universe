@@ -1,4 +1,4 @@
-import { ASSISTANT_CITATION_CONTEXT_LENGTH, type AssistantCitation } from "@t3tools/contracts";
+import { ASSISTANT_CITATION_CONTEXT_LENGTH, type AssistantCitation } from "@heiwa/contracts";
 
 import { mathWrapperOf } from "../markdown-clipboard";
 

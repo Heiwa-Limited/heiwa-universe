@@ -1,4 +1,4 @@
-import type { NativeAction, NativeProposal, NativeSource } from "@t3tools/contracts";
+import type { NativeAction, NativeProposal, NativeSource } from "@heiwa/contracts";
 
 const HEADINGS: Record<NativeAction["app"], Partial<Record<NativeAction["operation"], string>>> = {
   calendar: {

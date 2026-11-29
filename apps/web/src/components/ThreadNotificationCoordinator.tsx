@@ -2,8 +2,8 @@ import {
   type EnvironmentThreadShell,
   type PendingSubagentRequest,
   presentThreadShell,
-} from "@t3tools/client-runtime/state/models";
-import { isShownUnderParent } from "@t3tools/client-runtime/state/threads";
+} from "@heiwa/client-runtime/state/models";
+import { isShownUnderParent } from "@heiwa/client-runtime/state/threads";
 import type { AnyRouter } from "@tanstack/react-router";
 import {
   AuthSettingsWriteScope,
@@ -11,8 +11,8 @@ import {
   type NativeProposal,
   type OrchestrationV2ThreadShell,
   ThreadId,
-} from "@t3tools/contracts";
-import type { ClientSettings } from "@t3tools/contracts/settings";
+} from "@heiwa/contracts";
+import type { ClientSettings } from "@heiwa/contracts/settings";
 import * as Option from "effect/Option";
 import { AsyncResult, type AtomRegistry } from "effect/reactivity";
 import type { ReactNode } from "react";

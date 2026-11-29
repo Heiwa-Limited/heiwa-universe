@@ -1,6 +1,6 @@
-import type { EnvironmentId, RunId, ThreadId } from "@t3tools/contracts";
-import { assistantCitationsToPlainText } from "@t3tools/shared/assistantCitations";
-import { isAttachmentOnlyBootstrapPrompt } from "@t3tools/shared/composerContextReferences";
+import type { EnvironmentId, RunId, ThreadId } from "@heiwa/contracts";
+import { assistantCitationsToPlainText } from "@heiwa/shared/assistantCitations";
+import { isAttachmentOnlyBootstrapPrompt } from "@heiwa/shared/composerContextReferences";
 
 export const REMOVE_QUEUED_MESSAGE_ACCESSIBILITY_LABEL = "Remove queued message";
 

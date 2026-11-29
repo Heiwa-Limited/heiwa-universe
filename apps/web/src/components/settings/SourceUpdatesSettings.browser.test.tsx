@@ -1,4 +1,4 @@
-import type { DesktopBridge, DesktopSourceState } from "@t3tools/contracts";
+import type { DesktopBridge, DesktopSourceState } from "@heiwa/contracts";
 import { expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
 import { render } from "../../../test/render";

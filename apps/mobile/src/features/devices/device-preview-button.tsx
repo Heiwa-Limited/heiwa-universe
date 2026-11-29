@@ -28,12 +28,14 @@ export function DevicePreviewButton(props: {
         type="monochrome"
       />
       {!compact ? (
-        <AppText className="font-t3-medium text-xs text-foreground">
+        <AppText className="font-heiwa-medium text-xs text-foreground">
           {props.count === 1 ? "One device open" : `${props.count} devices open`}
         </AppText>
       ) : props.count > 1 ? (
         <View className="absolute right-1.5 top-1.5 min-w-4 items-center rounded-full bg-primary px-1">
-          <AppText className="text-2xs font-t3-bold text-primary-foreground">{props.count}</AppText>
+          <AppText className="text-2xs font-heiwa-bold text-primary-foreground">
+            {props.count}
+          </AppText>
         </View>
       ) : null}
     </Pressable>

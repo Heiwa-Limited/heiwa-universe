@@ -1,5 +1,5 @@
 {
-  "name": "@t3tools/evals",
+  "name": "@heiwa/evals",
   "private": true,
   "type": "module",
   "scripts": {
@@ -13,9 +13,9 @@
   },
   "dependencies": {
     "@effect/platform-node": "catalog:",
-    "@t3tools/contracts": "workspace:*",
-    "@t3tools/provider-core": "workspace:*",
-    "@t3tools/shared": "workspace:*",
+    "@heiwa/contracts": "workspace:*",
+    "@heiwa/provider-core": "workspace:*",
+    "@heiwa/shared": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

@@ -1,4 +1,4 @@
-import { AuthMcpClientAccess, EnvironmentId, type PeerLinkSummary } from "@t3tools/contracts";
+import { AuthMcpClientAccess, EnvironmentId, type PeerLinkSummary } from "@heiwa/contracts";
 import * as Console from "effect/Console";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -79,7 +79,7 @@ const environmentLinkCommand = Command.make("link", {
   ...authLocationFlags,
   url: Argument.String("url").pipe(
     Argument.withDescription(
-      "Where the other environment answers: its T3 Connect, Tailscale, LAN or loopback address.",
+      "Where the other environment answers: its Heiwa Connect, Tailscale, LAN or loopback address.",
     ),
   ),
   alternateUrl: Flag.String("url").pipe(

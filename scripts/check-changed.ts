@@ -23,7 +23,7 @@ import * as NodeOS from "node:os";
 
 import * as NodeRuntime from "@effect/platform-node/NodeRuntime";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@heiwa/shared/HostProcess";
 import * as Clock from "effect/Clock";
 import * as Config from "effect/Config";
 import * as Console from "effect/Console";
@@ -176,7 +176,7 @@ const TEST = /\.test\.[cm]?[jt]sx?$/;
 const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 export const crossFileTests = (files: ReadonlyArray<string>, affected: ReadonlyArray<string>) => [
-  ...(affected.includes("t3") ? ["apps/server/src/provider/AgentContextBudget.test.ts"] : []),
+  ...(affected.includes("heiwa") ? ["apps/server/src/provider/AgentContextBudget.test.ts"] : []),
   ...(files.includes("apps/desktop/src/app/DesktopUserData.ts")
     ? [
         "apps/desktop/src/app/DesktopClerk.test.ts",
@@ -192,12 +192,12 @@ export const crossFileTestDirectories = (files: ReadonlyArray<string>) =>
   files.some((file) =>
     [
       "vite.config.ts",
-      "oxlint-plugin-t3code/index.ts",
-      "oxlint-plugin-t3code/utils.ts",
-      "oxlint-plugin-t3code/test/utils.ts",
+      "oxlint-plugin-heiwa/index.ts",
+      "oxlint-plugin-heiwa/utils.ts",
+      "oxlint-plugin-heiwa/test/utils.ts",
     ].includes(file),
   )
-    ? ["oxlint-plugin-t3code/rules"]
+    ? ["oxlint-plugin-heiwa/rules"]
     : [];
 
 // A flag wins over its environment variable; either must be a positive integer.
@@ -428,7 +428,7 @@ const checkChanged = Effect.fn("checkChanged")(function* (input: {
   // Cached registry metadata limits this to patches stranded by local changes, not registry drift.
   const checkPatches = Effect.scoped(
     Effect.gen(function* () {
-      const temp = yield* fs.makeTempDirectoryScoped({ prefix: "t3-patch-check-" });
+      const temp = yield* fs.makeTempDirectoryScoped({ prefix: "heiwa-patch-check-" });
       const copy = Effect.fnUntraced(function* (relative: string) {
         const dest = path.join(temp, relative);
         yield* fs.makeDirectory(path.dirname(dest), { recursive: true });

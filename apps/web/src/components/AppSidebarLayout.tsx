@@ -1,6 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
 import * as Schema from "effect/Schema";
-import { SOURCE_UPDATES_MENU_ACTION } from "@t3tools/contracts";
+import { SOURCE_UPDATES_MENU_ACTION } from "@heiwa/contracts";
 import {
   useEffect,
   useState,
@@ -329,7 +329,7 @@ function SidebarControl() {
     context: { usagePageOpen },
   });
 
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- window keydown listener that toggles the sidebar on its shortcut
+  // oxlint-disable-next-line heiwa/no-unreasoned-state-sync -- window keydown listener that toggles the sidebar on its shortcut
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.defaultPrevented) return;

@@ -1,4 +1,4 @@
-import { getPairingTokenFromUrl, setPairingTokenOnUrl } from "@t3tools/shared/remote";
+import { getPairingTokenFromUrl, setPairingTokenOnUrl } from "@heiwa/shared/remote";
 
 export interface HostedPairingRequest {
   readonly host: string;
@@ -91,7 +91,7 @@ export function buildHostedChannelSelectionUrl(input: {
 }): string | null {
   const hostedAppUrl = configuredHostedAppUrl();
   if (hostedAppUrl === null) return null;
-  const url = new URL("/__t3code/channel", hostedAppUrl);
+  const url = new URL("/__heiwa/channel", hostedAppUrl);
   url.searchParams.set("channel", input.channel);
   return url.toString();
 }

@@ -1,5 +1,5 @@
 import { expect, it } from "@effect/vitest";
-import type { DesktopSourceState } from "@t3tools/contracts";
+import type { DesktopSourceState } from "@heiwa/contracts";
 import * as Effect from "effect/Effect";
 import type * as Electron from "electron";
 import { ElectronWindow } from "../../electron/ElectronWindow.ts";

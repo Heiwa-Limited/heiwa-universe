@@ -12,8 +12,8 @@ import {
   type OrchestrationV2ProviderSession,
   type OrchestrationV2ProviderThread,
   type OrchestrationV2ThreadProjection,
-} from "@t3tools/contracts";
-import * as NodeSqliteClient from "@t3tools/shared/nodeSqliteClient";
+} from "@heiwa/contracts";
+import * as NodeSqliteClient from "@heiwa/shared/nodeSqliteClient";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -46,8 +46,8 @@ import * as ProjectionMaintenance from "../ProjectionMaintenance.ts";
 import * as ProjectionStore from "../ProjectionStore.ts";
 import * as ProviderAdapterRegistry from "../ProviderAdapterRegistry.ts";
 import * as ProviderReplayHarness from "../testkit/ProviderReplayHarness.ts";
-import { checkpointWorkspace } from "@t3tools/provider-testing/replayWorkspace";
-import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
+import { checkpointWorkspace } from "@heiwa/provider-testing/replayWorkspace";
+import * as ProviderAdapter from "@heiwa/provider-core/server/ProviderAdapter";
 
 const PROJECT_ID = "project:cutover";
 const ACTIVE_THREAD = "thread:cutover:active";
@@ -210,7 +210,7 @@ const seedV1Database = (fixturePath: string, workspace: string) =>
         createdAt: "2026-01-01T00:00:00.000Z",
         updatedAt: "2026-01-05T00:00:00.000Z",
         linkedPullRequestJson:
-          '{"projectId":"project:cutover","repository":"pingdotgg/t3code","number":9100,"url":"https://github.com/pingdotgg/t3code/pull/9100"}',
+          '{"projectId":"project:cutover","repository":"Heiwa-Limited/heiwa-universe","number":9100,"url":"https://github.com/Heiwa-Limited/heiwa-universe/pull/9100"}',
       });
       yield* insertMessage({
         messageId: "message:cutover:active:1",
@@ -660,7 +660,7 @@ describe("orchestration v2 legacy v1 cutover", () => {
           const fs = yield* FileSystem.FileSystem;
           const path = yield* Path.Path;
           const workspace = yield* checkpointWorkspace("legacy-v1-cutover");
-          const stateDir = yield* fs.makeTempDirectory({ prefix: "t3-v1-cutover-state-" });
+          const stateDir = yield* fs.makeTempDirectory({ prefix: "heiwa-v1-cutover-state-" });
           const fixturePath = path.join(stateDir, "v1-source.sqlite");
           const copyPath = path.join(stateDir, "userdata", "state.sqlite");
           yield* fs.makeDirectory(path.join(stateDir, "userdata"), { recursive: true });

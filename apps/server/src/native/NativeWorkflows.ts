@@ -13,7 +13,7 @@ import {
   NativeWorkflowError,
   type NativeReadInput,
   type NativeWorkflowInput,
-} from "@t3tools/contracts";
+} from "@heiwa/contracts";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -205,7 +205,7 @@ export const nativeDayWindow = (now: DateTime.Utc, zone: DateTime.TimeZone) => {
 export class NativeExecutionAuthority extends Context.Service<
   NativeExecutionAuthority,
   { readonly origin: string; readonly check: Effect.Effect<void, NativeWorkflowError> }
->()("t3/native/NativeWorkflows/NativeExecutionAuthority") {}
+>()("heiwa/native/NativeWorkflows/NativeExecutionAuthority") {}
 
 const make = Effect.gen(function* () {
   const sql = yield* SqlClient.SqlClient;
@@ -756,5 +756,5 @@ const make = Effect.gen(function* () {
 export class NativeWorkflows extends Context.Service<
   NativeWorkflows,
   Effect.Success<typeof make>
->()("t3/native/NativeWorkflows") {}
+>()("heiwa/native/NativeWorkflows") {}
 export const layer = Layer.effect(NativeWorkflows, make);

@@ -119,7 +119,7 @@ it.each([
   ["ssh://git@github.com/Heiwa-Limited/heiwa-universe", true],
   ["https://github.com/Heiwa-Limited/heiwa-universe.evil", false],
   ["https://github.com.evil.test/Heiwa-Limited/heiwa-universe.git", false],
-  ["https://github.com/pingdotgg/t3code.git", false],
+  ["https://github.com/someone-else/heiwa-universe.git", false],
   ["https://github.com/Heiwa-Limited/heiwa-universe.git?redirect=evil", false],
 ])("validates the update authority: %s", (remote, allowed) => {
   assert.equal(isHeiwaSource(remote), allowed);

@@ -1,7 +1,7 @@
 # Triage an issue
 
-Triage lets your own coding agent investigate a T3 Code problem. The agent
-reads the logs and state of the machine, checks the T3 Code source for that
+Triage lets your own coding agent investigate a Heiwa problem. The agent
+reads the logs and state of the machine, checks the Heiwa source for that
 version, finds known issues, and can help you write a good GitHub issue. It asks
 before it applies a fix or posts anything.
 
@@ -9,7 +9,7 @@ before it applies a fix or posts anything.
 
 Open the command palette and choose **Triage an issue**. A new thread with no
 project opens, with the triage playbook linked in the message. Choose any
-provider, describe what went wrong after the link, and send. T3 Code gets the
+provider, describe what went wrong after the link, and send. Heiwa gets the
 source for the server's version while you write.
 
 Triage runs on the machine of the thread or draft that you have open. With
@@ -23,7 +23,7 @@ Code server, so it gives you any restart steps and does not do them itself.
 If the app does not start, or triage does not work in the app, run:
 
 ```sh
-npx t3 triage
+npx heiwa triage
 ```
 
 It starts Claude Code or Codex in your terminal with the same instructions.

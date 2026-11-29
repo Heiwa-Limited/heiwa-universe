@@ -1,4 +1,4 @@
-import { isSourcePreviewVersion } from "@t3tools/contracts";
+import { isSourcePreviewVersion } from "@heiwa/contracts";
 import { APP_VERSION } from "../../branding";
 import { stackedThreadToast, toastManager } from "../ui/toast";
 

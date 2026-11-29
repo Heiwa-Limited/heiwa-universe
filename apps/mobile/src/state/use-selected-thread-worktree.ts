@@ -1,4 +1,4 @@
-import type { ScopedThreadRef } from "@t3tools/contracts";
+import type { ScopedThreadRef } from "@heiwa/contracts";
 import * as Option from "effect/Option";
 
 import { useProject, useQuietThreadShell } from "./entities";

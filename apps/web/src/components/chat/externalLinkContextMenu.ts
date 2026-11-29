@@ -1,4 +1,4 @@
-import type { ContextMenuItem } from "@t3tools/contracts";
+import type { ContextMenuItem } from "@heiwa/contracts";
 
 type ExternalLinkContextMenuAction =
   | "open-in-preview"

@@ -5,8 +5,8 @@ import type {
   OrchestrationV2Subagent,
   OrchestrationV2SubagentWorkflow,
   OrchestrationV2TurnItem,
-} from "@t3tools/contracts";
-import { isOrchestrationV2WorkActive, isProviderNativeSubagentThread } from "@t3tools/contracts";
+} from "@heiwa/contracts";
+import { isOrchestrationV2WorkActive, isProviderNativeSubagentThread } from "@heiwa/contracts";
 
 export type RuntimeSubagentStatus =
   | "pending"

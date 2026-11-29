@@ -1,0 +1,10 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["HeiwaReviewDiffModule"],
+    "podspecPath": "HeiwaReviewDiffNative.podspec"
+  },
+  "android": {
+    "modules": ["expo.modules.heiwareviewdiff.HeiwaReviewDiffModule"]
+  }
+}

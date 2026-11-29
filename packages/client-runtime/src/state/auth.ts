@@ -2,8 +2,8 @@ import type {
   AuthAccessSnapshot,
   AuthAccessStreamEvent,
   AuthAccessStreamSnapshotEvent,
-} from "@t3tools/contracts";
-import { WS_METHODS } from "@t3tools/contracts";
+} from "@heiwa/contracts";
+import { WS_METHODS } from "@heiwa/contracts";
 import * as Stream from "effect/Stream";
 import { Atom } from "effect/reactivity";
 

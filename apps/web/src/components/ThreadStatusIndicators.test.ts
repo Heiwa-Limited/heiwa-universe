@@ -1,5 +1,5 @@
-import { SourceControlProviderKind } from "@t3tools/contracts";
-import { ProjectId, type PullRequestSummary, type VcsStatusResult } from "@t3tools/contracts";
+import { SourceControlProviderKind } from "@heiwa/contracts";
+import { ProjectId, type PullRequestSummary, type VcsStatusResult } from "@heiwa/contracts";
 import { describe, expect, it } from "@effect/vitest";
 
 import {
@@ -22,7 +22,7 @@ function status(overrides: Partial<VcsStatusResult> = {}): VcsStatusResult {
     pr: {
       number: 42,
       title: "PR branch",
-      url: "https://github.com/pingdotgg/t3code/pull/42",
+      url: "https://github.com/Heiwa-Limited/heiwa-universe/pull/42",
       baseRef: "main",
       headRef: "feature/current",
       state: "open",
@@ -35,7 +35,7 @@ function mergedFeaturePr(): NonNullable<VcsStatusResult["pr"]> {
   return {
     number: 42,
     title: "Feature PR",
-    url: "https://github.com/pingdotgg/t3code/pull/42",
+    url: "https://github.com/Heiwa-Limited/heiwa-universe/pull/42",
     baseRef: "main",
     headRef: "feature/current",
     state: "merged",
@@ -49,10 +49,10 @@ function pullRequestSummary(
   return {
     provider: SourceControlProviderKind.make("github"),
     projectId: ProjectId.make("project-1"),
-    repository: "pingdotgg/t3code",
+    repository: "Heiwa-Limited/heiwa-universe",
     number: 42,
     title: "Feature PR",
-    url: "https://github.com/pingdotgg/t3code/pull/42",
+    url: "https://github.com/Heiwa-Limited/heiwa-universe/pull/42",
     state,
     headBranch: "feature/current",
     baseBranch: "main",
@@ -81,9 +81,9 @@ describe("resolveDisplayedThreadPr", () => {
   const mergedPr = mergedFeaturePr();
   const linkedPullRequest = {
     projectId: ProjectId.make("project-1"),
-    repository: "pingdotgg/t3code",
+    repository: "Heiwa-Limited/heiwa-universe",
     number: 42,
-    url: "https://github.com/pingdotgg/t3code/pull/42",
+    url: "https://github.com/Heiwa-Limited/heiwa-universe/pull/42",
   };
   const provider = {
     kind: SourceControlProviderKind.make("github"),
@@ -107,7 +107,7 @@ describe("resolveDisplayedThreadPr", () => {
     const mainPr = {
       number: 99,
       title: "Unrelated main PR",
-      url: "https://github.com/pingdotgg/t3code/pull/99",
+      url: "https://github.com/Heiwa-Limited/heiwa-universe/pull/99",
       baseRef: "develop",
       headRef: "main",
       state: "merged" as const,

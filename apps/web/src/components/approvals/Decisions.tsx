@@ -1,5 +1,5 @@
 import { useAtomRefresh } from "@effect/atom-react";
-import type { Decision, EnvironmentId } from "@t3tools/contracts";
+import type { Decision, EnvironmentId } from "@heiwa/contracts";
 import { useState } from "react";
 
 import { decisionsAnswer, decisionsStatus } from "../../state/decisions";

@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import { AuthSettingsWriteScope, type NativeProposal } from "@t3tools/contracts";
+import { AuthSettingsWriteScope, type NativeProposal } from "@heiwa/contracts";
 import { AsyncResult } from "effect/reactivity";
 
 import { environmentIdsKey } from "../../state/environmentAtomList";

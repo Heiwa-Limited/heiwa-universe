@@ -11,13 +11,13 @@ TypeScript package. It does not use Cursor's ACP transport for V2 execution.
 - A paid Cursor plan on the account used for browser sign-in or `CURSOR_API_KEY`.
 - A model accepted by the Cursor SDK. `auto` is sent to the SDK as its `default` model selection.
 
-The adapter currently uses the SDK's local-agent runtime so runs operate in the selected T3 Code
-workspace. Cursor cloud agents need repository and cloud-environment configuration that T3 Code does
+The adapter currently uses the SDK's local-agent runtime so runs operate in the selected Heiwa
+workspace. Cursor cloud agents need repository and cloud-environment configuration that Heiwa does
 not expose yet.
 
 ## Sign in
 
-Choose **Sign in**, then open the sign-in page and complete it in your browser. T3 Code
+Choose **Sign in**, then open the sign-in page and complete it in your browser. Heiwa
 updates automatically when sign-in finishes. This works when connected to a remote environment too.
 On mobile, use **Settings > Providers** for an already configured Cursor instance.
 
@@ -36,7 +36,7 @@ The adapter supports:
 - creating and resuming local Cursor agent threads;
 - changing the model and model parameters between turns;
 - assistant text, reasoning, tool activity, plans, and todo streaming;
-- thread-scoped T3 Code MCP tools;
+- thread-scoped Heiwa MCP tools;
 - image attachments;
 - interruption, queued app messages, and orchestrator-owned interrupt/restart steering;
 - provider conversation snapshots through `Agent.messages.list()`;
@@ -65,7 +65,7 @@ isolation when Cursor Auto-review is enabled, because the SDK does not support a
 there. Restricted modes without Auto-review, including the default Auto-accept edits mode, still
 request the sandbox and cannot start on Windows. Explicit sandbox policies remain authoritative,
 including restrictive policies that the Windows SDK rejects. Explicit approval policy overrides
-control Auto-review, which is not represented as an interactive T3 Code approval flow.
+control Auto-review, which is not represented as an interactive Heiwa approval flow.
 
 The existing Cursor binary path and API endpoint settings belong to the CLI/ACP integration. Cursor
 V2 execution does not launch that binary, and the SDK does not expose an API endpoint override.
@@ -79,7 +79,7 @@ orchestrator, event store, projections, and checkpoint logic still run in tests.
 Record a fixture against the real SDK with:
 
 ```bash
-pnpm --filter t3 record:cursor-replay --scenario simple
+pnpm --filter heiwa record:cursor-replay --scenario simple
 ```
 
 Use `--out <path>` to record a temporary probe without replacing a checked-in fixture. Supported

@@ -1,9 +1,9 @@
-import { WS_METHODS } from "@t3tools/contracts";
+import { WS_METHODS } from "@heiwa/contracts";
 import {
   createEnvironmentRpcCommand,
   createEnvironmentRpcQueryAtomFamily,
   createEnvironmentRpcSubscriptionAtomFamily,
-} from "@t3tools/client-runtime/state/runtime";
+} from "@heiwa/client-runtime/state/runtime";
 import { connectionAtomRuntime } from "../connection/runtime";
 import { environmentAtomList } from "./environmentAtomList";
 export const nativeStatus = createEnvironmentRpcQueryAtomFamily(connectionAtomRuntime, {

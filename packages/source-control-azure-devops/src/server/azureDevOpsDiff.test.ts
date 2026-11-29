@@ -1,4 +1,4 @@
-import { unquoteGitPatchPath } from "@t3tools/shared/gitPatchPath";
+import { unquoteGitPatchPath } from "@heiwa/shared/gitPatchPath";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

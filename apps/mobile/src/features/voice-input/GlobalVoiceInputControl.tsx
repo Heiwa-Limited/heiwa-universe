@@ -168,7 +168,7 @@ function EdgeDictationPill(props: {
               <Text
                 className={cn(
                   "text-xs",
-                  isError ? "text-danger-foreground" : "font-t3-medium text-foreground",
+                  isError ? "text-danger-foreground" : "font-heiwa-medium text-foreground",
                 )}
                 numberOfLines={1}
               >

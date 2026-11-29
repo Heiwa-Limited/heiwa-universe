@@ -1,6 +1,6 @@
 import { useAtomCommand } from "~/state/use-atom-command";
-import { capitalizeTerm } from "@t3tools/client-runtime/source-control-clients";
-import type { EnvironmentId, PullRequestRef, PullRequestReviewVerdict } from "@t3tools/contracts";
+import { capitalizeTerm } from "@heiwa/client-runtime/source-control-clients";
+import type { EnvironmentId, PullRequestRef, PullRequestReviewVerdict } from "@heiwa/contracts";
 import { CheckIcon, MessageSquareIcon, XCircleIcon } from "lucide-react";
 import { useState, type ReactNode, type RefObject } from "react";
 

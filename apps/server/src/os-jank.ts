@@ -1,4 +1,4 @@
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@heiwa/shared/HostProcess";
 import {
   listLoginShellCandidates,
   mergePathEntries,
@@ -6,9 +6,9 @@ import {
   readPathFromLaunchctl,
   resolveWindowsEnvironment,
   setWindowsPath,
-} from "@t3tools/shared/shell";
+} from "@heiwa/shared/shell";
 import * as Effect from "effect/Effect";
-import { PRODUCT_DATA_DIRECTORY } from "@t3tools/shared/product";
+import { PRODUCT_DATA_DIRECTORY } from "@heiwa/shared/product";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as NodeOS from "node:os";

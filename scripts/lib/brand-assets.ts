@@ -7,7 +7,7 @@ export const BRAND_ASSET_PATHS = {
   productionIosIconPng: "assets/prod/black-ios-1024.png",
   productionMacIconPng: "assets/heiwa/icon.png",
   productionLinuxIconPng: "assets/prod/black-universal-1024.png",
-  productionWindowsIconIco: "assets/prod/t3-black-windows.ico",
+  productionWindowsIconIco: "assets/prod/heiwa-black-windows.ico",
   productionWebFaviconIco: "assets/heiwa/icon.png",
   productionWebFavicon16Png: "assets/heiwa/icon.png",
   productionWebFavicon32Png: "assets/heiwa/icon.png",

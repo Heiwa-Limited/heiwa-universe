@@ -11,7 +11,7 @@ import {
   RunAttemptId,
   RunId,
   ThreadId,
-} from "@t3tools/contracts";
+} from "@heiwa/contracts";
 import * as DateTime from "effect/DateTime";
 import * as Fiber from "effect/Fiber";
 import * as FileSystem from "effect/FileSystem";
@@ -25,16 +25,16 @@ import * as HttpClient from "effect/http/HttpClient";
 import {
   DEFAULT_HANDOFF_TOKEN_CAP,
   handoffBudget,
-} from "@t3tools/provider-core/server/handoffBudget";
-import * as ProviderEventLoggers from "@t3tools/provider-core/server/ProviderEventLoggers";
-import * as TestProviderHost from "@t3tools/provider-testing/TestProviderHost";
+} from "@heiwa/provider-core/server/handoffBudget";
+import * as ProviderEventLoggers from "@heiwa/provider-core/server/ProviderEventLoggers";
+import * as TestProviderHost from "@heiwa/provider-testing/TestProviderHost";
 import { CursorDriver } from "./driver.ts";
 import * as CursorAgentSdk from "./CursorAgentSdk.ts";
 import * as CursorSdk from "./CursorSdk.ts";
 import * as CursorKeychain from "./CursorKeychain.ts";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
-import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
+import * as IdAllocator from "@heiwa/provider-core/server/IdAllocator";
+import * as McpProviderSessions from "@heiwa/provider-core/server/McpProviderSessions";
+import * as ProviderAdapter from "@heiwa/provider-core/server/ProviderAdapter";
 import { Cursor } from "./sdk.ts";
 
 const layerTest = TestProviderHost.layer({ runBackgroundWork: false }).pipe(
@@ -84,7 +84,7 @@ it.layer(layerTest)("CursorDriver", (it) => {
           return { apiKey: "instance-browser-key", apiKeyExpiresAtMs: 4_000_000_000_000 };
         });
         const me = vi.spyOn(Cursor, "me").mockResolvedValue({
-          apiKeyName: "T3 Code",
+          apiKeyName: "Heiwa",
           createdAt: "2026-01-01T00:00:00.000Z",
           userEmail: "cursor@example.com",
         });
@@ -180,7 +180,7 @@ it.layer(layerTest)("CursorDriver", (it) => {
       const catalog = Promise.withResolvers<Array<SDKModel>>();
       const catalogRequested = Promise.withResolvers<void>();
       const me = vi.spyOn(Cursor, "me").mockResolvedValue({
-        apiKeyName: "T3 Code",
+        apiKeyName: "Heiwa",
         createdAt: "2026-01-01T00:00:00.000Z",
       });
       const models = vi.spyOn(Cursor.models, "list").mockImplementation(() => {

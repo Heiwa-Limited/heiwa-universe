@@ -167,7 +167,7 @@ export async function makeLocalWorkspaceTools(input: {
   helper?: string;
   approve: (name: string, args: Readonly<Record<string, unknown>>) => Promise<boolean>;
 }) {
-  // oxlint-disable-next-line t3code/no-global-process-runtime -- Plain async factory for the standalone local agent; no Effect runtime.
+  // oxlint-disable-next-line heiwa/no-global-process-runtime -- Plain async factory for the standalone local agent; no Effect runtime.
   if (process.platform !== "darwin")
     throw new Error("The Heiwa local workspace tool lane currently requires macOS.");
   const root = await NodeFSP.realpath(input.cwd);

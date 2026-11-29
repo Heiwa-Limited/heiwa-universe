@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import { npmReleaseDatabaseMigration } from "@t3tools/shared/cliRelease";
+import { npmReleaseDatabaseMigration } from "@heiwa/shared/cliRelease";
 import * as Effect from "effect/Effect";
 import { FetchHttpClient, HttpClient, HttpClientResponse } from "effect/http";
 import { AsyncResult, Atom } from "effect/reactivity";
@@ -16,7 +16,7 @@ export const npmReleaseAtom = Atom.family((spec: string) =>
   Atom.make(
     Effect.gen(function* () {
       const response = yield* HttpClient.get(
-        `https://registry.npmjs.org/t3/${encodeURIComponent(spec)}`,
+        `https://registry.npmjs.org/heiwa/${encodeURIComponent(spec)}`,
       );
       if (response.status === 404) return null;
       const body = yield* HttpClientResponse.filterStatusOk(response).pipe(
