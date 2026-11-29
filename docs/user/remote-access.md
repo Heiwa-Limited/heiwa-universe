@@ -25,7 +25,7 @@ Closing the desktop app's last window stops its local server. Saving your
 sign-in alone does not start a server or make the machine reachable.
 
 On your other device, sign in to the same Heiwa Connect account and choose the
-environment. On the app.heiwa.codes home page with no computer added yet, signing
+environment. On the app.heiwa.ltd home page with no computer added yet, signing
 in adds compatible computers linked to your account. Over SSH, the CLI prints a
 browser link and a short code. Open the link on any device, confirm the code
 matches, and approve. The CLI continues on its own, so you do not need to forward
@@ -177,7 +177,7 @@ If that port is already in use, choose another with
 
 ### Hosted web app
 
-[app.heiwa.codes](https://app.heiwa.codes) needs an HTTPS endpoint. It connects directly
+[app.heiwa.ltd](https://app.heiwa.ltd) needs an HTTPS endpoint. It connects directly
 to your server; a hosted pairing link does not make an unreachable backend
 reachable or convert HTTP to HTTPS.
 

@@ -93,7 +93,7 @@ repeating the call's outcome and duration, so event counts are not call counts.
 
 ## Delivery
 
-The server sends batches to the ingest endpoint at `ingest.heiwa.codes`, which archives
+The server sends batches to the ingest endpoint at `ingest.heiwa.ltd`, which archives
 every event and forwards some of them to PostHog. A send can fail after the endpoint
 has stored the batch, so every retry is a copy.
 [Delivery](../../apps/server/src/telemetry/AnalyticsService.ts) gives each event a

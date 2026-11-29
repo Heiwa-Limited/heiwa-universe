@@ -57,7 +57,7 @@ describe("desktop Codex callback helper", () => {
     const input = {
       authorizationUrl,
       returnUrl:
-        "https://app.heiwa.codes/settings/providers?environmentId=remote-one&instanceId=work",
+        "http://127.0.0.1:3773/settings/providers?environmentId=remote-one&instanceId=work",
       environmentId: EnvironmentId.make("remote-one"),
       instanceId: ProviderInstanceId.make("work"),
       flowId: "flow-one",

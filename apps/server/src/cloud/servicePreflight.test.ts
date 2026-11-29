@@ -28,7 +28,7 @@ it.each([1])("blocks legacy launcher protocol %i with exact recovery steps", (la
   expect(reason).toMatch(new RegExp(`\\b${launcherProtocol}\\b`));
   expect(reason).toMatch(new RegExp(`\\b${SERVICE_LAUNCHER_PROTOCOL}\\b`));
   expect(reason).toContain("install Heiwa 9.8.7");
-  expect(reason).not.toContain("heiwa.codes");
+  expect(reason).not.toContain("heiwa.ltd");
   expect(reason).toContain("heiwa service install");
   expect(reason).toContain("heiwa --version");
   expect(reason).toContain("which -a heiwa");

@@ -44,7 +44,7 @@ under Heiwa home. Pass `--yes` from a script.
 
 The service listens on your local network and Tailscale addresses, so the
 desktop and mobile apps on the same network connect directly instead of through
-Heiwa Connect. The hosted web app at app.heiwa.codes stays on Heiwa Connect, because
+Heiwa Connect. The hosted web app at app.heiwa.ltd stays on Heiwa Connect, because
 browsers block plain HTTP from an HTTPS page. The service does not answer on
 public addresses, and every device still needs to pair or sign in. To keep the service reachable from this machine only, set
 `HEIWA_HOST=127.0.0.1` in `service.env` (below). Any `HEIWA_HOST` value

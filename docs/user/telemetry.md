@@ -1,6 +1,6 @@
 # Product usage data
 
-The Heiwa server sends product usage events to Heiwa's own endpoint at `ingest.heiwa.codes`,
+The Heiwa server sends product usage events to Heiwa's own endpoint at `ingest.heiwa.ltd`,
 associated with a hashed account or installation identifier. To count how many installations one person
 uses, the server also sends hashed account identifiers: your Heiwa Connect account, your OpenAI and
 Claude accounts when you are signed in, and a random identifier for each device that connects. The endpoint keeps a copy of each

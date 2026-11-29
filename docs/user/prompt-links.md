@@ -15,9 +15,9 @@ and the model you picked. Sent messages have a **Copy prompt link** button too.
 You can also write a link by hand:
 
 ```
-https://app.heiwa.codes/new?prompt=Rate%20my%20swearing
-https://app.heiwa.codes/new?prompt=Fix%20the%20build&repo=owner/name&provider=codex&model=gpt-5.5
-https://app.heiwa.codes/new?pr=owner/name/123&prompt=Fix%20the%20failing%20check
+https://app.heiwa.ltd/new?prompt=Rate%20my%20swearing
+https://app.heiwa.ltd/new?prompt=Fix%20the%20build&repo=owner/name&provider=codex&model=gpt-5.5
+https://app.heiwa.ltd/new?pr=owner/name/123&prompt=Fix%20the%20failing%20check
 ```
 
 | Parameter  | Meaning                                                                       |
@@ -32,7 +32,7 @@ Encode the prompt for a URL. In JavaScript, use `encodeURIComponent`.
 
 ## Open a link
 
-On app.heiwa.codes, the link first asks where to open it: the desktop or mobile app, this browser
+On app.heiwa.ltd, the link first asks where to open it: the desktop or mobile app, this browser
 when it is connected to a machine, or the download page. Select **Remember my choice** to skip
 this step next time.
 
@@ -47,7 +47,7 @@ this step next time.
   worktree. Heiwa checks the code out only after you confirm, because the checkout runs your
   setup script on it.
 
-A thread link with a prompt, such as `https://app.heiwa.codes/<environment>/<thread>?prompt=…`,
+A thread link with a prompt, such as `https://app.heiwa.ltd/<environment>/<thread>?prompt=…`,
 puts the prompt in that thread's composer. If you already typed a draft there, Heiwa asks
 before it replaces it.
 

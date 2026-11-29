@@ -3,8 +3,8 @@ Pod::Spec.new do |s|
   s.version        = '1.0.0'
   s.summary        = 'Native UIKit controls for Heiwa mobile.'
   s.description    = 'UIKit-backed controls that match native iOS navigation chrome.'
-  s.author         = 'Heiwa Tools'
-  s.homepage       = 'https://heiwa.com'
+  s.author         = 'Heiwa Limited'
+  s.homepage       = 'https://heiwa.ltd'
   s.platforms      = {
     :ios => '18.0',
   }

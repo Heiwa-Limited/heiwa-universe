@@ -3,7 +3,7 @@
 Heiwa shows a setup flow when you open a new installation. Existing
 workspaces skip this flow.
 
-The hosted app at app.heiwa.codes does not open setup. With no computer connected,
+The hosted app at app.heiwa.ltd does not open setup. With no computer connected,
 it asks you to sign in to Heiwa Connect, then to run `npx heiwa connect` on your
 computer. From home, it adds compatible computers linked to your account and
 opens the app.

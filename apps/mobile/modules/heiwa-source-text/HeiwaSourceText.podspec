@@ -8,9 +8,9 @@ Pod::Spec.new do |s|
   s.version = package["version"]
   s.summary = "Native selectable source text for Heiwa mobile."
   s.description = "Fabric-backed styled source text with whole-document selection."
-  s.homepage = "https://heiwa.com"
+  s.homepage = "https://heiwa.ltd"
   s.license = { :type => "MIT", :file => "LICENSE" }
-  s.author = { "Heiwa Tools" => "hello@heiwa.com" }
+  s.author = { "Heiwa Limited" => "hello@heiwa.ltd" }
   s.platforms = { :ios => min_ios_version_supported }
   s.source = { :path => "." }
   s.source_files = "ios/**/*.{h,m,mm,cpp}"

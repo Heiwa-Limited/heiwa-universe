@@ -151,7 +151,7 @@ account limit, which Cloudflare raised to 20,000 calls per 5 minutes in October 
 was about 2,100).
 
 **Traffic dropped.** The Worker is down, a deploy broke it, or spans stopped reaching Axiom. Check
-`https://relay.heiwa.codes/health` first.
+`https://relay.heiwa.ltd/health` first.
 
 **Tunnel cleanup stopped / tunnel deletions failing.** Warnings for the five-minute reaper that deletes
 idle Cloudflare tunnels. "Stopped" counts sweeps that finished, so it also fires when every sweep

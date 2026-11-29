@@ -1463,7 +1463,7 @@ describe("relay routing fallback", () => {
 });
 
 describe("relay CORS", () => {
-  const origin = "https://app.heiwa.codes";
+  const origin = "https://app.heiwa.ltd";
 
   class HandlerFailed extends Data.TaggedError("HandlerFailed") {}
 

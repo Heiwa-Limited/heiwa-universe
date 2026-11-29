@@ -116,7 +116,7 @@ describe("link round trips", () => {
     );
     expect(promptLinkAppPath(`${hosted}/settings/general`, hosted)).toBeNull();
     // No hosted origin by default: upstream hosted links stay in the browser.
-    expect(promptLinkAppPath("https://app.heiwa.codes/env-1/thread-1?prompt=go")).toBeNull();
+    expect(promptLinkAppPath("https://app.heiwa.ltd/env-1/thread-1?prompt=go")).toBeNull();
     expect(promptLinkAppPath("https://evil.test/new?prompt=hi")).toBeNull();
     expect(promptLinkAppPath("heiwa://app/index.html")).toBeNull();
   });

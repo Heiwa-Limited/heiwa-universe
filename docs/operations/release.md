@@ -45,7 +45,7 @@ the version.
   - The release job's **Write release notes** step (`scripts/generate-release-notes.ts`) builds the body: a computed header line, a short summary from `gpt-6.1-terra`, and GitHub's generated list folded under `<details>`. It needs the `OPENAI_API_KEY` secret. The summary leaves out commits whose scopes are all mobile; the header counts every commit. The desktop update popover, on every channel, shows the highlights paragraph and the header counts as a short note per release, with the offered release's age from the update feed's `releaseDate`. The nightly Discord post shows the part above `<details>`. If the step fails or there is nothing to summarize, it writes no file and the release uses GitHub's generated notes as before.
 - Includes Electron auto-update metadata (for example `latest*.yml`, `nightly*.yml`, and `*.blockmap`) in release assets.
 - Builds a self-contained CLI archive per platform (`heiwa-<version>-<platform>-<arch>.tar.gz`, `.zip` on Windows) in the same job as that target's desktop artifact and attaches them to the GitHub Release with a `SHA256SUMS` file, on every channel, for five targets: macOS arm64, Linux x64 and arm64, Windows x64 and arm64. Every archive is smoke-tested on hardware of its own architecture, and every one but the Windows archives is also built and signed there. There is no macOS x64 archive: Node single-executables are unsupported on x64 macOS (the SEA docs list macOS as arm64 only) and the binary segfaults on start; the x64 desktop app is Electron and unaffected.
-  - The archive holds the server as a Node single-executable (`scripts/build-cli-archive.ts`), so unpacking it needs neither Node, npm, nor a compiler. It is the only form in which Heiwa manages a runtime: the desktop's SSH environments, the boot service, `heiwa update`, and the install scripts all download and verify this archive against `SHA256SUMS`. The `heiwa` npm package exists for people who run `npx heiwa` or `npm install -g heiwa` themselves, and it downloads this same archive too; nothing in the product installs from npm. The `curl | sh` installers are `scripts/install.sh` and `scripts/install.ps1`; the marketing site copies them into its `public/` at build time (`apps/marketing/scripts/stage-install-scripts.mjs`) and serves them at `heiwa.codes/install.sh` and `/install.ps1`.
+  - The archive holds the server as a Node single-executable (`scripts/build-cli-archive.ts`), so unpacking it needs neither Node, npm, nor a compiler. It is the only form in which Heiwa manages a runtime: the desktop's SSH environments, the boot service, `heiwa update`, and the install scripts all download and verify this archive against `SHA256SUMS`. The `heiwa` npm package exists for people who run `npx heiwa` or `npm install -g heiwa` themselves, and it downloads this same archive too; nothing in the product installs from npm. The `curl | sh` installers are `scripts/install.sh` and `scripts/install.ps1`; the marketing site copies them into its `public/` at build time (`apps/marketing/scripts/stage-install-scripts.mjs`) and serves them at `heiwa.ltd/install.sh` and `/install.ps1`.
   - The root `package.json` pins `engines.node` to the exact Node version used by development, CI and standalone executables. Keep it exact: cross-target builds download that version, and native executable builds reject a different host Node version. TEMPORARY: Linux arm64 executables build only on a Linux arm64 host and are injected with postject, because Node's `--build-sea` output cannot load on 16 or 64 KiB page kernels. Revert when [nodejs/node#67048](https://github.com/nodejs/node/issues/67048) is fixed. Runtime changes need a new Heiwa release version because installed runtimes are cached by that version.
   - macOS archives are signed with the Developer ID certificate and notarized when the Apple secrets are present (ad hoc otherwise, which still runs from `curl`/`tar` installs). Windows executables use the same Azure Trusted Signing setup as the installer. Every native addon in the macOS archive is signed too, since the hardened runtime refuses unsigned libraries.
   - Each archive is extracted and executed (`scripts/smoke-cli-archive.ts`) on its build runner, or on the `verify_runner` for Windows.
@@ -354,20 +354,20 @@ Required GitHub Actions secrets:
 Optional GitHub Actions variables:
 
 - `VERCEL_TEAM_SLUG`: overrides the Vercel CLI scope when the team slug is preferred over the `VERCEL_ORG_ID` secret.
-- `HEIWA_WEB_ROUTER_URL`: defaults to `https://app.heiwa.codes`.
-- `HEIWA_WEB_LATEST_DOMAIN`: defaults to `latest.app.heiwa.codes`.
-- `HEIWA_WEB_NIGHTLY_DOMAIN`: defaults to `nightly.app.heiwa.codes`.
+- `HEIWA_WEB_ROUTER_URL`: defaults to `https://app.heiwa.ltd`.
+- `HEIWA_WEB_LATEST_DOMAIN`: defaults to `latest.app.heiwa.ltd`.
+- `HEIWA_WEB_NIGHTLY_DOMAIN`: defaults to `nightly.app.heiwa.ltd`.
 
 Required Vercel domains:
 
-- `app.heiwa.codes`: the router domain users open, updated by stable releases.
-- `latest.app.heiwa.codes`: channel alias updated by stable releases.
-- `nightly.app.heiwa.codes`: channel alias updated by nightly releases.
+- `app.heiwa.ltd`: the router domain users open, updated by stable releases.
+- `latest.app.heiwa.ltd`: channel alias updated by stable releases.
+- `nightly.app.heiwa.ltd`: channel alias updated by nightly releases.
 
 The router domain uses `apps/web/vercel.ts` routes. Users opt into a channel by
 visiting `/__heiwa/channel?channel=latest` or
 `/__heiwa/channel?channel=nightly`; the router stores the
-`heiwa_web_channel` cookie and rewrites future requests on `app.heiwa.codes` to
+`heiwa_web_channel` cookie and rewrites future requests on `app.heiwa.ltd` to
 the matching channel alias.
 
 The release deploy job rewrites release package versions before upload so the
@@ -387,7 +387,7 @@ One-time Vercel dashboard setup:
    `vercel.ts` setting is the source-of-truth, but disconnecting Git in the
    dashboard is also safe.
 4. Run one stable release deployment, or manually alias the current stable
-   deployment, so `app.heiwa.codes` points at a deployment containing the router
+   deployment, so `app.heiwa.ltd` points at a deployment containing the router
    rules in `apps/web/vercel.ts`. Future stable releases keep this alias current.
 
 ## Nightly builds
@@ -537,8 +537,8 @@ Checklist:
 
 There is no dry-run tag path. Pushing any accepted non-nightly tag, including
 `v0.0.0-test.1`, classifies the run as the stable channel. It publishes `heiwa` with npm dist-tag
-`latest`, creates a real GitHub Release, aliases the hosted app to `latest.app.heiwa.codes` and
-`app.heiwa.codes`, and can commit a version bump to `main` in the finalize job. Do not push a test tag
+`latest`, creates a real GitHub Release, aliases the hosted app to `latest.app.heiwa.ltd` and
+`app.heiwa.ltd`, and can commit a version bump to `main` in the finalize job. Do not push a test tag
 to validate the workflow.
 
 The workflow has no non-publishing `workflow_dispatch` mode. Use normal CI or local quality gates to

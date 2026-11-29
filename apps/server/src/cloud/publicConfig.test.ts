@@ -23,10 +23,10 @@ it.effect("rejects an insecure runtime relay URL override", () =>
 it.effect("rejects malformed or insecure hosted app URLs", () =>
   Effect.gen(function* () {
     for (const value of [
-      "app.heiwa.codes",
-      "http://app.heiwa.codes",
-      "https://app.heiwa.codes/nested",
-      "https://app.heiwa.codes?alias=true",
+      "app.heiwa.ltd",
+      "http://app.heiwa.ltd",
+      "https://app.heiwa.ltd/nested",
+      "https://app.heiwa.ltd?alias=true",
     ]) {
       const result = yield* hostedAppUrlConfig.pipe(
         provideEnv({ HEIWA_HOSTED_APP_URL: value }),

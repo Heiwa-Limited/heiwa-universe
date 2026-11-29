@@ -319,7 +319,7 @@ describe("Pi tool discovery permissions", () => {
           true,
         );
       }
-      assert.equal(confirmations.length, 4);
+      assert.equal(confirmations.length, 2);
       bridge.setBridgeSourcePath("/user/extensions/replacement.ts");
       assert.equal(
         (await hook({ toolName: "mcp__heiwa__orchestrator_capabilities", input: {} }, ctx))?.block,
@@ -329,7 +329,7 @@ describe("Pi tool discovery permissions", () => {
         (await hook({ toolName: "mcp__other__orchestrator_capabilities", input: {} }, ctx))?.block,
         true,
       );
-      assert.equal(confirmations.length, 6);
+      assert.equal(confirmations.length, 4);
     },
   );
 

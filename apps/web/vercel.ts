@@ -1,9 +1,9 @@
 import { matchers, routes, type Transform, type VercelConfig } from "@vercel/config/v1";
 
-const ROUTER_HOST = "app.heiwa.codes";
+const ROUTER_HOST = "app.heiwa.ltd";
 const HOSTED_WEB_CHANNEL_COOKIE = "heiwa_web_channel";
-const LATEST_ORIGIN = "https://latest.app.heiwa.codes";
-const NIGHTLY_ORIGIN = "https://nightly.app.heiwa.codes";
+const LATEST_ORIGIN = "https://latest.app.heiwa.ltd";
+const NIGHTLY_ORIGIN = "https://nightly.app.heiwa.ltd";
 const CLEAN_CHANNEL_QUERY_TRANSFORMS = [
   {
     type: "request.query",

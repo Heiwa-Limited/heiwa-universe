@@ -7,9 +7,9 @@ Pod::Spec.new do |s|
   s.version = package['version']
   s.summary = 'Native @pierre/highlights syntax highlighter for Heiwa mobile.'
   s.description = 'Runs the @pierre/highlights lexers, compiled from WebAssembly to C with wasm2c.'
-  s.homepage = 'https://heiwa.com'
+  s.homepage = 'https://heiwa.ltd'
   s.license = { :type => 'UNLICENSED' }
-  s.author = { 'Heiwa Tools' => 'hello@heiwa.com' }
+  s.author = { 'Heiwa Limited' => 'hello@heiwa.ltd' }
   s.platforms = { :ios => '16.1' }
   s.source = { :path => '.' }
   s.source_files = 'ios/**/*.swift', 'cpp/**/*.{c,h,inc}', 'Vendor/**/*.{c,h,inc}'

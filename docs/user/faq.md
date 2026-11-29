@@ -37,7 +37,7 @@ Heiwa drives Claude through Anthropic's Agent SDK. I confirmed it's a real bug o
 
 ## How do I use Heiwa remotely?
 
-Your agents run wherever Heiwa runs: your desktop, a server, a VPS. You connect to it from anywhere. I do this constantly. Less than 5% of my prompts run on my laptop. Run `npx heiwa connect` on that machine and you get really good remote support. Heiwa Connect is the easy path. LAN pairing and Tailscale work too, and [app.heiwa.codes](https://app.heiwa.codes) is the web client. [Remote access](./remote-access.md)
+Your agents run wherever Heiwa runs: your desktop, a server, a VPS. You connect to it from anywhere. I do this constantly. Less than 5% of my prompts run on my laptop. Run `npx heiwa connect` on that machine and you get really good remote support. Heiwa Connect is the easy path. LAN pairing and Tailscale work too, and [app.heiwa.ltd](https://app.heiwa.ltd) is the web client. [Remote access](./remote-access.md)
 
 ## How do I use Heiwa on my phone?
 

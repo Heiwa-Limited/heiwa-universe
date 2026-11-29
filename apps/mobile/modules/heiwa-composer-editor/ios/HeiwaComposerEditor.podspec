@@ -3,8 +3,8 @@ Pod::Spec.new do |s|
   s.version        = '1.0.0'
   s.summary        = 'Native attributed composer editor for Heiwa mobile.'
   s.description    = 'UIKit-backed rich text composer with atomic skill and file tokens.'
-  s.author         = 'Heiwa Tools'
-  s.homepage       = 'https://heiwa.com'
+  s.author         = 'Heiwa Limited'
+  s.homepage       = 'https://heiwa.ltd'
   s.platforms      = {
     :ios => '16.4',
   }
