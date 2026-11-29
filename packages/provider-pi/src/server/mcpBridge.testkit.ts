@@ -85,7 +85,7 @@ export async function loadMcpBridge(
       "async function",
     ),
   );
-  await NodeVM.runInNewContext(`${source}\nt3McpExtension(pi)`, {
+  await NodeVM.runInNewContext(`${source}\nheiwaMcpExtension(pi)`, {
     process: {
       env: {
         HEIWA_MCP_URL: "http://fixture.invalid/mcp",

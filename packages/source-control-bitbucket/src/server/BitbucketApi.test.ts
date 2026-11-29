@@ -32,7 +32,7 @@ const bitbucketPullRequest = {
   updated_on: "2026-01-02T00:00:00.000Z",
   links: {
     html: {
-      href: "https://bitbucket.org/Heiwa-Limited/heiwa-universe/pull-requests/42",
+      href: "https://bitbucket.org/heiwa-limited/heiwa-universe/pull-requests/42",
     },
   },
   source: {
@@ -45,19 +45,19 @@ const bitbucketPullRequest = {
   destination: {
     branch: { name: "main" },
     repository: {
-      full_name: "Heiwa-Limited/heiwa-universe",
-      workspace: { slug: "pingdotgg" },
+      full_name: "heiwa-limited/heiwa-universe",
+      workspace: { slug: "heiwa-limited" },
     },
   },
 };
 
 const repositoryJson = {
-  full_name: "Heiwa-Limited/heiwa-universe",
+  full_name: "heiwa-limited/heiwa-universe",
   links: {
-    html: { href: "https://bitbucket.org/Heiwa-Limited/heiwa-universe" },
+    html: { href: "https://bitbucket.org/heiwa-limited/heiwa-universe" },
     clone: [
-      { name: "https", href: "https://bitbucket.org/Heiwa-Limited/heiwa-universe.git" },
-      { name: "ssh", href: "git@bitbucket.org:Heiwa-Limited/heiwa-universe.git" },
+      { name: "https", href: "https://bitbucket.org/heiwa-limited/heiwa-universe.git" },
+      { name: "ssh", href: "git@bitbucket.org:heiwa-limited/heiwa-universe.git" },
     ],
   },
   mainbranch: { name: "main" },
@@ -86,7 +86,7 @@ function makeLayer(input: {
   );
   const gitMock = {
     readConfigValue: vi.fn<HostGit["readConfigValue"]>(() =>
-      Effect.succeed<string | null>("git@bitbucket.org:Heiwa-Limited/heiwa-universe.git"),
+      Effect.succeed<string | null>("git@bitbucket.org:heiwa-limited/heiwa-universe.git"),
     ),
     resolvePrimaryRemoteName: vi.fn<HostGit["resolvePrimaryRemoteName"]>(() =>
       Effect.succeed("origin"),
@@ -110,7 +110,7 @@ function makeLayer(input: {
       remotes: [
         {
           name: "origin",
-          url: input.remoteUrl ?? "git@bitbucket.org:Heiwa-Limited/heiwa-universe.git",
+          url: input.remoteUrl ?? "git@bitbucket.org:heiwa-limited/heiwa-universe.git",
           pushUrl: Option.none(),
           isPrimary: true,
         },
@@ -169,7 +169,7 @@ it.effect("parses pull request responses from the Bitbucket REST API", () => {
     assert.deepStrictEqual(result, {
       number: 42,
       title: "Add Bitbucket provider",
-      url: "https://bitbucket.org/Heiwa-Limited/heiwa-universe/pull-requests/42",
+      url: "https://bitbucket.org/heiwa-limited/heiwa-universe/pull-requests/42",
       baseRefName: "main",
       headRefName: "feature/source-control",
       state: "open",
@@ -180,7 +180,7 @@ it.effect("parses pull request responses from the Bitbucket REST API", () => {
     });
     assert.strictEqual(
       execute.mock.calls[0]?.[0].url,
-      "https://api.test.local/2.0/repositories/Heiwa-Limited/heiwa-universe/pullrequests/42",
+      "https://api.test.local/2.0/repositories/heiwa-limited/heiwa-universe/pullrequests/42",
     );
   }).pipe(Effect.provide(layer));
 });
@@ -219,7 +219,7 @@ it.effect.each([false, true])("honors PR URL repositories, context=%s", (withCon
                 baseUrl: "https://bitbucket.org",
               },
               remoteName: "origin",
-              remoteUrl: "git@bitbucket.org:Heiwa-Limited/heiwa-universe.git",
+              remoteUrl: "git@bitbucket.org:heiwa-limited/heiwa-universe.git",
             },
           }
         : {}),
@@ -262,7 +262,7 @@ it.effect.each([false, true])(
           ...bitbucketPullRequest,
           source: {
             ...bitbucketPullRequest.source,
-            repository: { full_name: "Heiwa-Limited/heiwa-universe" },
+            repository: { full_name: "heiwa-limited/heiwa-universe" },
           },
         }),
     });
@@ -280,7 +280,7 @@ it.effect.each([false, true])(
                   baseUrl: "https://bitbucket.org",
                 },
                 remoteName: "upstream",
-                remoteUrl: "git@bitbucket.org:PingDotGG/Heiwa.git",
+                remoteUrl: "git@bitbucket.org:Heiwa-Limited/Heiwa-Universe.git",
               },
             }
           : {}),
@@ -307,7 +307,7 @@ it.effect("lists pull requests with Bitbucket state and source branch query para
             state: "MERGED",
             source: {
               branch: { name: "feature/merged" },
-              repository: { full_name: "Heiwa-Limited/heiwa-universe" },
+              repository: { full_name: "heiwa-limited/heiwa-universe" },
             },
           },
         ],
@@ -327,7 +327,7 @@ it.effect("lists pull requests with Bitbucket state and source branch query para
     const request = execute.mock.calls[0]?.[0];
     assert.strictEqual(
       request?.url,
-      "https://api.test.local/2.0/repositories/Heiwa-Limited/heiwa-universe/pullrequests",
+      "https://api.test.local/2.0/repositories/heiwa-limited/heiwa-universe/pullrequests",
     );
     assert.deepStrictEqual(request?.urlParams.params, [
       ["pagelen", "10"],
@@ -358,14 +358,14 @@ it.effect("reads repository clone URLs and default branch", () => {
     const bitbucket = yield* BitbucketApi.BitbucketApi;
     const cloneUrls = yield* bitbucket.getRepositoryCloneUrls({
       cwd: "/repo",
-      repository: "Heiwa-Limited/heiwa-universe",
+      repository: "heiwa-limited/heiwa-universe",
     });
     const defaultBranch = yield* bitbucket.getDefaultBranch({ cwd: "/repo" });
 
     assert.deepStrictEqual(cloneUrls, {
-      nameWithOwner: "Heiwa-Limited/heiwa-universe",
-      url: "https://bitbucket.org/Heiwa-Limited/heiwa-universe.git",
-      sshUrl: "git@bitbucket.org:Heiwa-Limited/heiwa-universe.git",
+      nameWithOwner: "heiwa-limited/heiwa-universe",
+      url: "https://bitbucket.org/heiwa-limited/heiwa-universe.git",
+      sshUrl: "git@bitbucket.org:heiwa-limited/heiwa-universe.git",
     });
     assert.strictEqual(defaultBranch, "main");
   }).pipe(Effect.provide(layer));
@@ -394,7 +394,7 @@ it.effect.each([false, true])(
                       baseUrl: "https://bitbucket.org",
                     },
                     remoteName: "origin",
-                    remoteUrl: "git@bitbucket.org:Heiwa-Limited/heiwa-universe.git",
+                    remoteUrl: "git@bitbucket.org:heiwa-limited/heiwa-universe.git",
                   },
                 }
               : {}),
@@ -432,8 +432,8 @@ it.effect("prefers an explicit repository and uses context when the repository i
       remoteUrl: "git@bitbucket.org:another/context.git",
     };
     for (const repository of [
-      "Heiwa-Limited/heiwa-universe",
-      "https://bitbucket.org/Heiwa-Limited/heiwa-universe.git",
+      "heiwa-limited/heiwa-universe",
+      "https://bitbucket.org/heiwa-limited/heiwa-universe.git",
     ]) {
       yield* bitbucket.getRepositoryCloneUrls({ cwd: "/repo", context, repository });
     }
@@ -442,8 +442,8 @@ it.effect("prefers an explicit repository and uses context when the repository i
     assert.deepStrictEqual(
       execute.mock.calls.map(([request]) => request.url).toSorted(),
       [
-        "https://api.test.local/2.0/repositories/Heiwa-Limited/heiwa-universe",
-        "https://api.test.local/2.0/repositories/Heiwa-Limited/heiwa-universe",
+        "https://api.test.local/2.0/repositories/heiwa-limited/heiwa-universe",
+        "https://api.test.local/2.0/repositories/heiwa-limited/heiwa-universe",
         "https://api.test.local/2.0/repositories/another/context",
         "https://api.test.local/2.0/repositories/another/context/branching-model",
       ].toSorted(),
@@ -512,8 +512,8 @@ it.effect("sends a self-hosted Bitbucket remote nowhere unless an API base url i
     const cloud = makeLayer({ response, env: cloudEnv });
     yield* defaultBranch(cloud, false);
     assert.deepStrictEqual(requestedUrls(cloud), [
-      "https://api.bitbucket.org/2.0/repositories/Heiwa-Limited/heiwa-universe",
-      "https://api.bitbucket.org/2.0/repositories/Heiwa-Limited/heiwa-universe/branching-model",
+      "https://api.bitbucket.org/2.0/repositories/heiwa-limited/heiwa-universe",
+      "https://api.bitbucket.org/2.0/repositories/heiwa-limited/heiwa-universe/branching-model",
     ]);
 
     const configured = makeLayer({ response, remoteUrl });
@@ -551,8 +551,8 @@ it.effect(
       assert.deepStrictEqual(
         execute.mock.calls.map((call) => call[0].url).toSorted(),
         [
-          "https://api.test.local/2.0/repositories/Heiwa-Limited/heiwa-universe",
-          "https://api.test.local/2.0/repositories/Heiwa-Limited/heiwa-universe/branching-model",
+          "https://api.test.local/2.0/repositories/heiwa-limited/heiwa-universe",
+          "https://api.test.local/2.0/repositories/heiwa-limited/heiwa-universe/branching-model",
         ].toSorted(),
       );
     }).pipe(Effect.provide(layer));
@@ -608,7 +608,7 @@ it.effect("creates pull requests using the official REST payload shape", () => {
     const request = execute.mock.calls[0]?.[0];
     assert.strictEqual(
       request?.url,
-      "https://api.test.local/2.0/repositories/Heiwa-Limited/heiwa-universe/pullrequests",
+      "https://api.test.local/2.0/repositories/heiwa-limited/heiwa-universe/pullrequests",
     );
     assert.strictEqual(request?.method, "POST");
     assert.ok(request);
@@ -619,7 +619,7 @@ it.effect("creates pull requests using the official REST payload shape", () => {
       description: "PR body",
       source: {
         branch: { name: "feature/provider" },
-        repository: { full_name: "owner/heiwa" },
+        repository: { full_name: "owner/heiwa-universe" },
       },
       destination: {
         branch: { name: "main" },

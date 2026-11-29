@@ -199,11 +199,11 @@ const watchedPullRequestDetail = (input: {
   projectId: input.projectId,
   projectTitle: "Watch wake",
   workspaceRoot: "/workspace/watch",
-  repository: "Heiwa-Limited/heiwa-universe",
+  repository: "heiwa-limited/heiwa-universe",
   number: input.number,
   title: "Watched pull request",
   body: "",
-  url: `https://github.com/Heiwa-Limited/heiwa-universe/pull/${input.number}`,
+  url: `https://github.com/heiwa-limited/heiwa-universe/pull/${input.number}`,
   author: { login: "agent-user", name: null, avatarUrl: null },
   state: "open",
   isDraft: false,
@@ -2516,9 +2516,9 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         },
         branchPullRequest: {
           projectId,
-          repository: "Heiwa-Limited/heiwa-universe",
+          repository: "heiwa-limited/heiwa-universe",
           number: 1,
-          url: "https://github.com/Heiwa-Limited/heiwa-universe/pull/1",
+          url: "https://github.com/heiwa-limited/heiwa-universe/pull/1",
         },
       });
       for (const [index, number] of [2, 2, 1, 3].entries()) {
@@ -2527,9 +2527,9 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
           commandId: CommandId.make(`branch-pr-link-${index}`),
           threadId,
           host: "GitHub.com",
-          repository: "Pingdotgg/T3code",
+          repository: "Heiwa-Limited/Heiwa-Universe",
           number,
-          url: `https://github.com/Heiwa-Limited/heiwa-universe/pull/${number}`,
+          url: `https://github.com/heiwa-limited/heiwa-universe/pull/${number}`,
           source: "manual",
         });
         assert.deepEqual(
@@ -2542,7 +2542,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         commandId: CommandId.make("branch-pr-unlink"),
         threadId,
         host: "github.com",
-        repository: "Heiwa-Limited/heiwa-universe",
+        repository: "heiwa-limited/heiwa-universe",
         number: 1,
       });
       yield* orchestrator.dispatch({
@@ -2550,9 +2550,9 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         commandId: CommandId.make("branch-pr-link-after-unlink"),
         threadId,
         host: "github.com",
-        repository: "Heiwa-Limited/heiwa-universe",
+        repository: "heiwa-limited/heiwa-universe",
         number: 4,
-        url: "https://github.com/Heiwa-Limited/heiwa-universe/pull/4",
+        url: "https://github.com/heiwa-limited/heiwa-universe/pull/4",
         source: "manual",
       });
       assert.isTrue((yield* maintenance.rebuild).valid);
@@ -2566,9 +2566,9 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
           commandId: CommandId.make(`gitcafe-pr-link-${index}`),
           threadId,
           host: "git.cafe",
-          repository: "Heiwa-Limited/heiwa-universe",
+          repository: "heiwa-limited/heiwa-universe",
           number: 21353 + index,
-          url: `https://git.cafe/Heiwa-Limited/heiwa-universe/${route}/${21353 + index}`,
+          url: `https://git.cafe/heiwa-limited/heiwa-universe/${route}/${21353 + index}`,
           source: "manual",
         });
       }
@@ -2578,7 +2578,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
           ?.filter((link) => link.host === "git.cafe")
           .map((link) => link.url),
         [21353, 21354].map(
-          (number) => `https://git.cafe/Heiwa-Limited/heiwa-universe/pulls/${number}`,
+          (number) => `https://git.cafe/heiwa-limited/heiwa-universe/pulls/${number}`,
         ),
       );
     }),
@@ -2603,7 +2603,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         branch: null,
         worktreePath: null,
       });
-      const key = { host: "GitHub.com", repository: "Pingdotgg/T3code" };
+      const key = { host: "GitHub.com", repository: "Heiwa-Limited/Heiwa-Universe" };
       for (const number of [1, 2]) {
         yield* orchestrator.dispatch({
           type: "thread.pull-request.link",
@@ -2611,7 +2611,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
           threadId,
           ...key,
           number,
-          url: `https://github.com/Heiwa-Limited/heiwa-universe/pull/${number}`,
+          url: `https://github.com/heiwa-limited/heiwa-universe/pull/${number}`,
           source: number === 1 ? "manual" : "stack",
         });
       }
@@ -2620,7 +2620,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         linked?.pullRequests?.map(({ host, repository, number }) => ({ host, repository, number })),
         [1, 2].map((number) => ({
           host: "github.com",
-          repository: "Heiwa-Limited/heiwa-universe",
+          repository: "heiwa-limited/heiwa-universe",
           number,
         })),
       );
@@ -2651,7 +2651,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         threadId,
         ...key,
         number: 2,
-        url: "https://github.com/Heiwa-Limited/heiwa-universe/pull/2",
+        url: "https://github.com/heiwa-limited/heiwa-universe/pull/2",
         source: "stack",
       });
       assert.equal(
@@ -2669,7 +2669,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         threadId,
         ...key,
         number: 2,
-        url: "https://github.com/Heiwa-Limited/heiwa-universe/pull/2",
+        url: "https://github.com/heiwa-limited/heiwa-universe/pull/2",
         source: "manual",
       });
       assert.equal(
@@ -2698,8 +2698,8 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         branch: null,
         worktreePath: null,
       });
-      const key = { host: "github.com", repository: "Heiwa-Limited/heiwa-universe", number: 7 };
-      const url = "https://github.com/Heiwa-Limited/heiwa-universe/pull/7";
+      const key = { host: "github.com", repository: "heiwa-limited/heiwa-universe", number: 7 };
+      const url = "https://github.com/heiwa-limited/heiwa-universe/pull/7";
       const watchOf = Effect.map(
         orchestrator.getThreadShell(threadId),
         (thread) => thread?.pullRequests?.[0]?.watch,
@@ -2790,7 +2790,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         branch: null,
         worktreePath: null,
       });
-      const key = { host: "github.com", repository: "Heiwa-Limited/heiwa-universe" };
+      const key = { host: "github.com", repository: "heiwa-limited/heiwa-universe" };
       for (const number of [7, 8]) {
         yield* orchestrator.dispatch({
           type: "thread.pull-request.watch",
@@ -2800,7 +2800,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
           number,
           watching: true,
           link: {
-            url: `https://github.com/Heiwa-Limited/heiwa-universe/pull/${number}`,
+            url: `https://github.com/heiwa-limited/heiwa-universe/pull/${number}`,
             source: "agent",
           },
         });
@@ -2901,11 +2901,11 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         type: "thread.pull-request.watch" as const,
         threadId,
         host: "github.com",
-        repository: "Heiwa-Limited/heiwa-universe",
+        repository: "heiwa-limited/heiwa-universe",
         number: 7,
         watching: true,
         link: {
-          url: "https://github.com/Heiwa-Limited/heiwa-universe/pull/7",
+          url: "https://github.com/heiwa-limited/heiwa-universe/pull/7",
           source: "agent" as const,
         },
       };
@@ -2970,10 +2970,10 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         commandId: CommandId.make("pr-watch-unreadable-start"),
         threadId,
         host: "github.com",
-        repository: "Heiwa-Limited/heiwa-universe",
+        repository: "heiwa-limited/heiwa-universe",
         number: 8,
         watching: true,
-        link: { url: "https://github.com/Heiwa-Limited/heiwa-universe/pull/8", source: "agent" },
+        link: { url: "https://github.com/heiwa-limited/heiwa-universe/pull/8", source: "agent" },
       });
       const reactor = yield* PullRequestWatchReactor.make.pipe(
         Effect.provide(
@@ -3030,10 +3030,10 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
           commandId: CommandId.make(`pr-watch-told-${id}`),
           threadId,
           host: "github.com",
-          repository: "Heiwa-Limited/heiwa-universe",
+          repository: "heiwa-limited/heiwa-universe",
           number: 12,
           watching: on,
-          link: { url: "https://github.com/Heiwa-Limited/heiwa-universe/pull/12", source: "agent" },
+          link: { url: "https://github.com/heiwa-limited/heiwa-universe/pull/12", source: "agent" },
         });
       yield* watch(true, "start");
 
@@ -3128,10 +3128,10 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
           commandId: CommandId.make(`pr-watch-owed-${id}`),
           threadId,
           host: "github.com",
-          repository: "Heiwa-Limited/heiwa-universe",
+          repository: "heiwa-limited/heiwa-universe",
           number: 12,
           watching: on,
-          link: { url: "https://github.com/Heiwa-Limited/heiwa-universe/pull/12", source: "agent" },
+          link: { url: "https://github.com/heiwa-limited/heiwa-universe/pull/12", source: "agent" },
         });
       yield* watch(true, "start");
 
@@ -3243,7 +3243,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         branch: null,
         worktreePath: null,
       });
-      const key = { host: "github.com", repository: "Heiwa-Limited/heiwa-universe", number: 13 };
+      const key = { host: "github.com", repository: "heiwa-limited/heiwa-universe", number: 13 };
       const watch = (id: string) =>
         orchestrator.dispatch({
           type: "thread.pull-request.watch",
@@ -3251,7 +3251,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
           threadId,
           ...key,
           watching: true,
-          link: { url: "https://github.com/Heiwa-Limited/heiwa-universe/pull/13", source: "agent" },
+          link: { url: "https://github.com/heiwa-limited/heiwa-universe/pull/13", source: "agent" },
         });
       const watchOf = Effect.map(
         orchestrator.getThreadShell(threadId),
@@ -3297,7 +3297,7 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
                   author: { login: "reviewer", name: null, avatarUrl: null },
                   body: "One more thing.",
                   createdAt: commentAt,
-                  url: "https://github.com/Heiwa-Limited/heiwa-universe/pull/13#comment",
+                  url: "https://github.com/heiwa-limited/heiwa-universe/pull/13#comment",
                   path: null,
                   reviewState: null,
                 },
@@ -3365,14 +3365,14 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         branch: null,
         worktreePath: null,
       });
-      const key = { host: "github.com", repository: "Heiwa-Limited/heiwa-universe", number: 14 };
+      const key = { host: "github.com", repository: "heiwa-limited/heiwa-universe", number: 14 };
       yield* orchestrator.dispatch({
         type: "thread.pull-request.watch",
         commandId: CommandId.make("pr-watch-no-checks-start"),
         threadId,
         ...key,
         watching: true,
-        link: { url: "https://github.com/Heiwa-Limited/heiwa-universe/pull/14", source: "agent" },
+        link: { url: "https://github.com/heiwa-limited/heiwa-universe/pull/14", source: "agent" },
       });
 
       // A docs-only push that path filters keep every workflow off.
@@ -3469,14 +3469,14 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         branch: null,
         worktreePath: null,
       });
-      const key = { host: "github.com", repository: "Heiwa-Limited/heiwa-universe", number: 14 };
+      const key = { host: "github.com", repository: "heiwa-limited/heiwa-universe", number: 14 };
       yield* orchestrator.dispatch({
         type: "thread.pull-request.watch",
         commandId: CommandId.make("pr-watch-late-checks-start"),
         threadId,
         ...key,
         watching: true,
-        link: { url: "https://github.com/Heiwa-Limited/heiwa-universe/pull/14", source: "agent" },
+        link: { url: "https://github.com/heiwa-limited/heiwa-universe/pull/14", source: "agent" },
       });
 
       const headSha = "6074dd48ff";
@@ -3575,8 +3575,8 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         branch: null,
         worktreePath: null,
       });
-      const key = { host: "github.com", repository: "Heiwa-Limited/heiwa-universe", number: 14 };
-      const url = "https://github.com/Heiwa-Limited/heiwa-universe/pull/14";
+      const key = { host: "github.com", repository: "heiwa-limited/heiwa-universe", number: 14 };
+      const url = "https://github.com/heiwa-limited/heiwa-universe/pull/14";
       const watchOf = Effect.map(
         orchestrator.getThreadShell(threadId),
         (thread) => thread?.pullRequests?.[0]?.watch,
@@ -3657,8 +3657,8 @@ it.layer(layerTest)("OrchestrationV2LayerLive lifecycle", (it) => {
         branch: null,
         worktreePath: null,
       });
-      const key = { host: "github.com", repository: "Heiwa-Limited/heiwa-universe", number: 7 };
-      const url = "https://github.com/Heiwa-Limited/heiwa-universe/pull/7";
+      const key = { host: "github.com", repository: "heiwa-limited/heiwa-universe", number: 7 };
+      const url = "https://github.com/heiwa-limited/heiwa-universe/pull/7";
       yield* orchestrator.dispatch({
         type: "thread.pull-request.link",
         commandId: CommandId.make(`pr-watch-wake-link-${mode}`),
@@ -7001,8 +7001,8 @@ it.layer(Layer.fresh(layerSharedApplicationDataPlaneTest))("compact PR events", 
         branch: null,
         worktreePath: null,
       });
-      const key = { host: "github.com", repository: "Heiwa-Limited/heiwa-universe" };
-      const repositoryWebUrl = "https://github.com/Heiwa-Limited/heiwa-universe/pull/2";
+      const key = { host: "github.com", repository: "heiwa-limited/heiwa-universe" };
+      const repositoryWebUrl = "https://github.com/heiwa-limited/heiwa-universe/pull/2";
       for (const number of [1, 2]) {
         yield* orchestrator.dispatch({
           type: "thread.pull-request.link",
@@ -7010,14 +7010,14 @@ it.layer(Layer.fresh(layerSharedApplicationDataPlaneTest))("compact PR events", 
           threadId,
           ...key,
           number,
-          url: `https://github.com/Heiwa-Limited/heiwa-universe/pull/${number}`,
+          url: `https://github.com/heiwa-limited/heiwa-universe/pull/${number}`,
           source: "manual",
           ...(number === 2 ? { repositoryWebUrl } : {}),
         });
       }
       const watchedLink = {
-        url: "https://github.com/Heiwa-Limited/heiwa-universe/pull/3",
-        repositoryWebUrl: "https://github.com/Heiwa-Limited/heiwa-universe/pull/3",
+        url: "https://github.com/heiwa-limited/heiwa-universe/pull/3",
+        repositoryWebUrl: "https://github.com/heiwa-limited/heiwa-universe/pull/3",
         source: "manual" as const,
       };
       yield* orchestrator.dispatch({
@@ -7057,7 +7057,7 @@ it.layer(Layer.fresh(layerSharedApplicationDataPlaneTest))("compact PR events", 
           kind: "native",
           id: "updated",
           number: 2,
-          url: "https://github.com/Heiwa-Limited/heiwa-universe/pull/2",
+          url: "https://github.com/heiwa-limited/heiwa-universe/pull/2",
           base: "main",
           layers: [],
         },

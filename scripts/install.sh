@@ -23,7 +23,7 @@ heiwa_home="${HEIWA_HOME:-$HOME/.heiwa}"
 bin_dir="${HEIWA_INSTALL_BIN_DIR:-$HOME/.local/bin}"
 
 fail() {
-  printf '\nt3 install: %s\n' "$1" >&2
+  printf '\nheiwa install: %s\n' "$1" >&2
   exit 1
 }
 

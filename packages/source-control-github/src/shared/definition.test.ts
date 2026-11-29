@@ -7,11 +7,13 @@ const parse = (url: string) => definition.parseChangeRequestUrl(new URL(url));
 
 describe("GitHub change request URLs", () => {
   it("reads a pull request on any host, lower-casing host and repository", () => {
-    expect(parse("https://github.com/Heiwa/Heiwa/pull/123/files?w=1#diff")).toEqual({
+    expect(
+      parse("https://github.com/Heiwa-Limited/Heiwa-Universe/pull/123/files?w=1#diff"),
+    ).toEqual({
       host: "github.com",
-      repository: "Heiwa-Limited/heiwa-universe",
+      repository: "heiwa-limited/heiwa-universe",
       number: 123,
-      repositoryUrl: "https://github.com/Heiwa/Heiwa",
+      repositoryUrl: "https://github.com/Heiwa-Limited/Heiwa-Universe",
     });
     expect(parse("https://GHE.Example.com:8443/acme/web/pull/42/")).toEqual({
       host: "ghe.example.com",
@@ -23,12 +25,12 @@ describe("GitHub change request URLs", () => {
 
   it("claims only the two-segment pull route", () => {
     for (const url of [
-      "https://github.com/Heiwa-Limited/heiwa-universe/issues/123",
-      "https://github.com/Heiwa-Limited/heiwa-universe/pulls/123",
-      "https://github.com/Heiwa-Limited/heiwa-universe/pull/abc",
-      "https://github.com/Heiwa-Limited/heiwa-universe/pull/0",
+      "https://github.com/heiwa-limited/heiwa-universe/issues/123",
+      "https://github.com/heiwa-limited/heiwa-universe/pulls/123",
+      "https://github.com/heiwa-limited/heiwa-universe/pull/abc",
+      "https://github.com/heiwa-limited/heiwa-universe/pull/0",
       "https://github.com/group/sub/repo/pull/1",
-      "ftp://github.com/Heiwa-Limited/heiwa-universe/pull/1",
+      "ftp://github.com/heiwa-limited/heiwa-universe/pull/1",
     ]) {
       expect(parse(url), url).toBeNull();
     }
@@ -86,13 +88,13 @@ describe("GitHub change request URLs", () => {
     const candidate = (url: string) =>
       definition.changeRequestUrlFromReferenceAutolink(new URL(url));
     expect(
-      candidate("https://github.com/Heiwa-Limited/heiwa-universe/issues/8600#issuecomment-1"),
-    ).toBe("https://github.com/Heiwa-Limited/heiwa-universe/pull/8600#issuecomment-1");
+      candidate("https://github.com/heiwa-limited/heiwa-universe/issues/8600#issuecomment-1"),
+    ).toBe("https://github.com/heiwa-limited/heiwa-universe/pull/8600#issuecomment-1");
     expect(candidate("https://code.github.example.com/acme/web/issues/42")).toBe(
       "https://code.github.example.com/acme/web/pull/42",
     );
     expect(
-      candidate("https://github.com/Heiwa-Limited/heiwa-universe/issues/not-a-number"),
+      candidate("https://github.com/heiwa-limited/heiwa-universe/issues/not-a-number"),
     ).toBeNull();
     expect(candidate("https://code.example.test/acme/web/issues/42")).toBeNull();
   });

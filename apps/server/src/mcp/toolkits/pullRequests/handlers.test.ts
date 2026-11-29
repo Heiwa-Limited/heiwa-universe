@@ -59,14 +59,14 @@ const invocation = (
 
 function makeProject(
   repositoryIdentity: OrchestrationProjectShell["repositoryIdentity"] = {
-    canonicalKey: "github.com/Heiwa-Limited/heiwa-universe",
+    canonicalKey: "github.com/heiwa-limited/heiwa-universe",
     locator: {
       source: "git-remote",
       remoteName: "origin",
-      remoteUrl: "git@github.com:Heiwa/Heiwa.git",
+      remoteUrl: "git@github.com:Heiwa-Limited/Heiwa-Universe.git",
     },
     provider: SourceControlProviderKind.make("github"),
-    displayName: "Heiwa/Heiwa",
+    displayName: "Heiwa-Limited/Heiwa-Universe",
     owner: "Heiwa",
     name: "Heiwa",
   },
@@ -113,9 +113,9 @@ function makeLink(
   const { headBranch, baseBranch, ...rest } = overrides;
   return {
     host: "github.com",
-    repository: "Heiwa-Limited/heiwa-universe",
+    repository: "heiwa-limited/heiwa-universe",
     number,
-    url: `https://github.com/Heiwa-Limited/heiwa-universe/pull/${number}`,
+    url: `https://github.com/heiwa-limited/heiwa-universe/pull/${number}`,
     source: "manual",
     linkedAt: "2026-08-10T00:00:00.000Z",
     snapshot:
@@ -244,13 +244,13 @@ describe("pull request toolkit handlers", () => {
     Effect.gen(function* () {
       const harness = yield* makeHarness();
       const result = yield* harness.call("link_pull_request", {
-        url: "https://github.com/Heiwa/Heiwa/pull/123/files",
+        url: "https://github.com/Heiwa-Limited/Heiwa-Universe/pull/123/files",
       });
       expect(result).toEqual({
         host: "github.com",
-        repository: "Heiwa-Limited/heiwa-universe",
+        repository: "heiwa-limited/heiwa-universe",
         number: 123,
-        url: "https://github.com/Heiwa/Heiwa/pull/123/files",
+        url: "https://github.com/Heiwa-Limited/Heiwa-Universe/pull/123/files",
         alreadyLinked: false,
       });
       expect(yield* Ref.get(harness.commands)).toMatchObject([
@@ -258,7 +258,7 @@ describe("pull request toolkit handlers", () => {
           type: "thread.pull-request.link",
           threadId: THREAD_ID,
           host: "github.com",
-          repository: "Heiwa-Limited/heiwa-universe",
+          repository: "heiwa-limited/heiwa-universe",
           number: 123,
           source: "agent",
         },
@@ -270,7 +270,7 @@ describe("pull request toolkit handlers", () => {
     Effect.gen(function* () {
       const harness = yield* makeHarness();
       const result = yield* harness.call("watch_pull_request", {
-        url: "https://github.com/Heiwa-Limited/heiwa-universe/pull/9",
+        url: "https://github.com/heiwa-limited/heiwa-universe/pull/9",
       });
       expect(result).toMatchObject({ number: 9, watching: false, wasWatching: false });
       expect(yield* Ref.get(harness.commands)).toMatchObject([
@@ -278,7 +278,7 @@ describe("pull request toolkit handlers", () => {
           type: "thread.pull-request.watch",
           number: 9,
           watching: true,
-          link: { url: "https://github.com/Heiwa-Limited/heiwa-universe/pull/9", source: "agent" },
+          link: { url: "https://github.com/heiwa-limited/heiwa-universe/pull/9", source: "agent" },
         },
       ]);
     }),
@@ -306,12 +306,12 @@ describe("pull request toolkit handlers", () => {
         ]),
       });
       const error = yield* harness
-        .call("watch_pull_request", { repository: "Heiwa-Limited/heiwa-universe", number: 1 })
+        .call("watch_pull_request", { repository: "heiwa-limited/heiwa-universe", number: 1 })
         .pipe(Effect.flip);
       expect(error).toMatchObject({ _tag: "PullRequestNotOpenError", state: "merged" });
       expect(
         yield* harness.call("unwatch_pull_request", {
-          repository: "Heiwa-Limited/heiwa-universe",
+          repository: "heiwa-limited/heiwa-universe",
           number: 3,
         }),
       ).toMatchObject({ wasWatching: true });
@@ -330,7 +330,7 @@ describe("pull request toolkit handlers", () => {
         ]),
       });
       yield* harness.call("watch_pull_request", {
-        repository: "Heiwa-Limited/heiwa-universe",
+        repository: "heiwa-limited/heiwa-universe",
         number: 1,
       });
       expect(yield* Ref.get(harness.commands)).toMatchObject([
@@ -352,7 +352,7 @@ describe("pull request toolkit handlers", () => {
         },
       });
       const error = yield* harness
-        .call("watch_pull_request", { repository: "Heiwa-Limited/heiwa-universe", number: 1 })
+        .call("watch_pull_request", { repository: "heiwa-limited/heiwa-universe", number: 1 })
         .pipe(Effect.flip);
       expect(error).toMatchObject({ _tag: "PullRequestWatchFromSubagentError" });
       expect(yield* Ref.get(harness.commands)).toEqual([]);
@@ -372,7 +372,7 @@ describe("pull request toolkit handlers", () => {
         },
       });
       const result = yield* harness.call("link_pull_request", {
-        url: "https://github.com/Heiwa-Limited/heiwa-universe/pull/124",
+        url: "https://github.com/heiwa-limited/heiwa-universe/pull/124",
       });
       expect(result).toMatchObject({ number: 124, next: CHILD_PULL_REQUEST_REPORT_NEXT });
     }),
@@ -383,16 +383,16 @@ describe("pull request toolkit handlers", () => {
       for (const host of ["git.cafe", "staging.git.cafe"]) {
         for (const project of [makeProject(), makeProject(null)]) {
           for (const target of [
-            { host, repository: "PingDotGG/Heiwa", number: 21353 },
-            { url: `https://${host}/PingDotGG/Heiwa/pull/21353` },
-            { url: `https://${host}/PingDotGG/Heiwa/pulls/21353` },
+            { host, repository: "Heiwa-Limited/Heiwa-Universe", number: 21353 },
+            { url: `https://${host}/Heiwa-Limited/Heiwa-Universe/pull/21353` },
+            { url: `https://${host}/Heiwa-Limited/Heiwa-Universe/pulls/21353` },
           ]) {
             const harness = yield* makeHarness({ project });
             const result = yield* harness.call("link_pull_request", target);
-            const url = `https://${host}/Heiwa-Limited/heiwa-universe/pulls/21353`;
+            const url = `https://${host}/heiwa-limited/heiwa-universe/pulls/21353`;
             expect(result).toMatchObject({
               host,
-              repository: "Heiwa-Limited/heiwa-universe",
+              repository: "heiwa-limited/heiwa-universe",
               number: 21353,
               url,
             });
@@ -400,7 +400,7 @@ describe("pull request toolkit handlers", () => {
               {
                 type: "thread.pull-request.link",
                 host,
-                repository: "Heiwa-Limited/heiwa-universe",
+                repository: "heiwa-limited/heiwa-universe",
                 number: 21353,
                 url,
               },
@@ -488,7 +488,7 @@ describe("pull request toolkit handlers", () => {
           command.type === "thread.pull-request.link" ? "already linked" : null,
       });
       const result = yield* harness.call("link_pull_request", {
-        url: "https://github.com/Heiwa-Limited/heiwa-universe/pull/123",
+        url: "https://github.com/heiwa-limited/heiwa-universe/pull/123",
       });
       expect(result.alreadyLinked).toBe(true);
     }),
@@ -504,17 +504,17 @@ describe("pull request toolkit handlers", () => {
             : null,
       });
       const linked = yield* harness.call("unlink_pull_request", {
-        repository: "Heiwa-Limited/heiwa-universe",
+        repository: "heiwa-limited/heiwa-universe",
         number: 5,
       });
       expect(linked).toEqual({
         host: "github.com",
-        repository: "Heiwa-Limited/heiwa-universe",
+        repository: "heiwa-limited/heiwa-universe",
         number: 5,
         wasLinked: true,
       });
       const missing = yield* harness.call("unlink_pull_request", {
-        url: "https://github.com/Heiwa-Limited/heiwa-universe/pull/9",
+        url: "https://github.com/heiwa-limited/heiwa-universe/pull/9",
       });
       expect(missing.wasLinked).toBe(false);
       expect(yield* Ref.get(harness.commands)).toMatchObject([
@@ -528,7 +528,7 @@ describe("pull request toolkit handlers", () => {
       makeThread([
         makeLink(42, {
           host: "forge.example",
-          url: "http://forge.example:3000/Heiwa-Limited/heiwa-universe/pulls/42",
+          url: "http://forge.example:3000/heiwa-limited/heiwa-universe/pulls/42",
         }),
       ]),
     );
@@ -550,9 +550,9 @@ describe("pull request toolkit handlers", () => {
       expect(result.pullRequests.map((entry) => entry.number)).toEqual([3, 1, 2, 10]);
       expect(result.pullRequests[0]).toEqual({
         host: "github.com",
-        repository: "Heiwa-Limited/heiwa-universe",
+        repository: "heiwa-limited/heiwa-universe",
         number: 3,
-        url: "https://github.com/Heiwa-Limited/heiwa-universe/pull/3",
+        url: "https://github.com/heiwa-limited/heiwa-universe/pull/3",
         source: "agent",
         watching: false,
         state: "open",
@@ -583,7 +583,7 @@ describe("listThreadPullRequests", () => {
       kind: "native" as const,
       id: "stack-1",
       number: 1,
-      url: "https://github.com/Heiwa-Limited/heiwa-universe/stack/1",
+      url: "https://github.com/heiwa-limited/heiwa-universe/stack/1",
       base: "main",
       layers: [
         { number: 1, headBranch: "a", state: "open" as const },
@@ -644,7 +644,7 @@ describe("pull request guide tools", () => {
         const result = yield* harness.call("write_pull_request_guides", {
           pullRequests: [
             { url: "https://github.com/acme/web/pull/7" },
-            { repository: "Heiwa-Limited/heiwa-universe", number: 12 },
+            { repository: "heiwa-limited/heiwa-universe", number: 12 },
             { url: "https://github.com/someone/else/pull/1" },
           ],
         });
@@ -652,7 +652,7 @@ describe("pull request guide tools", () => {
           result.guides.map((guide) => [guide.repository, guide.number, guide.outcome]),
         ).toEqual([
           ["acme/web", 7, "started"],
-          ["Heiwa-Limited/heiwa-universe", 12, "started"],
+          ["heiwa-limited/heiwa-universe", 12, "started"],
           ["someone/else", 1, "failed"],
         ]);
         expect(result.guides[2]?.detail).toContain("No project in this environment");
@@ -671,8 +671,8 @@ describe("pull request guide tools", () => {
       const result = yield* harness.call("write_pull_request_guides", {
         pullRequests: [
           { url: "https://example.com/not-a-pull-request" },
-          { repository: "Heiwa-Limited/heiwa-universe" },
-          { repository: "Heiwa-Limited/heiwa-universe", number: 5 },
+          { repository: "heiwa-limited/heiwa-universe" },
+          { repository: "heiwa-limited/heiwa-universe", number: 5 },
         ],
       });
       expect(result.guides.map((guide) => guide.outcome)).toEqual(["failed", "failed", "started"]);

@@ -6603,9 +6603,9 @@ it.layer(layerTest)("ProjectionStoreV2", (it) => {
       });
       const link = {
         host: "github.com",
-        repository: "Heiwa-Limited/heiwa-universe",
+        repository: "heiwa-limited/heiwa-universe",
         number: 7,
-        url: "https://github.com/Heiwa-Limited/heiwa-universe/pull/7",
+        url: "https://github.com/heiwa-limited/heiwa-universe/pull/7",
         source: "agent" as const,
         linkedAt: DateTime.formatIso(at),
         snapshot: null,
@@ -6649,7 +6649,7 @@ it.layer(layerTest)("ProjectionStoreV2", (it) => {
       ]);
       assert.deepEqual((yield* store.getThreadShell(threadId))?.pendingBackgroundTasks, [
         {
-          taskId: "pull-request-watch:github.com/Heiwa-Limited/heiwa-universe#7",
+          taskId: "pull-request-watch:github.com/heiwa-limited/heiwa-universe#7",
           description: "Watching pull request #7",
           kind: "monitor",
           awaited: true,

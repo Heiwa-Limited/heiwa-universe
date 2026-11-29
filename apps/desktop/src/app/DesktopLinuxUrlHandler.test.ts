@@ -568,7 +568,7 @@ it.layer(NodeServices.layer)("DesktopLinuxUrlHandler theme icons", (it) => {
       yield* registerWithRealFileSystem(run);
       assert.deepEqual([...(yield* fileSystem.readDirectory(fixture.appsDir))].sort(), [
         "ltd.heiwa.Heiwa.png",
-        "ltd.heiwa.desktop.png",
+        "ltd.heiwa.heiwa.png",
       ]);
       for (const name of ["ltd.heiwa.desktop", "ltd.heiwa.Heiwa"]) {
         const target = path.join(fixture.appsDir, `${name}.png`);
@@ -592,7 +592,7 @@ it.layer(NodeServices.layer)("DesktopLinuxUrlHandler theme icons", (it) => {
       const path = yield* Path.Path;
       const fixture = yield* themeIconFixture(new Uint8Array([1, 2, 3]));
       yield* fixture.seedCache;
-      const lower = path.join(fixture.appsDir, "ltd.heiwa.desktop.png");
+      const lower = path.join(fixture.appsDir, "ltd.heiwa.heiwa.png");
       const upper = path.join(fixture.appsDir, "ltd.heiwa.Heiwa.png");
       yield* fileSystem.writeFile(lower, new Uint8Array([3, 2, 1]));
       yield* fileSystem.writeFile(upper, new Uint8Array([1, 2, 3]));

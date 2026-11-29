@@ -42,11 +42,11 @@ describe("GitCafe change request URLs", () => {
 
   it("reads its canonical /pull/ path and the older /pulls/ path on its own hosts", () => {
     for (const path of ["pull", "pulls"]) {
-      expect(parse(`https://git.cafe/PingDotGG/Heiwa/${path}/23897`), path).toEqual({
+      expect(parse(`https://git.cafe/Heiwa-Limited/Heiwa-Universe/${path}/23897`), path).toEqual({
         host: "git.cafe",
-        repository: "Heiwa-Limited/heiwa-universe",
+        repository: "heiwa-limited/heiwa-universe",
         number: 23897,
-        repositoryUrl: "https://git.cafe/PingDotGG/Heiwa",
+        repositoryUrl: "https://git.cafe/Heiwa-Limited/Heiwa-Universe",
       });
     }
     expect(parse("https://staging.git.cafe/team/repo/pull/7/files")).toMatchObject({
@@ -60,9 +60,9 @@ describe("GitCafe change request URLs", () => {
     for (const url of [
       "https://github.com/team/repo/pull/7",
       "https://forge.example/team/repo/pulls/7",
-      "https://git.cafe/Heiwa-Limited/heiwa-universe/issues/23897",
-      "https://git.cafe/Heiwa-Limited/heiwa-universe/pull/abc",
-      "https://git.cafe/Heiwa-Limited/heiwa-universe",
+      "https://git.cafe/heiwa-limited/heiwa-universe/issues/23897",
+      "https://git.cafe/heiwa-limited/heiwa-universe/pull/abc",
+      "https://git.cafe/heiwa-limited/heiwa-universe",
     ]) {
       expect(parse(url), url).toBeNull();
     }
