@@ -1,8 +1,5 @@
-import type { PullRequestContextMetadata } from "@t3tools/contracts";
-import {
-  capitalizeTerm,
-  sourceControlClients,
-} from "@t3tools/client-runtime/source-control-clients";
+import type { PullRequestContextMetadata } from "@heiwa/contracts";
+import { capitalizeTerm, sourceControlClients } from "@heiwa/client-runtime/source-control-clients";
 import { ArrowRightIcon } from "lucide-react";
 
 import { cn } from "~/lib/utils";

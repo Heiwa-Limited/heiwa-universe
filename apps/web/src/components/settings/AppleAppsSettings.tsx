@@ -9,9 +9,9 @@ import {
   type NativeApp,
   type NativeResource,
   type NativeTriageKind,
-} from "@t3tools/contracts";
+} from "@heiwa/contracts";
 import { useNavigate } from "@tanstack/react-router";
-import type { AtomCommandResult } from "@t3tools/client-runtime/state/runtime";
+import type { AtomCommandResult } from "@heiwa/client-runtime/state/runtime";
 import * as Cause from "effect/Cause";
 import { AppleIcon, RefreshCwIcon } from "lucide-react";
 import {

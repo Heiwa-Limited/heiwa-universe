@@ -1,0 +1,4 @@
+interface:
+  display_name: "Heiwa App Testing"
+  short_description: "Test web and desktop in Heiwa's Browser panel"
+  default_prompt: "Use $test-heiwa-app to verify the affected web or desktop flow through Heiwa's Browser panel."

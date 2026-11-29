@@ -3,7 +3,7 @@
  * Metadata only: the feeder never returns message bodies, and this bridge rejects any reply
  * that does not say so. Off unless the owner turns on `lifeSignalsEnabled`.
  */
-import { LifeSignalsResult, type LifeSignalsInput, NativeWorkflowError } from "@t3tools/contracts";
+import { LifeSignalsResult, type LifeSignalsInput, NativeWorkflowError } from "@heiwa/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -58,6 +58,6 @@ export const make = Effect.fn("LifeSignals.make")(function* (
 export class LifeSignals extends Context.Service<
   LifeSignals,
   Effect.Success<ReturnType<typeof make>>
->()("t3/life/LifeSignals") {}
+>()("heiwa/life/LifeSignals") {}
 
 export const layer = Layer.effect(LifeSignals, make()).pipe(Layer.provide(FetchHttpClient.layer));

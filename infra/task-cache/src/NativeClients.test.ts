@@ -86,14 +86,14 @@ it.effect("serves a writer's multipart upload to readers with its digest", () =>
     const denied = yield* request("/uploads", {
       name: "ci-reader",
       method: "POST",
-      headers: { "x-t3-digest": digest },
+      headers: { "x-heiwa-digest": digest },
     });
     expect(denied.status).toBe(403);
 
     const created = yield* request("/uploads", {
       name: "julius",
       method: "POST",
-      headers: { "x-t3-digest": digest, "x-t3-build-ms": "540000" },
+      headers: { "x-heiwa-digest": digest, "x-heiwa-build-ms": "540000" },
     });
     const { uploadId } = (yield* Effect.promise(() => created.json())) as { uploadId: string };
     const parts = [];
@@ -117,15 +117,15 @@ it.effect("serves a writer's multipart upload to readers with its digest", () =>
 
     const download = yield* request("", { name: "ci-reader", method: "GET" });
     expect(download.status).toBe(200);
-    expect(download.headers.get("x-t3-digest")).toBe(digest);
-    expect(download.headers.get("x-t3-build-ms")).toBe("540000");
+    expect(download.headers.get("x-heiwa-digest")).toBe(digest);
+    expect(download.headers.get("x-heiwa-build-ms")).toBe("540000");
     expect(download.headers.get("content-disposition")).toMatch(/filename="[a-f0-9]+\.tgz"$/);
     expect(yield* Effect.promise(() => download.text())).toBe("native client");
 
     const again = yield* request("/uploads", {
       name: "julius",
       method: "POST",
-      headers: { "x-t3-digest": digest },
+      headers: { "x-heiwa-digest": digest },
     });
     expect(yield* Effect.promise(() => again.json())).toEqual({ exists: true });
     expect(bucket.uploads.size).toBe(0);

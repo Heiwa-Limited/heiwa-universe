@@ -3,7 +3,7 @@ import type {
   DesktopSourceAction,
   DesktopSourceChannel,
   DesktopSourceState,
-} from "@t3tools/contracts";
+} from "@heiwa/contracts";
 import { ensureLocalApi } from "../../localApi";
 import { Button } from "../ui/button";
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../ui/select";
@@ -19,7 +19,7 @@ export function SourceUpdatesSettings() {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- Poll the external installer receipt while this settings page is mounted.
+  // oxlint-disable-next-line heiwa/no-unreasoned-state-sync -- Poll the external installer receipt while this settings page is mounted.
   useEffect(() => {
     if (!bridge) return;
     let disposed = false;

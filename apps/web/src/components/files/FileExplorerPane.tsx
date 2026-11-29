@@ -18,7 +18,7 @@ export function FileExplorerPane({
 }) {
   const [maxWidth, setMaxWidth] = useState(MAX_WIDTH);
   const { width, setWidth, handlers } = useResizableWidth({
-    storageKey: "t3code.fileExplorerWidth",
+    storageKey: "heiwa.fileExplorerWidth",
     defaultWidth: 256,
     minWidth: MIN_WIDTH,
     maxWidth,

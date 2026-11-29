@@ -34,7 +34,7 @@ directly. A JavaScript change that "has no effect" on device is usually this.
 [`render-counter.ts`](../../apps/mobile/src/features/development/render-counter.ts) counts the
 components React rendered in each commit and why: a changed state slot, changed props, or
 context. It wraps the DevTools hook from the first import in `index.ts` and loads only when
-`__DEV__` and `EXPO_PUBLIC_T3_RENDER_COUNTER=1`, so release bundles never contain it. The walk
+`__DEV__` and `EXPO_PUBLIC_HEIWA_RENDER_COUNTER=1`, so release bundles never contain it. The walk
 skips subtrees React bailed out of. A probe that checks `flags & 1` on every fiber reports
 renders that never happened, because bailed-out fibers keep flags from older commits.
 
@@ -46,7 +46,7 @@ mid-stream, and prints the median renders, commits, top components and top cause
 pass that URL (the LAN address with `--lan`) as `--metro`.
 
 ```bash
-EXPO_PUBLIC_T3_RENDER_COUNTER=1 vp run dev:client   # in apps/mobile, then pair the app
+EXPO_PUBLIC_HEIWA_RENDER_COUNTER=1 vp run dev:client   # in apps/mobile, then pair the app
 node apps/server/src/bin.ts auth session issue --base-dir <base-dir> --token-only
 node apps/mobile/scripts/measure-renders.mts --server <server-origin> --token <token> \
   --metro http://<metro-lan-host>:8081 --project-root <scratch-dir>
@@ -71,8 +71,8 @@ same preset over every source file. It fails on a new bailout, and on a file in 
 that now compiles, so the list only shrinks. When you fix a listed file, delete its entry and its
 manual `useMemo`/`useCallback`/`memo` in the same change. Most mobile bailouts are `try` without
 `catch` or with `finally`, and refs read during render; see [Web UI](web-ui.md#react-compiler)
-for the usual rewrites. Mobile runs `t3code/no-manual-memo` with `allowMemoHooks`, so memo
+for the usual rewrites. Mobile runs `heiwa/no-manual-memo` with `allowMemoHooks`, so memo
 directives are errors but the hooks stay legal until `KNOWN_BAILOUTS` is empty.
-`t3code/no-hookless-use-function` rejects a `use*` function that calls no hook, since the compiler
+`heiwa/no-hookless-use-function` rejects a `use*` function that calls no hook, since the compiler
 leaves it uncached. A platform stub of a real hook, such as an `.android.ts` file, keeps the hook
 name and suppresses the rule with a reason.

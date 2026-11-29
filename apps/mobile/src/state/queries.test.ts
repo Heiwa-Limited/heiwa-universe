@@ -1,4 +1,4 @@
-import { filterComposerPullRequestMatches } from "@t3tools/shared/composerPullRequestMatches";
+import { filterComposerPullRequestMatches } from "@heiwa/shared/composerPullRequestMatches";
 import { expect, it } from "@effect/vitest";
 
 it("keeps an older exact PR in the mobile menu ahead of twenty newer substring matches", () => {

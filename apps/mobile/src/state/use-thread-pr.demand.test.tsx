@@ -5,8 +5,8 @@ import {
   ThreadId,
   WS_METHODS,
   type PullRequestRef,
-} from "@t3tools/contracts";
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
+} from "@heiwa/contracts";
+import type { EnvironmentThreadShell } from "@heiwa/client-runtime/state/shell";
 import {
   EnvironmentRegistry,
   EnvironmentSupervisor,
@@ -15,8 +15,8 @@ import {
   type SupervisorConnectionState,
   type PreparedConnection,
   type ConnectionCatalogEntry,
-} from "@t3tools/client-runtime/connection";
-import type { RpcSession } from "@t3tools/client-runtime/rpc";
+} from "@heiwa/client-runtime/connection";
+import type { RpcSession } from "@heiwa/client-runtime/rpc";
 import * as Effect from "effect/Effect";
 import * as Latch from "effect/Latch";
 import * as Option from "effect/Option";
@@ -48,7 +48,7 @@ vi.mock("react-native", () => ({
 vi.mock("../connection/runtime", async () => {
   const { Atom } = await import("effect/reactivity");
   const Layer = await import("effect/Layer");
-  const { EnvironmentRegistry } = await import("@t3tools/client-runtime/connection");
+  const { EnvironmentRegistry } = await import("@heiwa/client-runtime/connection");
   return {
     connectionAtomRuntime: Atom.runtime(
       Layer.suspend(() =>

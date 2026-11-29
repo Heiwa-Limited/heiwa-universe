@@ -1,5 +1,5 @@
-import { pullRequestChecksRefreshIntervalMs } from "@t3tools/client-runtime/pull-request-checks";
-import type { PullRequestCheck } from "@t3tools/contracts";
+import { pullRequestChecksRefreshIntervalMs } from "@heiwa/client-runtime/pull-request-checks";
+import type { PullRequestCheck } from "@heiwa/contracts";
 
 import { useLiveRefresh } from "./useLiveRefresh";
 

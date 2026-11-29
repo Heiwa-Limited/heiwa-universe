@@ -34,7 +34,7 @@ const layerTest = () =>
   ServerSecretStore.layer.pipe(
     Layer.provide(
       ServerConfig.layerTest(process.cwd(), {
-        prefix: "t3-cloud-cli-state-test-",
+        prefix: "heiwa-cloud-cli-state-test-",
       }),
     ),
   );

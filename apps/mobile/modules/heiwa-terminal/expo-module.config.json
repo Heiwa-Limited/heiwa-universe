@@ -1,0 +1,10 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["HeiwaTerminalModule"],
+    "podspecPath": "HeiwaTerminalNative.podspec"
+  },
+  "android": {
+    "modules": ["expo.modules.t3terminal.HeiwaTerminalModule"]
+  }
+}

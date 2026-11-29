@@ -1,5 +1,5 @@
-import { buildRunningTerminalEntries } from "@t3tools/client-runtime/state/activity";
-import type { EnvironmentId } from "@t3tools/contracts";
+import { buildRunningTerminalEntries } from "@heiwa/client-runtime/state/activity";
+import type { EnvironmentId } from "@heiwa/contracts";
 import { useNavigate } from "@tanstack/react-router";
 import { TerminalIcon } from "lucide-react";
 

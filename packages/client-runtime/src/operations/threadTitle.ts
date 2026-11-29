@@ -1,7 +1,7 @@
-import type { ChatAttachment } from "@t3tools/contracts";
-import { assistantCitationsToPlainText } from "@t3tools/shared/assistantCitations";
-import { replaceComposerContextReferences } from "@t3tools/shared/composerContextReferences";
-import { truncate } from "@t3tools/shared/String";
+import type { ChatAttachment } from "@heiwa/contracts";
+import { assistantCitationsToPlainText } from "@heiwa/shared/assistantCitations";
+import { replaceComposerContextReferences } from "@heiwa/shared/composerContextReferences";
+import { truncate } from "@heiwa/shared/String";
 
 export interface ThreadTitleSeedInput {
   readonly text: string;

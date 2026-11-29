@@ -1,0 +1,135 @@
+import * as Schema from "effect/Schema";
+import * as SchemaTransformation from "effect/SchemaTransformation";
+
+import { ThreadEnvMode, WorktreeSubmodules } from "./environment.ts";
+import { ProjectScriptIcon } from "./project.ts";
+import type { ProjectScopedServerSettingKey, ServerSettings } from "./settings.ts";
+
+export const HEIWA_PROJECT_FILE_NAME = "heiwa.json";
+
+export const HEIWA_PROJECT_FILE_SCHEMA_URL =
+  "https://raw.githubusercontent.com/Heiwa-Limited/heiwa-universe/main/schemas/heiwa.json";
+
+const HEIWA_PROJECT_FILE_PATH_MAX_LENGTH = 512;
+const HEIWA_PROJECT_FILE_MAX_SCRIPTS = 50;
+
+// Encoded-side annotations survive into JSON Schema; decoding still trims and rejects empty strings.
+const trimmedNonEmpty = (annotations: { readonly description: string }, maxLength?: number) => {
+  const annotated = Schema.String.annotate(annotations);
+  const encoded =
+    maxLength === undefined
+      ? annotated.check(Schema.isNonEmpty())
+      : annotated.check(Schema.isNonEmpty(), Schema.isMaxLength(maxLength));
+  return encoded.pipe(Schema.decodeTo(encoded, SchemaTransformation.trim()));
+};
+
+export const HeiwaProjectFileScript = Schema.Struct({
+  name: trimmedNonEmpty({
+    description: "Display name for the script, shown in the Heiwa scripts menu.",
+  }),
+  command: trimmedNonEmpty({
+    description: "Shell command executed in a Heiwa terminal at the project root.",
+  }),
+  icon: Schema.optionalKey(
+    ProjectScriptIcon.annotate({
+      description: 'Icon shown next to the script in the scripts menu. Defaults to "play".',
+    }),
+  ),
+  runOnWorktreeCreate: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        "When true, the script runs automatically after a worktree is created for a new thread.",
+    }),
+  ),
+  runOnSettle: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        "When true, the script runs in the thread's worktree each time the thread settles, for example to delete build output. Threads without their own worktree skip it.",
+    }),
+  ),
+  async: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        "Only for runOnWorktreeCreate scripts. When true (the default), the agent starts while the script is still running. Set false to hold the agent until the script exits.",
+    }),
+  ),
+  previewUrl: Schema.optionalKey(
+    trimmedNonEmpty({
+      description:
+        "URL opened in the in-app browser preview when this script runs. Only honored on the desktop build.",
+    }),
+  ),
+  autoOpenPreview: Schema.optionalKey(
+    Schema.Boolean.annotate({
+      description:
+        "When true, automatically open the preview panel at `previewUrl` the moment the script starts.",
+    }),
+  ),
+}).annotate({
+  description: "A project script that team members can import into Heiwa.",
+});
+export type HeiwaProjectFileScript = typeof HeiwaProjectFileScript.Type;
+
+export const HeiwaProjectFile = Schema.Struct({
+  $schema: Schema.optionalKey(
+    Schema.String.annotate({
+      description: `URL of the JSON Schema for this file, typically "${HEIWA_PROJECT_FILE_SCHEMA_URL}".`,
+    }),
+  ),
+  iconPath: Schema.optionalKey(
+    trimmedNonEmpty(
+      {
+        description:
+          'Workspace-relative path to the project icon (e.g. "assets/logo.svg"). Checked before Heiwa\'s built-in icon locations.',
+      },
+      HEIWA_PROJECT_FILE_PATH_MAX_LENGTH,
+    ),
+  ),
+  defaultThreadEnvMode: Schema.optionalKey(
+    ThreadEnvMode.annotate({
+      description:
+        'Where new threads start for this repository: "worktree" for a fresh git worktree, "local" for the current checkout. A per-project setting in Heiwa overrides this; when neither is set, the global default applies.',
+    }),
+  ),
+  worktreeSubmodules: Schema.optionalKey(
+    WorktreeSubmodules.annotate({
+      description:
+        'How new worktrees populate git submodules: "recursive" (the default) initializes nested submodules too, "top-level" initializes only those declared by this repository, and "none" leaves every submodule empty for a setup script to handle. A project or environment setting in Heiwa overrides this.',
+    }),
+  ),
+  scripts: Schema.optionalKey(
+    Schema.Array(HeiwaProjectFileScript)
+      .annotate({
+        description: "Project scripts shared with everyone who opens this repository in Heiwa.",
+      })
+      .check(Schema.isMaxLength(HEIWA_PROJECT_FILE_MAX_SCRIPTS)),
+  ),
+}).annotate({
+  title: "Heiwa project file",
+  description:
+    "Checked-in project configuration for Heiwa (heiwa.json at the repository root). See https://github.com/Heiwa-Limited/heiwa-universe/blob/main/docs/user/project-settings.md.",
+});
+export type HeiwaProjectFile = typeof HeiwaProjectFile.Type;
+
+/** Keys must be nullable in ServerSettings so both environment and project overrides can inherit heiwa.json. */
+export const PROJECT_FILE_BACKED_SETTINGS = {
+  defaultThreadEnvMode: { field: "defaultThreadEnvMode", builtIn: "local" },
+  worktreeSubmodules: { field: "worktreeSubmodules", builtIn: "recursive" },
+} as const satisfies {
+  // providerInstances overrides individual fields, so it cannot use whole-setting file inheritance.
+  readonly [K in ProjectScopedServerSettingKey & keyof ServerSettings]?: {
+    readonly field: {
+      readonly [F in keyof HeiwaProjectFile]: HeiwaProjectFile[F] extends
+        | Exclude<ServerSettings[K], null>
+        | undefined
+        ? F
+        : never;
+    }[keyof HeiwaProjectFile];
+    readonly builtIn: Exclude<ServerSettings[K], null>;
+  };
+};
+export type ProjectFileBackedSettingKey = keyof typeof PROJECT_FILE_BACKED_SETTINGS;
+
+export type ResolvedServerSettings = Omit<ServerSettings, ProjectFileBackedSettingKey> & {
+  readonly [K in ProjectFileBackedSettingKey]: Exclude<ServerSettings[K], null>;
+};

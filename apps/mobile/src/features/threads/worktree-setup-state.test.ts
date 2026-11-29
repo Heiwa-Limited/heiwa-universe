@@ -1,5 +1,5 @@
-import { ThreadId, type WorktreeSetupSnapshot } from "@t3tools/contracts";
-import { resolveVisibleWorktreeSetup } from "@t3tools/client-runtime/worktree-setup";
+import { ThreadId, type WorktreeSetupSnapshot } from "@heiwa/contracts";
+import { resolveVisibleWorktreeSetup } from "@heiwa/client-runtime/worktree-setup";
 import { describe, expect, it } from "vite-plus/test";
 import { resolveWorktreeSetupSnapshot } from "./worktree-setup-state";
 

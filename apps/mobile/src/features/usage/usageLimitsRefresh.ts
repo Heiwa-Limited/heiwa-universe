@@ -1,6 +1,6 @@
-import { EnvironmentId } from "@t3tools/contracts";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import { refreshUsageLimits } from "@t3tools/client-runtime/state/usage";
+import { EnvironmentId } from "@heiwa/contracts";
+import { runAtomCommand } from "@heiwa/client-runtime/state/runtime";
+import { refreshUsageLimits } from "@heiwa/client-runtime/state/usage";
 import { Atom, type AtomRegistry } from "effect/reactivity";
 
 import { serverEnvironment } from "../../state/server";

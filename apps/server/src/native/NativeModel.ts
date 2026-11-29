@@ -3,8 +3,8 @@ import {
   NativeWorkflowError,
   type NativeTriageInput,
   type NativeTriageResult,
-} from "@t3tools/contracts";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+} from "@heiwa/contracts";
+import * as HostProcess from "@heiwa/shared/HostProcess";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -47,7 +47,7 @@ export class NativeModel extends Context.Service<
       input: NativeTriageInput,
     ) => Effect.Effect<NativeTriageResult, NativeWorkflowError>;
   }
->()("t3/native/NativeModel") {}
+>()("heiwa/native/NativeModel") {}
 
 export const make = Effect.gen(function* () {
   const platform = yield* HostProcess.Platform;

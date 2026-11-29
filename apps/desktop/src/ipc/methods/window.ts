@@ -12,11 +12,11 @@ import {
   SystemSettingsPaneSchema,
   type DesktopEnvironmentBootstrap,
   type PickedThemeFile,
-} from "@t3tools/contracts";
-import { PROJECT_FAVICON_EXTENSIONS } from "@t3tools/shared/projectFavicon";
-import { resolveEditorCommand } from "@t3tools/shared/editor";
-import * as HostProcess from "@t3tools/shared/HostProcess";
-import { isRelayTracingEnabled } from "@t3tools/shared/otelEnvironment";
+} from "@heiwa/contracts";
+import { PROJECT_FAVICON_EXTENSIONS } from "@heiwa/shared/projectFavicon";
+import { resolveEditorCommand } from "@heiwa/shared/editor";
+import * as HostProcess from "@heiwa/shared/HostProcess";
+import { isRelayTracingEnabled } from "@heiwa/shared/otelEnvironment";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as Effect from "effect/Effect";

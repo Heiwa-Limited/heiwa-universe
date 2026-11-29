@@ -4,7 +4,7 @@ import type {
   OrchestrationV2TurnItem,
   ProviderInstanceId,
   ServerProvider,
-} from "@t3tools/contracts";
+} from "@heiwa/contracts";
 
 import type { ThreadStructure } from "./state/models.ts";
 

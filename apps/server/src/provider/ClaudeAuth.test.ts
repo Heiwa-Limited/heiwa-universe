@@ -1,7 +1,7 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import { ProviderInstanceId, type ProviderAuthState } from "@t3tools/contracts";
-import * as PtyAdapter from "@t3tools/shared/PtyAdapter";
+import { ProviderInstanceId, type ProviderAuthState } from "@heiwa/contracts";
+import * as PtyAdapter from "@heiwa/shared/PtyAdapter";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Stream from "effect/Stream";

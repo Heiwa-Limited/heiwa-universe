@@ -81,7 +81,7 @@ it.layer(NodeServices.layer)("replayMarkers", (it) => {
       Effect.provide(
         ServerSecretStore.layer.pipe(
           Layer.provideMerge(
-            ServerConfig.layerTest(process.cwd(), { prefix: "t3-replay-markers-test-" }),
+            ServerConfig.layerTest(process.cwd(), { prefix: "heiwa-replay-markers-test-" }),
           ),
         ),
       ),

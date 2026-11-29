@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 
-import { COMPOSER_CONTEXT_CLIPBOARD_MIME } from "@t3tools/shared/composerContextClipboard";
+import { COMPOSER_CONTEXT_CLIPBOARD_MIME } from "@heiwa/shared/composerContextClipboard";
 
 import { writeTextToClipboard } from "./useCopyToClipboard";
 
@@ -51,6 +51,6 @@ describe("writeTextToClipboard", () => {
     const items = write.mock.calls[0]![0] as Array<{ data: Record<string, Blob> }>;
     const html = await items[0]!.data["text/html"]!.text();
     expect(html).toContain(rich);
-    expect(html).toContain("data-t3-context-fragment=");
+    expect(html).toContain("data-heiwa-context-fragment=");
   });
 });

@@ -1,0 +1,17 @@
+{
+  "name": "@heiwa/mobile-highlights-native",
+  "version": "0.0.0",
+  "private": true,
+  "expo-module": {
+    "ios": {
+      "modules": [
+        "HeiwaHighlightsModule"
+      ]
+    },
+    "android": {
+      "modules": [
+        "expo.modules.t3highlights.HeiwaHighlightsModule"
+      ]
+    }
+  }
+}

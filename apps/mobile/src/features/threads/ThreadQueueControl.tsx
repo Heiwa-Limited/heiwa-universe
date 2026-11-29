@@ -3,10 +3,10 @@ import { useAtomValue } from "@effect/atom-react";
 import {
   makeQueuedRunsAtom,
   queuedRunEditBlockedReason,
-} from "@t3tools/client-runtime/queued-run-edit";
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
-import { resolveUserMessagePresentation } from "@t3tools/client-runtime/user-message";
-import type { ChatAttachment, EnvironmentId, RunId, ThreadId } from "@t3tools/contracts";
+} from "@heiwa/client-runtime/queued-run-edit";
+import { scopeThreadRef } from "@heiwa/client-runtime/environment";
+import { resolveUserMessagePresentation } from "@heiwa/client-runtime/user-message";
+import type { ChatAttachment, EnvironmentId, RunId, ThreadId } from "@heiwa/contracts";
 import { Atom } from "effect/reactivity";
 import { Image } from "expo-image";
 import * as Haptics from "expo-haptics";
@@ -94,8 +94,8 @@ function QueuedRunSender(props: {
             icon: "bubble.left.and.bubble.right" as const,
             label: senderShell?.title.trim() || "Agent",
           }
-        : attribution === "t3code"
-          ? { icon: null, label: "Sent by T3 Code" }
+        : attribution === "heiwa"
+          ? { icon: null, label: "Sent by Heiwa" }
           : null;
   if (sender === null) return null;
   return (
@@ -111,7 +111,7 @@ function QueuedRunSender(props: {
       ) : null}
       <Text
         numberOfLines={1}
-        className="min-w-0 shrink font-t3-medium text-2xs text-foreground-muted"
+        className="min-w-0 shrink font-heiwa-medium text-2xs text-foreground-muted"
       >
         {sender.label}
       </Text>
@@ -141,7 +141,7 @@ export function ThreadQueueSheet({ route }: StaticScreenProps<QueueTarget>) {
   const queuedRuns = workflow?.queuedRuns ?? [];
 
   const hadQueuedRuns = useRef(queuedRuns.length > 0);
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- pops the navigator once the server-side queue empties after it had runs
+  // oxlint-disable-next-line heiwa/no-unreasoned-state-sync -- pops the navigator once the server-side queue empties after it had runs
   useEffect(() => {
     if (queuedRuns.length > 0) {
       hadQueuedRuns.current = true;
@@ -315,7 +315,7 @@ export function ThreadQueueSheet({ route }: StaticScreenProps<QueueTarget>) {
                         numberOfLines={1}
                       >
                         {context?.guest === undefined ? null : (
-                          <Text className="font-t3-medium text-adaptive-fuchsia-600-300">
+                          <Text className="font-heiwa-medium text-adaptive-fuchsia-600-300">
                             {`${context.guest.name}  `}
                           </Text>
                         )}
@@ -344,7 +344,7 @@ export function ThreadQueueSheet({ route }: StaticScreenProps<QueueTarget>) {
                         size={13}
                         tintColorClassName="accent-primary-foreground"
                       />
-                      <Text className="font-t3-medium text-sm text-primary-foreground">
+                      <Text className="font-heiwa-medium text-sm text-primary-foreground">
                         Send now
                       </Text>
                     </View>
@@ -438,7 +438,7 @@ function QueueRowSwipeable(props: {
           style={{ width: REMOVE_ACTION_WIDTH }}
         >
           <SymbolView name="trash" size={16} tintColorClassName="accent-danger-foreground" />
-          <Text className="pt-1 text-2xs font-t3-medium text-danger-foreground">Remove</Text>
+          <Text className="pt-1 text-2xs font-heiwa-medium text-danger-foreground">Remove</Text>
         </Pressable>
       )}
     >

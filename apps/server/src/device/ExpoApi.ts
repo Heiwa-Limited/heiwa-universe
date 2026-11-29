@@ -18,9 +18,9 @@ import {
 } from "effect/graphql";
 import { HttpClient } from "effect/http";
 import * as Headers from "effect/http/Headers";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@heiwa/shared/HostProcess";
 
-import { ExpoApiGraphQLGroup, type T3EasSimulatorSession } from "./ExpoApi.graphql.ts";
+import { ExpoApiGraphQLGroup, type HeiwaEasSimulatorSession } from "./ExpoApi.graphql.ts";
 import type { DeviceRunSessionStatus } from "../../schema/expo.graphql.ts";
 
 const EXPO_GRAPHQL_URL = "https://api.expo.dev/graphql";
@@ -156,7 +156,9 @@ const DEVICE_RUN_SESSIONS_GATE = "device-run-sessions";
 const isFeatureGates = Schema.is(Schema.Record(Schema.String, Schema.Unknown));
 
 /** Sends every operation with the resolved credential. */
-class ExpoAuth extends GraphQLMiddleware.Service<ExpoAuth>()("t3/server/device/ExpoApi/ExpoAuth") {}
+class ExpoAuth extends GraphQLMiddleware.Service<ExpoAuth>()(
+  "heiwa/server/device/ExpoApi/ExpoAuth",
+) {}
 
 const ExpoGroup = ExpoApiGraphQLGroup.middleware(ExpoAuth);
 
@@ -226,7 +228,7 @@ const toExpoApiError = (
 };
 
 const toSession = (
-  session: T3EasSimulatorSession.Result["deviceRunSessions"]["byId"],
+  session: HeiwaEasSimulatorSession.Result["deviceRunSessions"]["byId"],
 ): EasSession => {
   const remote = session.remoteConfig;
   return {
@@ -290,7 +292,7 @@ export const makeExpoApi = (http: HttpClient.HttpClient, credential: ExpoCredent
 
   return {
     credential,
-    viewer: call("read the signed-in account", (expo) => expo.T3ExpoViewer()).pipe(
+    viewer: call("read the signed-in account", (expo) => expo.HeiwaExpoViewer()).pipe(
       Effect.flatMap(({ meActor }) =>
         meActor === null
           ? Effect.fail(
@@ -314,7 +316,7 @@ export const makeExpoApi = (http: HttpClient.HttpClient, credential: ExpoCredent
     ),
     availability: (appId: string) =>
       call("check EAS Simulator access", (expo) =>
-        expo.T3EasSimulatorAvailability({ appId, filter: [DEVICE_RUN_SESSIONS_GATE] }),
+        expo.HeiwaEasSimulatorAvailability({ appId, filter: [DEVICE_RUN_SESSIONS_GATE] }),
       ).pipe(
         Effect.map(({ app }) => {
           const gates = app.byId.ownerAccount.accountFeatureGates;
@@ -326,7 +328,7 @@ export const makeExpoApi = (http: HttpClient.HttpClient, credential: ExpoCredent
       ),
     create: (input: CreateEasSessionInput) =>
       call("start a simulator session", (expo) =>
-        expo.T3CreateEasSimulatorSession({
+        expo.HeiwaCreateEasSimulatorSession({
           input: {
             appId: input.appId,
             platform: input.platform === "ios" ? "IOS" : "ANDROID",
@@ -340,12 +342,12 @@ export const makeExpoApi = (http: HttpClient.HttpClient, credential: ExpoCredent
         }),
       ).pipe(Effect.map(({ deviceRunSession }) => deviceRunSession.createDeviceRunSession.id)),
     session: (id: string) =>
-      call("read a simulator session", (expo) => expo.T3EasSimulatorSession({ id })).pipe(
+      call("read a simulator session", (expo) => expo.HeiwaEasSimulatorSession({ id })).pipe(
         Effect.map(({ deviceRunSessions }) => toSession(deviceRunSessions.byId)),
       ),
     activeSessions: (appId: string) =>
       call("list simulator sessions", (expo) =>
-        expo.T3ActiveEasSimulatorSessions({
+        expo.HeiwaActiveEasSimulatorSessions({
           appId,
           filter: { statuses: ["NEW", "QUEUED", "STARTING", "IN_PROGRESS"] },
         }),
@@ -353,7 +355,7 @@ export const makeExpoApi = (http: HttpClient.HttpClient, credential: ExpoCredent
         Effect.map(({ app }) => app.byId.deviceRunSessionsPaginated.edges.map(({ node }) => node)),
       ),
     stop: (id: string) =>
-      call("stop a simulator session", (expo) => expo.T3StopEasSimulatorSession({ id })).pipe(
+      call("stop a simulator session", (expo) => expo.HeiwaStopEasSimulatorSession({ id })).pipe(
         Effect.map(({ deviceRunSession }) => deviceRunSession.ensureDeviceRunSessionStopped.status),
       ),
   };

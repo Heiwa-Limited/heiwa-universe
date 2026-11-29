@@ -1,4 +1,4 @@
-import type { ScheduledTask } from "@t3tools/contracts";
+import type { ScheduledTask } from "@heiwa/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 
@@ -8,6 +8,6 @@ import * as Effect from "effect/Effect";
  */
 export class ScheduledTaskRunGate extends Context.Reference<
   (task: ScheduledTask) => Effect.Effect<boolean>
->("t3/scheduledTasks/ScheduledTaskRunGate", {
+>("heiwa/scheduledTasks/ScheduledTaskRunGate", {
   defaultValue: () => () => Effect.succeed(true),
 }) {}

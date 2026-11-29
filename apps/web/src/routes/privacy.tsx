@@ -20,12 +20,12 @@ function PrivacyPage() {
           configure.
         </p>
         <p>
-          Product analytics is off by default. This build has no default T3 analytics recipient.
+          Product analytics is off by default. This build has no default Heiwa analytics recipient.
           Local diagnostics may contain operational details; review them before sharing. Optional
           remote environments, sharing and cloud services can transmit data when you enable them.
         </p>
         <p>
-          Heiwa is derived from the MIT-licensed T3 Code foundation. Its license and third-party
+          Heiwa is derived from the MIT-licensed Heiwa foundation. Its license and third-party
           notices remain available in About.
         </p>
       </div>

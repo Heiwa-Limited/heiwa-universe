@@ -2,8 +2,8 @@ import {
   worktreeSetupStageLabel,
   type WorktreeSetupSnapshot,
   type WorktreeSetupStage,
-} from "@t3tools/contracts";
-import { formatDuration } from "@t3tools/shared/orchestrationTiming";
+} from "@heiwa/contracts";
+import { formatDuration } from "@heiwa/shared/orchestrationTiming";
 import {
   CheckIcon,
   CircleAlertIcon,

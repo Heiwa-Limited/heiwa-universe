@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import type { ComposerContextId, EnvironmentId, ThreadId } from "@t3tools/contracts";
+import type { ComposerContextId, EnvironmentId, ThreadId } from "@heiwa/contracts";
 import {
   enrichedLinkVariantPattern,
   enrichedSkillLinkRegex,
@@ -51,7 +51,10 @@ describe("Enriched link presentation", () => {
   });
 
   it("presents thread links as thread chips and leaves other links alone", () => {
-    for (const href of ["t3-thread://v1/thread%3Aproject%3A1", "t3-thread://v2/env/thread_1"]) {
+    for (const href of [
+      "heiwa-thread://v1/thread%3Aproject%3A1",
+      "heiwa-thread://v2/env/thread_1",
+    ]) {
       expect(enrichedThreadLinkPresentation(href), href).toEqual({
         accent: "#009c96",
         icon: { kind: "chip", name: "messages-square" },
@@ -60,7 +63,7 @@ describe("Enriched link presentation", () => {
     for (const href of [
       "https://github.com/example/repo/pull/7",
       "https://example.com",
-      "t3-context://v1/thread/thread_1",
+      "heiwa-context://v1/thread/thread_1",
     ]) {
       expect(enrichedThreadLinkPresentation(href), href).toBeUndefined();
     }
@@ -72,7 +75,7 @@ describe("Enriched link presentation", () => {
     expect(
       threadChipTargets(
         here,
-        "See [A](t3-thread://v1/thread_a), [A again](t3-thread://v1/thread_a), [B](t3-thread://v1/thread_b) and [D](t3-thread://v2/env-there/thread_d).",
+        "See [A](heiwa-thread://v1/thread_a), [A again](heiwa-thread://v1/thread_a), [B](heiwa-thread://v1/thread_b) and [D](heiwa-thread://v2/env-there/thread_d).",
         [
           {
             version: 1,
@@ -86,16 +89,16 @@ describe("Enriched link presentation", () => {
         ],
       ),
     ).toEqual([
-      { href: "t3-thread://v1/thread_a", environmentId: here, threadId: "thread_a", link: true },
-      { href: "t3-thread://v1/thread_b", environmentId: here, threadId: "thread_b", link: true },
+      { href: "heiwa-thread://v1/thread_a", environmentId: here, threadId: "thread_a", link: true },
+      { href: "heiwa-thread://v1/thread_b", environmentId: here, threadId: "thread_b", link: true },
       {
-        href: "t3-thread://v2/env-there/thread_d",
+        href: "heiwa-thread://v2/env-there/thread_d",
         environmentId: there,
         threadId: "thread_d",
         link: true,
       },
       {
-        href: "t3-context://v1/thread/thr1",
+        href: "heiwa-context://v1/thread/thr1",
         environmentId: there,
         threadId: "thread_c",
         link: false,

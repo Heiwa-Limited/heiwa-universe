@@ -1,4 +1,4 @@
-import { DesktopSourceRequest, DesktopSourceState } from "@t3tools/contracts";
+import { DesktopSourceRequest, DesktopSourceState } from "@heiwa/contracts";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as Option from "effect/Option";

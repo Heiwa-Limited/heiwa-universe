@@ -1,6 +1,6 @@
 import { useState } from "react";
-import type { EnvironmentId, NativeProposal } from "@t3tools/contracts";
-import type { AtomCommandResult } from "@t3tools/client-runtime/state/runtime";
+import type { EnvironmentId, NativeProposal } from "@heiwa/contracts";
+import type { AtomCommandResult } from "@heiwa/client-runtime/state/runtime";
 import * as Cause from "effect/Cause";
 
 import { usePrimarySettings } from "../../hooks/useSettings";

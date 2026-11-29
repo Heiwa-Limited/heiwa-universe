@@ -5,7 +5,7 @@ import {
   ProviderDriverKind,
   ProviderInstanceId,
   ProjectId,
-} from "@t3tools/contracts";
+} from "@heiwa/contracts";
 import {
   scheduledTaskDefaultModel,
   DEFAULT_SCHEDULE,

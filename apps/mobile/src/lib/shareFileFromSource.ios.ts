@@ -3,7 +3,7 @@ import type { SharingOptions } from "expo-sharing";
 
 const NativeControls = requireNativeModule<{
   shareFileFromSource(uri: string, title: string, sourceIdentifier: string): Promise<void>;
-}>("T3NativeControls");
+}>("HeiwaNativeControls");
 
 export function shareFileFromSource(
   uri: string,

@@ -1,4 +1,4 @@
-import { LocalInferenceInventory, LocalInferenceConnection } from "@t3tools/contracts";
+import { LocalInferenceInventory, LocalInferenceConnection } from "@heiwa/contracts";
 import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";

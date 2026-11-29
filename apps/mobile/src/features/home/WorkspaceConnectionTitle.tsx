@@ -68,7 +68,7 @@ function StatusFadeIn(props: {
 }) {
   const { animate } = props;
   const [opacity] = useState(() => new Animated.Value(0));
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- runs the Animated opacity fade-in and stops it on cleanup
+  // oxlint-disable-next-line heiwa/no-unreasoned-state-sync -- runs the Animated opacity fade-in and stops it on cleanup
   useEffect(() => {
     if (!animate) return;
     const animation = Animated.timing(opacity, {
@@ -149,7 +149,7 @@ export function WorkspaceConnectionTitle(props: {
           />
         )}
         <Text
-          className="font-t3-bold text-foreground-muted"
+          className="font-heiwa-bold text-foreground-muted"
           numberOfLines={1}
           style={{ flexShrink: 1, fontSize: (size === "pageTitle" ? 20 : 16) * scale }}
         >

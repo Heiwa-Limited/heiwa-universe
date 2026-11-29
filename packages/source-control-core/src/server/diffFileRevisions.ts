@@ -1,4 +1,4 @@
-import { unquoteGitPatchPath } from "@t3tools/shared/gitPatchPath";
+import { unquoteGitPatchPath } from "@heiwa/shared/gitPatchPath";
 
 const ENTRY = "diff --git ";
 const QUOTE = '"';

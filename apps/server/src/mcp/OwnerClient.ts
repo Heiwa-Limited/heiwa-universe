@@ -1,4 +1,4 @@
-import { OrchestratorMcpFailure } from "@t3tools/contracts";
+import { OrchestratorMcpFailure } from "@heiwa/contracts";
 import * as Effect from "effect/Effect";
 import * as McpInvocationContext from "./McpInvocationContext.ts";
 export const requireOwnerClient = (action: string) =>

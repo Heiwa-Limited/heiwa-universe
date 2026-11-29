@@ -4,7 +4,7 @@ import {
   LocalInferenceConnection,
   LocalInferenceError,
   OrchestratorMcpFailure,
-} from "@t3tools/contracts";
+} from "@heiwa/contracts";
 import * as Schema from "effect/Schema";
 import { Tool, Toolkit } from "effect/ai";
 import * as LocalProvision from "../../../provider/local/LocalProvision.ts";

@@ -8,7 +8,7 @@ import * as Option from "effect/Option";
 import { relayResourceNameForStage } from "./deploymentConfig.ts";
 
 const RUNBOOK_URL =
-  "https://github.com/pingdotgg/t3code/blob/main/docs/operations/relay-observability.md#alerts";
+  "https://github.com/Heiwa-Limited/heiwa-universe/blob/main/docs/operations/relay-observability.md#alerts";
 
 const LINK_ROUTE = `"/v1/client/environment-links"`;
 const TUNNEL_ROUTES = `"/v1/environments/:environmentId/tunnel", "/v1/environments/:environmentId/tunnel/recovery"`;
@@ -56,9 +56,9 @@ const relayMonitors: ReadonlyArray<RelayMonitor> = [
   {
     id: "RelayLinkFailureRateMonitor",
     severity: "page",
-    name: "T3 Connect relay: links failing",
+    name: "Heiwa Connect relay: links failing",
     description:
-      "Share of POST /v1/client/environment-links (turning on T3 Connect) answering 5xx over 15 min. Healthy: median 11%, worst 75%. #16810: 87-96%.",
+      "Share of POST /v1/client/environment-links (turning on Heiwa Connect) answering 5xx over 15 min. Healthy: median 11%, worst 75%. #16810: 87-96%.",
     query: (dataset) => serverFailurePercent(dataset, LINK_ROUTE, 20),
     operator: "Above",
     threshold: 80,
@@ -68,7 +68,7 @@ const relayMonitors: ReadonlyArray<RelayMonitor> = [
   {
     id: "RelayTunnelFailureRateMonitor",
     severity: "page",
-    name: "T3 Connect relay: tunnel recovery failing",
+    name: "Heiwa Connect relay: tunnel recovery failing",
     description:
       "Share of host tunnel registration and recovery answering 5xx over 15 min. Hosts whose tunnel drops cannot come back. Healthy: median 4%, worst 52%. #16810: 83-94%.",
     query: (dataset) => serverFailurePercent(dataset, TUNNEL_ROUTES, 200),
@@ -80,7 +80,7 @@ const relayMonitors: ReadonlyArray<RelayMonitor> = [
   {
     id: "RelayConnectReachabilityMonitor",
     severity: "page",
-    name: "T3 Connect relay: environments unreachable",
+    name: "Heiwa Connect relay: environments unreachable",
     description:
       "Share of environments clients tried to reach that connected at least once in 30 min. Offline hosts keep this below 100%, and retry storms against them do not move it. Healthy: 65-72%.",
     query: (dataset) =>
@@ -99,7 +99,7 @@ const relayMonitors: ReadonlyArray<RelayMonitor> = [
   {
     id: "RelayPushFailureRateMonitor",
     severity: "page",
-    name: "T3 Connect relay: push delivery failing",
+    name: "Heiwa Connect relay: push delivery failing",
     description:
       "Share of APNs and FCM delivery jobs failing over 15 min, e.g. an expired APNs key or FCM credential. Healthy: APNs under 0.3%, FCM under 4%.",
     query: (dataset) =>
@@ -117,7 +117,7 @@ const relayMonitors: ReadonlyArray<RelayMonitor> = [
   {
     id: "RelayCloudflareRateLimitedMonitor",
     severity: "page",
-    name: "T3 Connect relay: Cloudflare API rate limited",
+    name: "Heiwa Connect relay: Cloudflare API rate limited",
     description:
       "Cloudflare API 429s, plus calls the relay refused while paused after one, per 10 min. Sustained at this level, links and recoveries stall. Peak 429s before #16810: 1,286; during it: ~11k.",
     query: (dataset) =>
@@ -130,7 +130,7 @@ const relayMonitors: ReadonlyArray<RelayMonitor> = [
   {
     id: "RelayTrafficDroppedMonitor",
     severity: "page",
-    name: "T3 Connect relay: traffic dropped",
+    name: "Heiwa Connect relay: traffic dropped",
     description:
       "Relay requests per 10 min collapsed: Worker down, broken deploy, or trace export stopped. Healthy minimum: ~69k.",
     query: (dataset) => `['${dataset}']\n| where kind == "server"\n| summarize requests = count()`,
@@ -143,7 +143,7 @@ const relayMonitors: ReadonlyArray<RelayMonitor> = [
   {
     id: "RelayCloudflareRateLimitWarningMonitor",
     severity: "warn",
-    name: "T3 Connect relay: Cloudflare API near its limit",
+    name: "Heiwa Connect relay: Cloudflare API near its limit",
     description:
       "Any sustained Cloudflare API 429s or paused calls. 429 bursts ran for days before #16810; raise the account limit or cut call volume before they grow.",
     query: (dataset) =>
@@ -156,7 +156,7 @@ const relayMonitors: ReadonlyArray<RelayMonitor> = [
   {
     id: "RelayLinkChronicFailureMonitor",
     severity: "warn",
-    name: "T3 Connect relay: links degraded",
+    name: "Heiwa Connect relay: links degraded",
     description:
       "Share of links answering 5xx over 6 h, mostly 9 s deadline 504s from slow provisioning. Healthy days: 10-18%. Degraded days before #16810: 28-33%.",
     query: (dataset) => serverFailurePercent(dataset, LINK_ROUTE, 100),
@@ -168,7 +168,7 @@ const relayMonitors: ReadonlyArray<RelayMonitor> = [
   {
     id: "RelayDatabaseLatencyMonitor",
     severity: "warn",
-    name: "T3 Connect relay: database slow",
+    name: "Heiwa Connect relay: database slow",
     description:
       "p90 Postgres query time over 15 min, in ms. Every relay request runs several queries in sequence, so this sets how close provisioning gets to the 9 s deadline. Healthy: ~200 ms.",
     query: (dataset) =>
@@ -181,7 +181,7 @@ const relayMonitors: ReadonlyArray<RelayMonitor> = [
   {
     id: "RelayTunnelCleanupStoppedMonitor",
     severity: "warn",
-    name: "T3 Connect relay: tunnel cleanup stopped",
+    name: "Heiwa Connect relay: tunnel cleanup stopped",
     description:
       "Tunnel cleanup sweeps that finished in 30 min. Healthy: 6. The cron is not running, or every sweep fails, as during the 2026-10-19 Cloudflare 429s when listing tunnels timed out. Idle tunnels pile up and are billed meanwhile.",
     query: (dataset) =>
@@ -195,7 +195,7 @@ const relayMonitors: ReadonlyArray<RelayMonitor> = [
   {
     id: "RelayTunnelCleanupFailingMonitor",
     severity: "warn",
-    name: "T3 Connect relay: tunnel deletions failing",
+    name: "Heiwa Connect relay: tunnel deletions failing",
     description:
       "Cloudflare tunnel deletions that failed in 30 min. Healthy: 0; the worst 30 min so far had 3. The relay logs a warning with the Cloudflare error for each.",
     query: (dataset) =>
@@ -225,7 +225,7 @@ const relayDashboardCharts = (dataset: string): ReadonlyArray<QueryChart> => {
   const source = `['${dataset}']`;
   const linkRequests = `${source}\n| where kind == "server" and ['attributes.http.request.method'] == "POST" and ['attributes.http.route'] == ${LINK_ROUTE}`;
   const tunnelRequests = `${source}\n| where kind == "server" and ['attributes.http.request.method'] == "POST" and ['attributes.http.route'] in (${TUNNEL_ROUTES})`;
-  const clientConnections = `${source}\n| where name == "relay.connection.attempt" and error != true\n| extend surface = tostring(['resource.custom']['t3.client.surface'])\n| where isnotempty(surface)`;
+  const clientConnections = `${source}\n| where name == "relay.connection.attempt" and error != true\n| extend surface = tostring(['resource.custom']['heiwa.client.surface'])\n| where isnotempty(surface)`;
   return [
     timeSeries(
       "links",
@@ -305,7 +305,7 @@ const relayDashboardCharts = (dataset: string): ReadonlyArray<QueryChart> => {
     timeSeries(
       "connect-outcomes",
       "Connecting: attempts by outcome",
-      `${source}\n| where name == "relay.connection.attempt" and isnotempty(['resource.custom']['t3.client.surface'])\n| summarize connected = countif(error != true), failed = countif(error == true) by bin_auto(_time)`,
+      `${source}\n| where name == "relay.connection.attempt" and isnotempty(['resource.custom']['heiwa.client.surface'])\n| summarize connected = countif(error != true), failed = countif(error == true) by bin_auto(_time)`,
     ),
     {
       id: "connect-phases",
@@ -316,13 +316,13 @@ const relayDashboardCharts = (dataset: string): ReadonlyArray<QueryChart> => {
         // address before falling back to the relay is the slowest step.
         apl: [
           source,
-          `| where isnotempty(['resource.custom']['t3.client.surface'])`,
+          `| where isnotempty(['resource.custom']['heiwa.client.surface'])`,
           `| extend url = tostring(['attributes.url.full'])`,
           `| extend phase = case(`,
           `    name == "ConnectionDriver.checkRoute", "0. Direct route check, before any relay fallback",`,
           `    name == "relay.connection.cloudSessionToken.resolve", "1. Clerk session token",`,
           `    name == "clientRuntime.managedRelay.exchangeAccessToken", "2. Relay token exchange",`,
-          `    kind == "client" and url startswith "https://relay.t3.codes/v1/environments/" and url endswith "/connect", "3. Relay connect, minting a host credential",`,
+          `    kind == "client" and url startswith "https://relay.heiwa.ltd/v1/environments/" and url endswith "/connect", "3. Relay connect, minting a host credential",`,
           `    name == "environment.authorization.descriptor", "4. Host descriptor",`,
           `    name == "environment.authorization.accessToken.exchange", "5. Host token exchange",`,
           `    name == "clientRuntime.connection.remote.createDpopSocketUrl", "6. Socket ticket",`,
@@ -384,11 +384,11 @@ export const RelayMonitoring = Effect.fn("RelayMonitoring")(function* (traces: A
     dashboard: Output.map(traces.name, (dataset) => {
       const charts = relayDashboardCharts(dataset);
       return {
-        name: relayResourceNameForStage("t3-code-relay-health", stage),
+        name: relayResourceNameForStage("heiwa-relay-health", stage),
         // Shared with the whole org. An empty owner only means that for API
         // tokens; deploys with a personal token would make it private.
         owner: "X-AXIOM-EVERYONE",
-        description: `T3 Connect relay health. Alerts and runbook: ${RUNBOOK_URL}`,
+        description: `Heiwa Connect relay health. Alerts and runbook: ${RUNBOOK_URL}`,
         refreshTime: 60,
         schemaVersion: 2,
         timeWindowStart: "qr-now-24h",

@@ -3,7 +3,7 @@ import {
   LifeSignalsResult,
   NativeWorkflowError,
   OrchestratorMcpFailure,
-} from "@t3tools/contracts";
+} from "@heiwa/contracts";
 import * as Schema from "effect/Schema";
 import { McpSchema, Tool, Toolkit } from "effect/ai";
 import * as LifeSignals from "../../../life/LifeSignals.ts";

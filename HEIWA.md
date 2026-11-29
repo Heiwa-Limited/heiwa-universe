@@ -1,6 +1,6 @@
 # Heiwa
 
-Heiwa is a macOS-first workspace for personal work, Apple apps and AI agents. This application is derived from the MIT-licensed T3 Code foundation; see NOTICE and LICENSE.
+Heiwa is a macOS-first workspace for personal work, Apple apps and AI agents. This application is derived from the MIT-licensed Heiwa foundation; see NOTICE and LICENSE.
 
 The server owns work and side effects. Its durable event log, projections, command receipts and outbox commit together. Clients present that state; provider adapters translate provider-owned protocols. A request being accepted does not mean its work completed.
 

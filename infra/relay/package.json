@@ -1,5 +1,5 @@
 {
-  "name": "t3code-relay",
+  "name": "heiwa-relay",
   "private": true,
   "type": "module",
   "scripts": {
@@ -20,11 +20,11 @@
     "@distilled.cloud/cloudflare": "catalog:",
     "@effect/sql-pg": "catalog:",
     "@effect/sql-sqlite-do": "catalog:",
+    "@heiwa/client-runtime": "workspace:*",
+    "@heiwa/contracts": "workspace:*",
+    "@heiwa/shared": "workspace:*",
     "@noble/curves": "catalog:",
     "@noble/hashes": "catalog:",
-    "@t3tools/client-runtime": "workspace:*",
-    "@t3tools/contracts": "workspace:*",
-    "@t3tools/shared": "workspace:*",
     "alchemy": "catalog:",
     "drizzle-orm": "1.0.0-rc.5-ab785fc",
     "effect": "catalog:"

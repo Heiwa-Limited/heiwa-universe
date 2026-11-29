@@ -126,7 +126,7 @@ const withHarness = <A, E, R>(
   Effect.gen(function* () {
     const fileSystem = yield* FileSystem.FileSystem;
     const baseDir = yield* fileSystem.makeTempDirectoryScoped({
-      prefix: "t3-desktop-server-exposure-test-",
+      prefix: "heiwa-desktop-server-exposure-test-",
     });
     return yield* effect.pipe(
       Effect.provide(
@@ -466,8 +466,8 @@ describe("DesktopServerExposure", () => {
         );
       }),
       {
-        T3CODE_DESKTOP_LAN_HOST: "100.90.1.2",
-        T3CODE_DESKTOP_HTTPS_ENDPOINTS: "https://public.example.test",
+        HEIWA_DESKTOP_LAN_HOST: "100.90.1.2",
+        HEIWA_DESKTOP_HTTPS_ENDPOINTS: "https://public.example.test",
       },
     ),
   );

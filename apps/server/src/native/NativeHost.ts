@@ -7,8 +7,8 @@ import {
   NativeWorkflowError,
   type NativeAction,
   type NativeReadInput,
-} from "@t3tools/contracts";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+} from "@heiwa/contracts";
+import * as HostProcess from "@heiwa/shared/HostProcess";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -107,7 +107,7 @@ export class NativeHost extends Context.Service<
       expected: NativeSnapshot | null,
     ) => Effect.Effect<NativeSnapshot | null, NativeWorkflowError>;
   }
->()("t3/native/NativeHost") {}
+>()("heiwa/native/NativeHost") {}
 
 const make = Effect.gen(function* () {
   const platform = yield* HostProcess.Platform;

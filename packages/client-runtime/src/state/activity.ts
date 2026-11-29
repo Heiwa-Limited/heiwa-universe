@@ -1,5 +1,5 @@
-import type { EnvironmentId, ScopedThreadRef } from "@t3tools/contracts";
-import { getTerminalLabel, resolveTerminalSessionLabel } from "@t3tools/shared/terminalLabels";
+import type { EnvironmentId, ScopedThreadRef } from "@heiwa/contracts";
+import { getTerminalLabel, resolveTerminalSessionLabel } from "@heiwa/shared/terminalLabels";
 
 import { scopeThreadRef } from "../environment/scoped.ts";
 import { resolveThreadWorkingStartedAt, type EnvironmentThreadShell } from "./models.ts";

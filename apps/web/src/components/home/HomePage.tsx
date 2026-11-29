@@ -5,10 +5,10 @@ import {
   type HomeSection,
   type HomeSectionId,
   type HomeSnapshot,
-} from "@t3tools/contracts";
-import { buildAgentRunEntries } from "@t3tools/client-runtime/state/activity";
-import { scopedThreadKey } from "@t3tools/client-runtime/environment";
-import { formatTokens, formatUsd, makeWindow } from "@t3tools/shared/usageFormat";
+} from "@heiwa/contracts";
+import { buildAgentRunEntries } from "@heiwa/client-runtime/state/activity";
+import { scopedThreadKey } from "@heiwa/client-runtime/environment";
+import { formatTokens, formatUsd, makeWindow } from "@heiwa/shared/usageFormat";
 import { useNavigate } from "@tanstack/react-router";
 import { ArrowLeftIcon, ChevronRightIcon } from "lucide-react";
 import { AsyncResult } from "effect/reactivity";

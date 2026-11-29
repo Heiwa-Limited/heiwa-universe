@@ -19,7 +19,7 @@ const NativeSegmentedControl = requireNativeView<
     appearance: string;
     onSelectionChange: (event: NativeSyntheticEvent<{ index: number }>) => void;
   }
->("T3NativeControls", "SegmentedControl");
+>("HeiwaNativeControls", "SegmentedControl");
 
 export function SegmentedControl<Value extends string | number>(
   props: SegmentedControlProps<Value>,

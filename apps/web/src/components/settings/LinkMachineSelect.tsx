@@ -1,4 +1,4 @@
-import type { LinkableMachine } from "@t3tools/client-runtime/link-request";
+import type { LinkableMachine } from "@heiwa/client-runtime/link-request";
 import { useId } from "react";
 
 import { EnvironmentMachineIcon } from "../EnvironmentMachineIcon";
@@ -20,7 +20,7 @@ export function LinkMachineBadge({ machine }: { readonly machine: LinkableMachin
   if (machine.connected) return null;
   return (
     <Badge variant="outline" size="sm">
-      {machine.connectOnly ? "T3 Connect" : "Not connected"}
+      {machine.connectOnly ? "Heiwa Connect" : "Not connected"}
     </Badge>
   );
 }
@@ -34,7 +34,7 @@ function MachineName({ machine }: { readonly machine: LinkableMachine }) {
   );
 }
 
-/** The user's other machines, including those on their T3 Connect account, then an address. */
+/** The user's other machines, including those on their Heiwa Connect account, then an address. */
 export function LinkMachineSelect({
   machines,
   value,

@@ -8,7 +8,7 @@ import {
   type DecisionAnswerInput,
   DecisionAnswerResult,
   type DecisionsStatus,
-} from "@t3tools/contracts";
+} from "@heiwa/contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -87,7 +87,7 @@ export const make = Effect.fn("DecisionsBridge.make")(function* (
 export class DecisionsBridge extends Context.Service<
   DecisionsBridge,
   Effect.Success<ReturnType<typeof make>>
->()("t3/decisions/DecisionsBridge") {}
+>()("heiwa/decisions/DecisionsBridge") {}
 
 export const layer = Layer.effect(DecisionsBridge, make()).pipe(
   Layer.provide(FetchHttpClient.layer),

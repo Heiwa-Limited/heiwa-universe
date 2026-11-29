@@ -6,7 +6,7 @@ import {
   type HomeSectionId,
   type HomeSectionState,
   type HomeViewerScope,
-} from "@t3tools/contracts";
+} from "@heiwa/contracts";
 
 /** Home's sidebar order. Server sections plus the two the client builds from state it has. */
 export const HOME_CARD_IDS = [

@@ -1,12 +1,12 @@
-import type { ServerUpdateState } from "@t3tools/client-runtime/state/server";
+import type { ServerUpdateState } from "@heiwa/client-runtime/state/server";
 import type {
   DesktopUpdateChannel,
   EnvironmentId,
   ServerConfig,
   ServerSelfUpdateCapability,
-} from "@t3tools/contracts";
-import { cliReleaseChannelOf, desktopUpdateChannelOf } from "@t3tools/shared/cliRelease";
-import { compareSemverVersions } from "@t3tools/shared/semver";
+} from "@heiwa/contracts";
+import { cliReleaseChannelOf, desktopUpdateChannelOf } from "@heiwa/shared/cliRelease";
+import { compareSemverVersions } from "@heiwa/shared/semver";
 
 import {
   resolveServerSelfUpdateCapability,
@@ -68,7 +68,7 @@ const RELEASE_ARCHIVE_SELF_UPDATE_SINCE = "0.0.41-nightly.20260914.1700";
 
 /** Skip current and app-hosted servers; the latter update with the app and would relaunch mid-run.
  * Desktop-managed servers use their own feed. `waitForNpm` lists targets that need
- * `t3@<targetVersion>` on npm first. `releaseArchivesPublished` means the version came from the
+ * `heiwa@<targetVersion>` on npm first. `releaseArchivesPublished` means the version came from the
  * desktop feed: its GitHub Release goes public with the CLI archives that boot services download. */
 export function collectServerUpdateTargets(
   machines: ReadonlyArray<UpdateEverythingMachine>,

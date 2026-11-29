@@ -1,5 +1,5 @@
 {
-  "name": "@t3tools/shared",
+  "name": "@heiwa/shared",
   "private": true,
   "type": "module",
   "exports": {
@@ -163,9 +163,9 @@
       "types": "./src/projectSettings.ts",
       "import": "./src/projectSettings.ts"
     },
-    "./t3ProjectFile": {
-      "types": "./src/t3ProjectFile.ts",
-      "import": "./src/t3ProjectFile.ts"
+    "./heiwaProjectFile": {
+      "types": "./src/heiwaProjectFile.ts",
+      "import": "./src/heiwaProjectFile.ts"
     },
     "./orchestrationTiming": {
       "types": "./src/orchestrationTiming.ts",
@@ -399,9 +399,9 @@
       "types": "./src/orchestrationV2Timeline.ts",
       "import": "./src/orchestrationV2Timeline.ts"
     },
-    "./t3McpToolPresentation": {
-      "types": "./src/t3McpToolPresentation.ts",
-      "import": "./src/t3McpToolPresentation.ts"
+    "./heiwaMcpToolPresentation": {
+      "types": "./src/heiwaMcpToolPresentation.ts",
+      "import": "./src/heiwaMcpToolPresentation.ts"
     },
     "./Array": {
       "types": "./src/Array.ts",
@@ -525,9 +525,9 @@
     "test": "vp test run --config ../../vite.config.ts --dir ."
   },
   "dependencies": {
+    "@heiwa/contracts": "workspace:*",
     "@noble/curves": "catalog:",
     "@noble/hashes": "catalog:",
-    "@t3tools/contracts": "workspace:*",
     "effect": "catalog:",
     "jose": "catalog:",
     "mdast-util-directive": "catalog:",

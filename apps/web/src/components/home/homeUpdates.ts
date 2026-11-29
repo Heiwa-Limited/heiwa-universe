@@ -69,7 +69,7 @@ const browserScheduler: FrameScheduler = {
 export function useCoalescedValue<T>(value: T, scheduler: FrameScheduler = browserScheduler): T {
   const [shown, setShown] = useState(value);
   const coalescer = useRef<Coalescer<T> | null>(null);
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- owns the frame and visibility listeners while mounted
+  // oxlint-disable-next-line heiwa/no-unreasoned-state-sync -- owns the frame and visibility listeners while mounted
   useEffect(() => {
     const next = createCoalescer(setShown, scheduler);
     coalescer.current = next;
@@ -78,7 +78,7 @@ export function useCoalescedValue<T>(value: T, scheduler: FrameScheduler = brows
       coalescer.current = null;
     };
   }, [scheduler]);
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- hands each new value to the coalescer, which decides when the render happens
+  // oxlint-disable-next-line heiwa/no-unreasoned-state-sync -- hands each new value to the coalescer, which decides when the render happens
   useEffect(() => {
     coalescer.current?.push(value);
   }, [value]);

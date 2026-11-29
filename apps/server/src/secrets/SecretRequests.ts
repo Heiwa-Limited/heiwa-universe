@@ -9,7 +9,7 @@ import {
   type ProjectId,
   type SecretRequestAnswerInput,
   type ThreadId,
-} from "@t3tools/contracts";
+} from "@heiwa/contracts";
 // @effect-diagnostics-next-line nodeBuiltinImport:off -- Effect's Crypto has no createHmac.
 import * as NodeCrypto from "node:crypto";
 
@@ -67,7 +67,7 @@ export class SecretRequests extends Context.Service<
       readonly turnItemId: string;
     }) => Effect.Effect<string, SecretRequestError>;
   }
->()("t3/secrets/SecretRequests") {}
+>()("heiwa/secrets/SecretRequests") {}
 
 const make = Effect.gen(function* () {
   const store = yield* ServerSecretStore.ServerSecretStore;

@@ -26,7 +26,7 @@ export function CliCommandSettingsRow() {
         toastManager.add(
           stackedThreadToast({
             type: "error",
-            title: action === "install" ? "Could not install t3" : "Could not remove t3",
+            title: action === "install" ? "Could not install heiwa" : "Could not remove heiwa",
             description: error instanceof Error ? error.message : "Something went wrong.",
           }),
         );

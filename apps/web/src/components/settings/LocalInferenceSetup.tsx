@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { AuthProvidersManageScope, type EnvironmentId } from "@t3tools/contracts";
+import { AuthProvidersManageScope, type EnvironmentId } from "@heiwa/contracts";
 import { CpuIcon } from "lucide-react";
 import { connectLocalInference } from "../../state/localInference";
 import { useAtomCommand } from "../../state/use-atom-command";

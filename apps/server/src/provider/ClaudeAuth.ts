@@ -2,9 +2,9 @@ import {
   ProviderSetupError,
   type ProviderAuthMethod,
   type ProviderInstanceId,
-} from "@t3tools/contracts";
-import * as ProviderAuthFlow from "@t3tools/provider-core/server/providerAuthFlow";
-import * as PtyAdapter from "@t3tools/shared/PtyAdapter";
+} from "@heiwa/contracts";
+import * as ProviderAuthFlow from "@heiwa/provider-core/server/providerAuthFlow";
+import * as PtyAdapter from "@heiwa/shared/PtyAdapter";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";

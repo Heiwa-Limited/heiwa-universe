@@ -1,0 +1,18 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["HeiwaNativeControlsModule", "HeiwaKeyboardCommandsModule"],
+    "appDelegateSubscribers": [
+      "HeiwaWorkspaceOrientationSubscriber",
+      "HeiwaMenuDismissTouchGateSubscriber"
+    ]
+  },
+  "android": {
+    "modules": [
+      "expo.modules.heiwanativecontrols.HeiwaNativeControlsModule",
+      "expo.modules.heiwanativecontrols.HeiwaWorkspaceNavigationModule",
+      "expo.modules.heiwanativecontrols.HeiwaKeyboardCommandsModule",
+      "expo.modules.heiwanativecontrols.HeiwaFoldPostureModule"
+    ]
+  }
+}

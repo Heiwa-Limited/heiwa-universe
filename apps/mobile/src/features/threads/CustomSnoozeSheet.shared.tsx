@@ -5,7 +5,7 @@ import {
   localSnoozeTime,
   resolveCustomSnooze,
   type CustomSnoozeInput,
-} from "@t3tools/client-runtime/state/thread-settled";
+} from "@heiwa/client-runtime/state/thread-settled";
 import { useState } from "react";
 import {
   KeyboardAvoidingView,
@@ -41,7 +41,7 @@ export function CustomSnoozeSheet(props: {
           contentInsetAdjustmentBehavior="automatic"
           contentContainerStyle={{ padding: 24, paddingBottom: 24, gap: 20 }}
         >
-          <AppText accessibilityRole="header" className="text-xl font-t3-semibold">
+          <AppText accessibilityRole="header" className="text-xl font-heiwa-semibold">
             Custom snooze
           </AppText>
           <AppText className="text-base text-foreground-secondary">

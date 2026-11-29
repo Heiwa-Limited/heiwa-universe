@@ -5,7 +5,7 @@ import {
   ProjectMonogramText,
   type ProjectIconColor,
   type ProjectIconOverride,
-} from "@t3tools/contracts";
+} from "@heiwa/contracts";
 import { createElement, useState } from "react";
 import {
   filterProjectIconNames,

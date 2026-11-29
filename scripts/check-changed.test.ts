@@ -36,7 +36,7 @@ describe("check:changed", () => {
       "apps/desktop/src/app/DesktopClerk.test.ts",
       "apps/desktop/src/app/DesktopAppIdentity.test.ts",
     ]);
-    assert.deepStrictEqual(crossFileTests([], ["t3"]), [
+    assert.deepStrictEqual(crossFileTests([], ["heiwa"]), [
       "apps/server/src/provider/AgentContextBudget.test.ts",
     ]);
   });
@@ -44,14 +44,14 @@ describe("check:changed", () => {
   it("selects all rule fixtures when shared lint tooling changes", () => {
     for (const file of [
       "vite.config.ts",
-      "oxlint-plugin-t3code/index.ts",
-      "oxlint-plugin-t3code/utils.ts",
-      "oxlint-plugin-t3code/test/utils.ts",
+      "oxlint-plugin-heiwa/index.ts",
+      "oxlint-plugin-heiwa/utils.ts",
+      "oxlint-plugin-heiwa/test/utils.ts",
     ]) {
-      assert.deepStrictEqual(crossFileTestDirectories([file]), ["oxlint-plugin-t3code/rules"]);
+      assert.deepStrictEqual(crossFileTestDirectories([file]), ["oxlint-plugin-heiwa/rules"]);
     }
     assert.deepStrictEqual(
-      crossFileTestDirectories(["oxlint-plugin-t3code/rules/no-raw-mcp-registration.ts"]),
+      crossFileTestDirectories(["oxlint-plugin-heiwa/rules/no-raw-mcp-registration.ts"]),
       [],
     );
   });
@@ -220,7 +220,7 @@ const env = {
 // History A -> B -> C, with HEAD at C. Each remote's main points at A or B.
 function fixture(remotes: Record<string, "A" | "B">) {
   const root = NodeFS.realpathSync(
-    NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "t3-check-changed-")),
+    NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "heiwa-check-changed-")),
   );
   const commits: Record<string, string> = {};
   try {

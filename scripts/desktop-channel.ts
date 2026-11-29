@@ -4,16 +4,16 @@ import {
   DesktopSourceOperation,
   DesktopSourceRegistration,
   DesktopSourceAction,
-} from "@t3tools/contracts";
+} from "@heiwa/contracts";
 
 import * as NodeRuntime from "@effect/platform-node/NodeRuntime";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import * as HostProcess from "@heiwa/shared/HostProcess";
 import {
   PRODUCT_DATA_DIRECTORY,
   PRODUCT_ID,
   PRODUCT_INSTALL_MARKER_FILE,
-} from "@t3tools/shared/product";
+} from "@heiwa/shared/product";
 import * as Clock from "effect/Clock";
 import * as Console from "effect/Console";
 import * as DateTime from "effect/DateTime";
@@ -720,7 +720,7 @@ const buildEnvironment = Effect.gen(function* () {
   const environment = yield* HostProcess.Environment;
   return Object.fromEntries(
     Object.entries(environment).filter(
-      ([key]) => !/^(T3CODE_DESKTOP_|CSC_|APPLE_|HEIWA_HOME$)/.test(key),
+      ([key]) => !/^(HEIWA_DESKTOP_|CSC_|APPLE_|HEIWA_HOME$)/.test(key),
     ),
   );
 });

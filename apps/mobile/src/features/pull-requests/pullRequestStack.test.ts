@@ -1,5 +1,5 @@
-import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
-import { ProjectId, type PullRequestStack, type ThreadPullRequestLink } from "@t3tools/contracts";
+import { sourceControlClients } from "@heiwa/client-runtime/source-control-clients";
+import { ProjectId, type PullRequestStack, type ThreadPullRequestLink } from "@heiwa/contracts";
 import { describe, expect, it } from "vite-plus/test";
 import {
   pullRequestStackMerge,

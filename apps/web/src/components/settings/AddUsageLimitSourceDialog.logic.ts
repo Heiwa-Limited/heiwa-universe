@@ -1,4 +1,4 @@
-import { type UnifiedSettings, UsageLimitSourceId } from "@t3tools/contracts";
+import { type UnifiedSettings, UsageLimitSourceId } from "@heiwa/contracts";
 
 export function sourceIdFromUrl(
   url: string,

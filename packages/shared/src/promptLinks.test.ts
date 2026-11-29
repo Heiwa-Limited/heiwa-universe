@@ -38,14 +38,14 @@ describe("sanitizeLinkedPrompt", () => {
 describe("parseNewThreadLink", () => {
   it("reads a shared prompt with its optional repository and model", () => {
     const result = parseNewThreadLink(
-      "?prompt=Rate+me&repo=https://github.com/pingdotgg/t3code.git&provider=Codex&model=gpt-5",
+      "?prompt=Rate+me&repo=https://github.com/Heiwa-Limited/heiwa-universe.git&provider=Codex&model=gpt-5",
     );
     expect(result).toEqual({
       ok: true,
       value: {
         kind: "new",
         prompt: { text: "Rate me", hiddenCharacters: 0 },
-        repository: { owner: "pingdotgg", name: "t3code" },
+        repository: { owner: "Heiwa-Limited", name: "heiwa-universe" },
         provider: "codex",
         model: "gpt-5",
       },
@@ -54,15 +54,15 @@ describe("parseNewThreadLink", () => {
 
   it("reads a pull request link, whose prompt is optional", () => {
     for (const pr of [
-      "pingdotgg/t3code/42",
-      "pingdotgg/t3code%2342",
-      "https://github.com/pingdotgg/t3code/pull/42/files",
+      "Heiwa-Limited/heiwa-universe/42",
+      "Heiwa-Limited/heiwa-universe%2342",
+      "https://github.com/Heiwa-Limited/heiwa-universe/pull/42/files",
     ]) {
       expect(parseNewThreadLink(`?pr=${pr}`)).toEqual({
         ok: true,
         value: {
           kind: "pull-request",
-          pullRequest: { owner: "pingdotgg", name: "t3code", number: 42 },
+          pullRequest: { owner: "Heiwa-Limited", name: "heiwa-universe", number: 42 },
           prompt: null,
         },
       });
@@ -94,7 +94,7 @@ describe("link round trips", () => {
     const origin = "https://hosted.example";
     const link = buildNewThreadLink({
       prompt: "Swear count & rating?",
-      repository: { owner: "pingdotgg", name: "t3code" },
+      repository: { owner: "Heiwa-Limited", name: "heiwa-universe" },
       provider: "claudeAgent",
       model: "opus",
       origin,
@@ -108,16 +108,16 @@ describe("link round trips", () => {
   });
 
   it("maps app scheme and hosted links to in-app paths, and nothing else", () => {
-    expect(promptLinkAppPath("t3code://new?prompt=hi")).toBe("/new?prompt=hi");
-    expect(promptLinkAppPath("t3code-dev://threads/env-1/thread-1")).toBe("/env-1/thread-1");
+    expect(promptLinkAppPath("heiwa://new?prompt=hi")).toBe("/new?prompt=hi");
+    expect(promptLinkAppPath("heiwa-dev://threads/env-1/thread-1")).toBe("/env-1/thread-1");
     const hosted = "https://hosted.example";
     expect(promptLinkAppPath(`${hosted}/env-1/thread-1?prompt=go`, hosted)).toBe(
       "/env-1/thread-1?prompt=go",
     );
     expect(promptLinkAppPath(`${hosted}/settings/general`, hosted)).toBeNull();
     // No hosted origin by default: upstream hosted links stay in the browser.
-    expect(promptLinkAppPath("https://app.t3.codes/env-1/thread-1?prompt=go")).toBeNull();
+    expect(promptLinkAppPath("https://app.heiwa.ltd/env-1/thread-1?prompt=go")).toBeNull();
     expect(promptLinkAppPath("https://evil.test/new?prompt=hi")).toBeNull();
-    expect(promptLinkAppPath("t3code://app/index.html")).toBeNull();
+    expect(promptLinkAppPath("heiwa://app/index.html")).toBeNull();
   });
 });

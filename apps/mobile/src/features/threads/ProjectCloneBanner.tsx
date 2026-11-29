@@ -3,7 +3,7 @@ import {
   projectCloneDisplayName,
   projectCloneProgressSummary,
   type ProjectCloneSnapshot,
-} from "@t3tools/contracts";
+} from "@heiwa/contracts";
 import { View } from "react-native";
 
 import { AppActivityIndicator } from "../../components/ui/AppActivityIndicator";
@@ -23,7 +23,7 @@ export function ProjectCloneBanner(props: {
       <View className="flex-row items-center gap-3 rounded-2xl border border-border bg-card px-3.5 py-3">
         <AppActivityIndicator size="small" />
         <View className="min-w-0 flex-1">
-          <Text className="font-t3-medium text-sm" numberOfLines={1}>
+          <Text className="font-heiwa-medium text-sm" numberOfLines={1}>
             Cloning {name}
           </Text>
           <Text className="text-xs text-foreground-muted" numberOfLines={1}>
@@ -44,7 +44,7 @@ export function ProjectCloneBanner(props: {
     >
       <Text
         className={cn(
-          "font-t3-medium text-sm",
+          "font-heiwa-medium text-sm",
           cancelled ? "text-warning-foreground" : "text-danger-foreground",
         )}
         numberOfLines={1}

@@ -6,8 +6,8 @@ import {
   DesktopSourceRegistration,
   DesktopSourceRequest,
   DesktopSourceState,
-} from "@t3tools/contracts";
-import { PRODUCT_INSTALL_MARKER_FILE } from "@t3tools/shared/product";
+} from "@heiwa/contracts";
+import { PRODUCT_INSTALL_MARKER_FILE } from "@heiwa/shared/product";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -32,7 +32,7 @@ export class DesktopSourceUpdates extends Context.Service<
       request: DesktopSourceRequest,
     ) => Effect.Effect<DesktopSourceState, SourceUpdateError>;
   }
->()("@t3tools/desktop/updates/DesktopSourceUpdates") {}
+>()("@heiwa/desktop/updates/DesktopSourceUpdates") {}
 
 const alive = (pid: number) => {
   if (!Number.isSafeInteger(pid) || pid <= 0) return false;
@@ -104,7 +104,7 @@ export const launchSourceUpdater = Effect.fn("DesktopSourceUpdates.launch")(func
 });
 
 export const SourceUpdaterLaunch = Context.Reference<typeof launchSourceUpdater>(
-  "@t3tools/desktop/updates/DesktopSourceUpdates/SourceUpdaterLaunch",
+  "@heiwa/desktop/updates/DesktopSourceUpdates/SourceUpdaterLaunch",
   { defaultValue: () => launchSourceUpdater },
 );
 

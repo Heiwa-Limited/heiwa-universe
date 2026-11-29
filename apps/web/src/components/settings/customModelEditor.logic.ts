@@ -2,8 +2,8 @@ import {
   type ModelCapabilities,
   ProviderDriverKind,
   type ProviderOptionDescriptor,
-} from "@t3tools/contracts";
-import { type CustomModelDefinition, createModelCapabilities } from "@t3tools/shared/model";
+} from "@heiwa/contracts";
+import { type CustomModelDefinition, createModelCapabilities } from "@heiwa/shared/model";
 
 export interface EditorChoice {
   readonly key: string;

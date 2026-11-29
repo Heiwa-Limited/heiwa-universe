@@ -159,7 +159,7 @@ async function main() {
   const runId = new Date().toISOString().replaceAll(/[:.]/g, "-");
   const outputDirectory = NodePath.join(REPO_ROOT, "artifacts/mobile-behavior", runId);
   await NodeFSP.mkdir(outputDirectory, { recursive: true });
-  const rootDir = await NodeFSP.mkdtemp(NodePath.join(NodeOS.tmpdir(), "t3-mobile-behavior-"));
+  const rootDir = await NodeFSP.mkdtemp(NodePath.join(NodeOS.tmpdir(), "heiwa-mobile-behavior-"));
   const workspace = await NodeFSP.realpath(outputDirectory);
   const config = NodePath.join(rootDir, "agent-device.json");
   const stateDir = NodePath.join(rootDir, "agent-device");
