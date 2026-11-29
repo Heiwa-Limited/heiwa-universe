@@ -22,6 +22,7 @@ import { Route as ChatUsageRouteImport } from './routes/_chat.usage'
 import { Route as ChatSettingsRouteImport } from './routes/_chat.settings'
 import { Route as ChatPullRequestsRouteImport } from './routes/_chat.pull-requests'
 import { Route as ChatNewRouteImport } from './routes/_chat.new'
+import { Route as ChatHomeRouteImport } from './routes/_chat.home'
 import { Route as ChatApprovalsRouteImport } from './routes/_chat.approvals'
 import { Route as ChatActivityRouteImport } from './routes/_chat.activity'
 import { Route as ChatSettingsWorktreesRouteImport } from './routes/_chat.settings.worktrees'
@@ -116,6 +117,11 @@ const ChatPullRequestsRoute = ChatPullRequestsRouteImport.update({
 const ChatNewRoute = ChatNewRouteImport.update({
   id: '/new',
   path: '/new',
+  getParentRoute: () => ChatRoute,
+} as any)
+const ChatHomeRoute = ChatHomeRouteImport.update({
+  id: '/home',
+  path: '/home',
   getParentRoute: () => ChatRoute,
 } as any)
 const ChatApprovalsRoute = ChatApprovalsRouteImport.update({
@@ -289,6 +295,7 @@ export interface FileRoutesByFullPath {
   '/welcome': typeof WelcomeRoute
   '/activity': typeof ChatActivityRoute
   '/approvals': typeof ChatApprovalsRoute
+  '/home': typeof ChatHomeRoute
   '/new': typeof ChatNewRoute
   '/pull-requests': typeof ChatPullRequestsRoute
   '/settings': typeof ChatSettingsRouteWithChildren
@@ -333,6 +340,7 @@ export interface FileRoutesByTo {
   '/welcome': typeof WelcomeRoute
   '/activity': typeof ChatActivityRoute
   '/approvals': typeof ChatApprovalsRoute
+  '/home': typeof ChatHomeRoute
   '/new': typeof ChatNewRoute
   '/pull-requests': typeof ChatPullRequestsRoute
   '/settings': typeof ChatSettingsRouteWithChildren
@@ -380,6 +388,7 @@ export interface FileRoutesById {
   '/welcome': typeof WelcomeRoute
   '/_chat/activity': typeof ChatActivityRoute
   '/_chat/approvals': typeof ChatApprovalsRoute
+  '/_chat/home': typeof ChatHomeRoute
   '/_chat/new': typeof ChatNewRoute
   '/_chat/pull-requests': typeof ChatPullRequestsRoute
   '/_chat/settings': typeof ChatSettingsRouteWithChildren
@@ -428,6 +437,7 @@ export interface FileRouteTypes {
     | '/welcome'
     | '/activity'
     | '/approvals'
+    | '/home'
     | '/new'
     | '/pull-requests'
     | '/settings'
@@ -472,6 +482,7 @@ export interface FileRouteTypes {
     | '/welcome'
     | '/activity'
     | '/approvals'
+    | '/home'
     | '/new'
     | '/pull-requests'
     | '/settings'
@@ -518,6 +529,7 @@ export interface FileRouteTypes {
     | '/welcome'
     | '/_chat/activity'
     | '/_chat/approvals'
+    | '/_chat/home'
     | '/_chat/new'
     | '/_chat/pull-requests'
     | '/_chat/settings'
@@ -657,6 +669,13 @@ declare module '@tanstack/react-router' {
       path: '/new'
       fullPath: '/new'
       preLoaderRoute: typeof ChatNewRouteImport
+      parentRoute: typeof ChatRoute
+    }
+    '/_chat/home': {
+      id: '/_chat/home'
+      path: '/home'
+      fullPath: '/home'
+      preLoaderRoute: typeof ChatHomeRouteImport
       parentRoute: typeof ChatRoute
     }
     '/_chat/approvals': {
@@ -946,6 +965,7 @@ const ChatSettingsRouteWithChildren = ChatSettingsRoute._addFileChildren(
 interface ChatRouteChildren {
   ChatActivityRoute: typeof ChatActivityRoute
   ChatApprovalsRoute: typeof ChatApprovalsRoute
+  ChatHomeRoute: typeof ChatHomeRoute
   ChatNewRoute: typeof ChatNewRoute
   ChatPullRequestsRoute: typeof ChatPullRequestsRoute
   ChatSettingsRoute: typeof ChatSettingsRouteWithChildren
@@ -958,6 +978,7 @@ interface ChatRouteChildren {
 const ChatRouteChildren: ChatRouteChildren = {
   ChatActivityRoute: ChatActivityRoute,
   ChatApprovalsRoute: ChatApprovalsRoute,
+  ChatHomeRoute: ChatHomeRoute,
   ChatNewRoute: ChatNewRoute,
   ChatPullRequestsRoute: ChatPullRequestsRoute,
   ChatSettingsRoute: ChatSettingsRouteWithChildren,

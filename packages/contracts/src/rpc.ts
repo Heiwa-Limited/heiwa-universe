@@ -22,6 +22,7 @@ import {
   NativeTriageResult,
 } from "./native.ts";
 import { DecisionAnswerInput, DecisionAnswerResult, DecisionsStatus } from "./decisions.ts";
+import { HomeError, HomeSnapshot } from "./home.ts";
 import {
   OrchestrationV2SearchThreadError,
   OrchestrationV2SearchThreadInput,
@@ -530,6 +531,7 @@ export const WS_METHODS = {
   nativeTriage: "heiwa.native.triage",
   decisionsStatus: "heiwa.decisions.status",
   decisionsAnswer: "heiwa.decisions.answer",
+  homeSubscribe: "heiwa.home.subscribe",
   serverRefreshProviders: "server.refreshProviders",
   serverUpdateProvider: "server.updateProvider",
   serverUpdateServer: "server.updateServer",
@@ -718,6 +720,13 @@ const WsDecisionsStatusRpc = Rpc.make(WS_METHODS.decisionsStatus, {
   payload: Schema.Struct({}),
   success: DecisionsStatus,
   error: EnvironmentAuthorizationError,
+});
+// Owner-scoped and change-driven: the stream emits only when a section changes.
+const WsHomeSubscribeRpc = Rpc.make(WS_METHODS.homeSubscribe, {
+  payload: Schema.Struct({}),
+  success: HomeSnapshot,
+  error: Schema.Union([HomeError, EnvironmentAuthorizationError]),
+  stream: true,
 });
 const WsDecisionsAnswerRpc = Rpc.make(WS_METHODS.decisionsAnswer, {
   payload: DecisionAnswerInput,
@@ -2078,6 +2087,7 @@ export const WsRpcGroup = RpcGroup.make(
   WsNativeTriageRpc,
   WsDecisionsStatusRpc,
   WsDecisionsAnswerRpc,
+  WsHomeSubscribeRpc,
   WsServerGetConfigRpc,
   WsServerRefreshProvidersRpc,
   WsServerUpdateProviderRpc,

@@ -3,6 +3,7 @@ import * as NativeWorkflows from "./native/NativeWorkflows.ts";
 import * as NativeModel from "./native/NativeModel.ts";
 import * as DecisionsBridge from "./decisions/DecisionsBridge.ts";
 import * as LifeSignals from "./life/LifeSignals.ts";
+import * as HomeSummary from "./home/HomeSummary.ts";
 import * as NativeHost from "./native/NativeHost.ts";
 import * as ProviderEventLoggers from "@t3tools/provider-core/server/ProviderEventLoggers";
 import type { RelayManagedEndpointRuntimeConfig } from "@t3tools/contracts/relay";
@@ -720,6 +721,8 @@ const layerRuntimeCoreDependencies = layerRuntimeCoreDependenciesBase.pipe(
 
 const layerRuntimeDependencies = layerRuntimeCoreDependencies.pipe(
   Layer.provideMerge(LocalProvision.layer),
+  // Home reads Apple grants, so it sits before the layer that provides them.
+  Layer.provideMerge(HomeSummary.layer),
   Layer.provideMerge(layerNativeWorkflows),
   Layer.provideMerge(NativeModel.layer),
   Layer.provideMerge(DecisionsBridge.layer),

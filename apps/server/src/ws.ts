@@ -2,6 +2,7 @@ import * as LocalProvision from "./provider/local/LocalProvision.ts";
 import * as NativeWorkflows from "./native/NativeWorkflows.ts";
 import * as NativeModel from "./native/NativeModel.ts";
 import * as DecisionsBridge from "./decisions/DecisionsBridge.ts";
+import * as HomeSummary from "./home/HomeSummary.ts";
 import {
   AuthSettingsWriteScope,
   AuthOrchestrationReadScope,
@@ -1385,6 +1386,7 @@ export const layerWsRpc = (
       const nativeWorkflows = yield* NativeWorkflows.NativeWorkflows;
       const nativeModel = yield* NativeModel.NativeModel;
       const decisions = yield* DecisionsBridge.DecisionsBridge;
+      const home = yield* HomeSummary.HomeSummary;
       const hostResources = yield* HostResources.HostResources;
       const processResourceMonitor = yield* ProcessResourceMonitor.ProcessResourceMonitor;
       const resourceTelemetry = yield* ResourceTelemetry.ResourceTelemetry;
@@ -2216,6 +2218,12 @@ export const layerWsRpc = (
         // Decisions are the owner's: same scope as approving Apple changes.
         [WS_METHODS.decisionsStatus]: () =>
           authorizeEffect(AuthSettingsWriteScope, decisions.status),
+        // Only the desktop's own bootstrap session sees names, titles and amounts; a paired
+        // device with owner scope sees states, counts and times.
+        [WS_METHODS.homeSubscribe]: () =>
+          home.subscribe(
+            currentSession.subject === "desktop-bootstrap" ? "owner-desktop" : "paired",
+          ),
         [WS_METHODS.decisionsAnswer]: (input) =>
           authorizeEffect(AuthSettingsWriteScope, decisions.answer(input)),
         [WS_METHODS.nativeWorkflow]: (input) =>

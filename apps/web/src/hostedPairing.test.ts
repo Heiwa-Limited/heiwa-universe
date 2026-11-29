@@ -11,6 +11,11 @@ describe("hostedPairing", () => {
     vi.unstubAllEnvs();
   });
 
+  it("builds no hosted pairing link when the build names no hosted app", () => {
+    vi.stubEnv("VITE_HOSTED_APP_URL", "");
+    expect(buildHostedPairingUrl({ host: "https://backend.example.com", token: "t" })).toBeNull();
+  });
+
   it("reads hosted pairing host and query token parameters", () => {
     const url = new URL("https://app.t3.codes/pair?host=100.64.1.2:3773&token=ABCD1234");
 
@@ -30,7 +35,7 @@ describe("hostedPairing", () => {
         host: "https://backend.example.com:3773",
         token: "pairing-token",
         label: "Workstation",
-      }),
+      })!,
     );
 
     expect(url.origin).toBe("https://preview.t3.codes");
